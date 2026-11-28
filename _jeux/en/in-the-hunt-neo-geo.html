@@ -4,7 +4,12 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot 'em up"
-statut: In development
+statut: Available (version 1.0)
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.0.zip
+outil_version: "1.0"
+outil_romset: inthunt.zip
+outil_mame: true
+outil_steps: "Put <code>inthunt.zip</code> (World version) and MAME's <code>neogeo.zip</code> BIOS in the tool's folder, then double-click <strong>Construire - Build.bat</strong>: the sounds are recorded in your MAME, allow a few minutes. You get the files for NeoSD / MiSTer, Darksoft, BackBit and MAME."
 commentaires: true
 ordre: 1
 resume: "Fan port of In The Hunt (Irem, 1993, M92) to the Neo Geo: the underwater shoot 'em up, carried over frame by frame from the original game."
@@ -26,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, in development)</strong></p>
+<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, version 1.0)</strong></p>
 <p>A fan port of the arcade game <em>In The Hunt</em> (<em>Kaitei Daisensō</em> in Japan), Irem's side-scrolling shooter (1993, M92 board), to the Neo Geo (MVS/AES), written in C with ngdevkit. At the helm of the Granvia submarine, you take on the D.A.S. army on the surface, along the seabed and through underwater caves, with torpedoes forward, missiles upward and sinking depth charges.</p>
 <h3>How it works</h3>
 <p>The M92 does not use the same CPU as the Neo Geo (it has a NEC V33), so the original program cannot run as-is. As with my <a href="{{ '/en/games/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> port, on the same board, the game is rewritten in C for the 68000 by reading the V33 code and tracing the original frame by frame in MAME: movement, camera, weapons, trajectories and enemy spawn scripts are taken from the arcade game rather than redone by eye, then compared with the original on replayed sessions.</p>
@@ -38,19 +43,20 @@ captures:
 <li>The player's submarine, identical to the original frame by frame on a replayed session; the basic weapons and every weapon pick-up (heavy, shock-wave and cluster torpedoes, spread and homing missiles, mines, anti-aircraft shells) and the crystals</li>
 <li>The original sound: 18 music tracks and jingles and 107 sound effects recorded from the arcade (YM2151 + GA20) and played back as ADPCM by the YM2610</li>
 <li>The whole arcade flow: logo, title screen, briefing, stage entry, STAGE CLEAR, death and respawn in the bubble, TIME OVER, CONTINUE with its 3D cube digits, GAME OVER, TOP 10 and name entry</li>
-<li>An OPTIONS screen added to the game: lives (2 to 5), continue, starting stage, auto fire, difficulty; pause with START</li>
+<li>An OPTIONS screen added to the game: lives (2 to 5), continue, starting stage, auto fire, difficulty</li>
+<li>Two players at once: the second one joins at any time with START 2, a CONTINUE for each player, ranking and name entry for both; pause with SELECT</li>
+<li>The title screen demos (stages 3, 5 and 2), played from the inputs recorded in the arcade game</li>
 <li>The 240-line screen adapted to the Neo Geo's 224 lines with a slightly longer camera travel, HUD kept inside the visible area of CRT TVs</li>
 </ul>
 <h3>Still to do</h3>
 <ul>
-<li>The second player</li>
-<li>The title screen demos</li>
-<li>The remaining slow sections (notably the stage 5 giant) and a few palette details</li>
-<li>Tests on real hardware (MVS, AES, MiSTer), then the ROM building tool</li>
+<li>The special two-player ending and the STAGE CLEAR bonuses</li>
+<li>Slowdowns when the screen gets very busy (notably the stage 3 and 5 bosses)</li>
+<li>Tests on real hardware (MVS, AES, MiSTer): feedback is welcome</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Fan project, not affiliated with Irem or the rights holders of <em>In The Hunt</em>.</li>
-<li>As with my other ports, no data from the original game will be distributed.</li>
+<li>As with my other ports, no data from the original game is distributed: the tool below rebuilds the ROMs from your own MAME romset (<code>inthunt.zip</code>, World version) and the <code>neogeo.zip</code> BIOS; the graphics are copied from your files and the sound is recorded in your MAME.</li>
 <li>Any question or comment? Let me know in the comments.</li>
 </ul>
