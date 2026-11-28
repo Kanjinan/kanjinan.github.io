@@ -18,6 +18,13 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-5.png
   - /images/jeux/in-the-hunt-neo-geo/capture-6.png
   - /images/jeux/in-the-hunt-neo-geo/capture-7.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-8.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-9.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-10.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-11.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-12.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-13.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
 <p><strong>In The Hunt Neo: Irems Unterwasser-Shoot 'em up auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
 <p>Eine Fan-Portierung des Arcade-Spiels <em>In The Hunt</em> (in Japan <em>Kaitei Daisensō</em>), Irems horizontal scrollendes Shoot 'em up (1993, M92-Platine), für das Neo Geo (MVS/AES), in C mit ngdevkit geschrieben. Am Steuer des U-Boots Granvia kämpft ihr gegen die Armee der D.A.S. – an der Oberfläche, am Meeresgrund und in Unterwasserhöhlen, mit Torpedos nach vorn, Raketen nach oben und sinkenden Wasserbomben.</p>
@@ -25,20 +32,21 @@ captures:
 <p>Die M92-Platine hat nicht denselben Prozessor wie das Neo Geo (sondern einen NEC V33), das Originalprogramm kann also nicht unverändert laufen. Wie bei meiner Portierung von <a href="{{ '/de/spiele/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> auf derselben Platine wird das Spiel in C für den 68000 neu geschrieben: Ich lese den V33-Code und verfolge das Original Bild für Bild in MAME. Bewegungen, Kamera, Schüsse, Flugbahnen und die Erscheinungsskripte der Gegner werden aus dem Arcade-Spiel übernommen, nicht nach Augenmaß nachgebaut, und anschließend in nachgespielten Partien mit dem Original verglichen.</p>
 <h3>Schon vorhanden</h3>
 <ul>
-<li>Die komplette Kulisse von Stage 1, aus dem Arcade-Spiel rekonstruiert: horizontales und vertikales Scrolling, Parallax-Hintergrund, animierte Wasseroberfläche, Vordergrundebene und die Kulisse am Ende der Stage</li>
-<li>Der 240-Zeilen-Bildschirm an die 224 Zeilen des Neo Geo angepasst, mit etwas längerem Kameraweg: Oberfläche und Meeresgrund bleiben vollständig sichtbar</li>
-<li>Das U-Boot des Spielers: Bewegung, Kollisionen mit der Kulisse, Oberfläche, Schaukeln und Kamera, in einer nachgespielten Partie Bild für Bild identisch mit dem Original</li>
-<li>Die Grundwaffen: Torpedos, Raketen, Oberflächenraketen und Wasserbomben, mit Blasen, Blitzen, Wasserfontänen und Explosionen</li>
-<li>Alle Gegner von Stage 1 und ihr Boss: Minen, U-Boote, Überwasserschiff, Flugzeuge, Hubschrauber, Bomber, Küstenbatterien, Eisblöcke…</li>
-<li>Das HUD auf der Fix-Ebene (Punkte, Zeit, Credits), im sichtbaren Bereich von Röhrenfernsehern, und der STAGE-CLEAR-Bildschirm</li>
-<li>60 Bilder/s im größten Teil der Stage; einige sehr volle Stellen werden noch langsamer</li>
+<li>Alle sechs Stages, vom Südpol bis zur letzten Basis, mit aus dem Arcade-Spiel rekonstruierten Kulissen (horizontales und vertikales Scrolling, Parallax, animierte Wasseroberfläche, Vordergrundebene)</li>
+<li>Alle Gegner und alle sechs Bosse, mit Erscheinungsskripten, Flugbahnen und Angriffen aus dem Originalcode: versunkene Stadt, Hafen und Schlachtschiff, Vulkanhöhlen, Tempel des Riesen, Unterwasserbasis…</li>
+<li>Das Spielende: Schlussbild, Abspann über der rückwärts durchlaufenen Kulisse von Stage 3, THE END</li>
+<li>Das U-Boot des Spielers, in einer nachgespielten Partie Bild für Bild identisch mit dem Original; die Grundwaffen und alle aufsammelbaren Waffen (schwere, Schockwellen- und Splittertorpedos, Fächer- und Lenkraketen, Minen, Flakgranaten) sowie die Kristalle</li>
+<li>Der Originalsound: 18 Musikstücke und Jingles und 107 Soundeffekte, vom Arcade-Spiel aufgenommen (YM2151 + GA20) und vom YM2610 als ADPCM abgespielt</li>
+<li>Der ganze Ablauf des Arcade-Spiels: Logo, Titelbildschirm, Briefing, Einfahrt in die Stage, STAGE CLEAR, Tod und Wiedereinstieg in der Blase, TIME OVER, CONTINUE mit seinen Ziffern aus 3D-Würfeln, GAME OVER, TOP 10 und Namenseingabe</li>
+<li>Ein neuer OPTIONS-Bildschirm: Leben (2 bis 5), Continue, Start-Stage, Dauerfeuer, Schwierigkeit; Pause mit START</li>
+<li>Der 240-Zeilen-Bildschirm an die 224 Zeilen des Neo Geo angepasst, mit etwas längerem Kameraweg; HUD im sichtbaren Bereich von Röhrenfernsehern</li>
 </ul>
 <h3>Noch zu tun</h3>
 <ul>
-<li>Schaden und Verlust des U-Boots, Leben, der zweite Spieler und aufsammelbare Waffen</li>
-<li>Der Sound: Originalmusik und -effekte (YM2151 + GA20) für den YM2610 umgewandelt, wie bei Undercover Cops</li>
-<li>Das Intro, die Menüs und die weiteren Stages</li>
-<li>Die letzten langsamen Stellen von Stage 1</li>
+<li>Der zweite Spieler</li>
+<li>Die Demos des Titelbildschirms</li>
+<li>Die noch langsamen Stellen (vor allem der Riese in Stage 5) und einige Paletten-Details</li>
+<li>Tests auf echter Hardware (MVS, AES, MiSTer), danach das Werkzeug zum Erstellen des ROMs</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>

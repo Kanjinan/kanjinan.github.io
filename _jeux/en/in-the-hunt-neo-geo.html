@@ -18,6 +18,13 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-5.png
   - /images/jeux/in-the-hunt-neo-geo/capture-6.png
   - /images/jeux/in-the-hunt-neo-geo/capture-7.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-8.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-9.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-10.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-11.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-12.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-13.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
 <p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, in development)</strong></p>
 <p>A fan port of the arcade game <em>In The Hunt</em> (<em>Kaitei Daisensō</em> in Japan), Irem's side-scrolling shooter (1993, M92 board), to the Neo Geo (MVS/AES), written in C with ngdevkit. At the helm of the Granvia submarine, you take on the D.A.S. army on the surface, along the seabed and through underwater caves, with torpedoes forward, missiles upward and sinking depth charges.</p>
@@ -25,20 +32,21 @@ captures:
 <p>The M92 does not use the same CPU as the Neo Geo (it has a NEC V33), so the original program cannot run as-is. As with my <a href="{{ '/en/games/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> port, on the same board, the game is rewritten in C for the 68000 by reading the V33 code and tracing the original frame by frame in MAME: movement, camera, weapons, trajectories and enemy spawn scripts are taken from the arcade game rather than redone by eye, then compared with the original on replayed sessions.</p>
 <h3>Already working</h3>
 <ul>
-<li>The complete stage 1 scenery, rebuilt from the arcade: horizontal and vertical scrolling, parallax background, animated surface, foreground layer and the end-of-stage scenery</li>
-<li>The 240-line screen adapted to the Neo Geo's 224 lines with a slightly longer camera travel: the surface and the seabed stay fully visible</li>
-<li>The player's submarine: movement, collisions with the scenery, surface, pitching and camera, identical to the original frame by frame on a replayed session</li>
-<li>The basic weapons: torpedoes, missiles, surface missiles and depth charges, with their bubbles, flashes, water splashes and explosions</li>
-<li>Every enemy of stage 1 and its boss: mines, submarines, surface ship, planes, helicopters, bombers, coastal batteries, ice blocks…</li>
-<li>The HUD on the fix layer (score, timer, credits), kept inside the visible area of CRT TVs, and the STAGE CLEAR screen</li>
-<li>60 fps over most of the stage; a few very busy sections still slow down</li>
+<li>All six stages, from the South Pole to the final base, with their scenery rebuilt from the arcade (horizontal and vertical scrolling, parallax, animated surface, foreground layer)</li>
+<li>Every enemy and all six bosses, with spawn scripts, trajectories and attacks taken from the original code: sunken town, harbour and battleship, volcanic caves, the giant's temple, underwater base…</li>
+<li>The ending: final picture, credits over the stage 3 scenery scrolled backwards, THE END</li>
+<li>The player's submarine, identical to the original frame by frame on a replayed session; the basic weapons and every weapon pick-up (heavy, shock-wave and cluster torpedoes, spread and homing missiles, mines, anti-aircraft shells) and the crystals</li>
+<li>The original sound: 18 music tracks and jingles and 107 sound effects recorded from the arcade (YM2151 + GA20) and played back as ADPCM by the YM2610</li>
+<li>The whole arcade flow: logo, title screen, briefing, stage entry, STAGE CLEAR, death and respawn in the bubble, TIME OVER, CONTINUE with its 3D cube digits, GAME OVER, TOP 10 and name entry</li>
+<li>An OPTIONS screen added to the game: lives (2 to 5), continue, starting stage, auto fire, difficulty; pause with START</li>
+<li>The 240-line screen adapted to the Neo Geo's 224 lines with a slightly longer camera travel, HUD kept inside the visible area of CRT TVs</li>
 </ul>
 <h3>Still to do</h3>
 <ul>
-<li>Damage and loss of the submarine, lives, the second player and weapon pick-ups</li>
-<li>Sound: the original music and sound effects (YM2151 + GA20) converted for the YM2610, as for Undercover Cops</li>
-<li>The intro, menus and the following stages</li>
-<li>The last slow sections of stage 1</li>
+<li>The second player</li>
+<li>The title screen demos</li>
+<li>The remaining slow sections (notably the stage 5 giant) and a few palette details</li>
+<li>Tests on real hardware (MVS, AES, MiSTer), then the ROM building tool</li>
 </ul>
 <h3>Notes</h3>
 <ul>

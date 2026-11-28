@@ -18,6 +18,13 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-5.png
   - /images/jeux/in-the-hunt-neo-geo/capture-6.png
   - /images/jeux/in-the-hunt-neo-geo/capture-7.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-8.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-9.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-10.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-11.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-12.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-13.png
+  - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
 <p><strong>In The Hunt Neo: el shoot 'em up submarino de Irem en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
 <p>Un port de fan del arcade <em>In The Hunt</em> (<em>Kaitei Daisensō</em> en Japón), el shoot 'em up de desplazamiento horizontal de Irem (1993, placa M92), para Neo Geo (MVS/AES), escrito en C con ngdevkit. Al mando del submarino Granvia, te enfrentas al ejército del D.A.S. en la superficie, en el fondo del mar y en grutas submarinas, con torpedos hacia delante, misiles hacia arriba y cargas de profundidad que se hunden.</p>
@@ -25,20 +32,21 @@ captures:
 <p>La M92 no usa el mismo procesador que la Neo Geo (lleva un NEC V33), así que el programa original no puede ejecutarse tal cual. Como en mi port de <a href="{{ '/es/juegos/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>, de la misma placa, el juego se reescribe en C para el 68000 leyendo el código V33 y siguiendo el original fotograma a fotograma en MAME: los movimientos, la cámara, los disparos, las trayectorias y los scripts de aparición de los enemigos se toman del arcade, no se rehacen a ojo, y luego se comparan con el original en partidas repetidas.</p>
 <h3>Ya funciona</h3>
 <ul>
-<li>El decorado completo del nivel 1, reconstruido a partir del arcade: desplazamiento horizontal y vertical, fondo en parallax, superficie animada, plano frontal y el decorado del final del nivel</li>
-<li>La pantalla de 240 líneas adaptada a las 224 líneas de la Neo Geo con un recorrido de cámara algo mayor: la superficie y el fondo se ven enteros</li>
-<li>El submarino del jugador: movimiento, colisiones con el decorado, superficie, cabeceo y cámara, idénticos al original fotograma a fotograma en una partida repetida</li>
-<li>Las armas básicas: torpedos, misiles, misiles de superficie y cargas de profundidad, con sus burbujas, destellos, salpicaduras y explosiones</li>
-<li>Todos los enemigos del nivel 1 y su jefe: minas, submarinos, buque de superficie, aviones, helicópteros, bombarderos, baterías costeras, bloques de hielo…</li>
-<li>El HUD en la capa fija (puntuación, tiempo, créditos), dentro de la zona visible de los televisores CRT, y la pantalla STAGE CLEAR</li>
-<li>60 fps en la mayor parte del nivel; algunos pasajes muy cargados aún se ralentizan</li>
+<li>Los seis niveles completos, del Polo Sur a la base final, con sus decorados reconstruidos a partir del arcade (desplazamiento horizontal y vertical, parallax, superficie animada, plano frontal)</li>
+<li>Todos los enemigos y los seis jefes, con sus scripts de aparición, trayectorias y disparos tomados del código original: ciudad sumergida, puerto y acorazado, cuevas volcánicas, templo del gigante, base submarina…</li>
+<li>El final del juego: imagen final, créditos sobre el decorado del nivel 3 recorrido al revés, THE END</li>
+<li>El submarino del jugador, idéntico al original fotograma a fotograma en una partida repetida; las armas básicas y todas las armas que se recogen (torpedos pesados, de onda expansiva y de fragmentación, misiles en abanico y teledirigidos, minas, proyectiles antiaéreos) y los cristales</li>
+<li>El sonido original: 18 músicas y jingles y 107 efectos grabados del arcade (YM2151 + GA20) y reproducidos en ADPCM por el YM2610</li>
+<li>Todo el desarrollo del arcade: logo, pantalla de título, briefing, entrada en el nivel, STAGE CLEAR, muerte y reaparición en la burbuja, TIME OVER, CONTINUE con sus cifras de cubos 3D, GAME OVER, TOP 10 e introducción del nombre</li>
+<li>Una pantalla OPTIONS añadida al juego: vidas (2 a 5), continue, nivel inicial, disparo automático, dificultad; pausa con START</li>
+<li>La pantalla de 240 líneas adaptada a las 224 líneas de la Neo Geo con un recorrido de cámara algo mayor; HUD dentro de la zona visible de los televisores CRT</li>
 </ul>
 <h3>Por hacer</h3>
 <ul>
-<li>Los daños y la pérdida del submarino, las vidas, el segundo jugador y las armas que se recogen</li>
-<li>El sonido: música y efectos originales (YM2151 + GA20) convertidos para el YM2610, como en Undercover Cops</li>
-<li>La introducción, los menús y los niveles siguientes</li>
-<li>Los últimos pasajes lentos del nivel 1</li>
+<li>El segundo jugador</li>
+<li>Las demostraciones de la pantalla de título</li>
+<li>Los pasajes aún lentos (sobre todo el gigante del nivel 5) y algunos detalles de paletas</li>
+<li>Pruebas en hardware real (MVS, AES, MiSTer) y después la herramienta para construir la ROM</li>
 </ul>
 <h3>Notas</h3>
 <ul>
