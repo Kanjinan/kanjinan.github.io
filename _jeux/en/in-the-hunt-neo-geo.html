@@ -4,9 +4,9 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot 'em up"
-statut: Available (version 1.0)
-outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.0.zip
-outil_version: "1.0"
+statut: Available (version 1.1)
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.1.zip
+outil_version: "1.1"
 outil_romset: inthunt.zip
 outil_mame: true
 outil_steps: "Put <code>inthunt.zip</code> (World version) and MAME's <code>neogeo.zip</code> BIOS in the tool's folder, then double-click <strong>Construire - Build.bat</strong>: the sounds are recorded in your MAME, allow a few minutes. You get the files for NeoSD / MiSTer, Darksoft, BackBit and MAME."
@@ -31,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, version 1.0)</strong></p>
+<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, version 1.1)</strong></p>
 <p>A fan port of the arcade game <em>In The Hunt</em> (<em>Kaitei Daisensō</em> in Japan), Irem's side-scrolling shooter (1993, M92 board), to the Neo Geo (MVS/AES), written in C with ngdevkit. At the helm of the Granvia submarine, you take on the D.A.S. army on the surface, along the seabed and through underwater caves, with torpedoes forward, missiles upward and sinking depth charges.</p>
 <h3>How it works</h3>
 <p>The M92 does not use the same CPU as the Neo Geo (it has a NEC V33), so the original program cannot run as-is. As with my <a href="{{ '/en/games/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> port, on the same board, the game is rewritten in C for the 68000 by reading the V33 code and tracing the original frame by frame in MAME: movement, camera, weapons, trajectories and enemy spawn scripts are taken from the arcade game rather than redone by eye, then compared with the original on replayed sessions.</p>

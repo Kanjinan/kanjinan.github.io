@@ -4,9 +4,9 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "ネオジオ（MVS/AES）"
 genre: "シューティング"
-statut: 公開中（バージョン1.0）
-outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.0.zip
-outil_version: "1.0"
+statut: 公開中（バージョン1.1）
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.1.zip
+outil_version: "1.1"
 outil_romset: inthunt.zip
 outil_mame: true
 outil_steps: "<code>inthunt.zip</code>（ワールド版）とMAMEのBIOS <code>neogeo.zip</code> をツールのフォルダに置き、<strong>Construire - Build.bat</strong> をダブルクリックします。サウンドはお使いのMAMEで録音するため、数分かかります。NeoSD / MiSTer、Darksoft、BackBit、MAME 用のファイルができあがります。"
@@ -31,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo：アイレムの潜水艦シューティングをネオジオへ（ファンプロジェクト・バージョン1.0）</strong></p>
+<p><strong>In The Hunt Neo：アイレムの潜水艦シューティングをネオジオへ（ファンプロジェクト・バージョン1.1）</strong></p>
 <p>アイレムの横スクロールシューティング『<em>海底大戦争</em>』（海外版『<em>In The Hunt</em>』、1993年、M92基板）を、ネオジオ（MVS/AES）へ移植するファンプロジェクトです。ngdevkitを使いC言語で書いています。潜水艦グランヴィアを操り、前方への魚雷、上方へのミサイル、沈んでいく爆雷で、海上・海底・海中洞窟を舞台にD.A.S.の軍隊と戦います。</p>
 <h3>しくみ</h3>
 <p>M92基板のCPU（NEC V33）はネオジオとは異なるため、オリジナルのプログラムをそのまま動かすことはできません。同じ基板の<a href="{{ '/jp/games/undercover-cops-neo-geo/' | relative_url }}">アンダーカバーコップス</a>の移植と同じく、V33のコードを読み、MAMEでオリジナルを1フレームずつ追跡しながら、68000用にC言語で書き直しています。移動、カメラ、攻撃、軌道、敵の出現スクリプトは目分量で作り直すのではなくアーケード版から取り込み、リプレイでオリジナルと比較しています。</p>
