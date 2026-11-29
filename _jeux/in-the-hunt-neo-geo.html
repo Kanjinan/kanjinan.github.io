@@ -4,9 +4,9 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot'em up"
-statut: Disponible (version 1.1)
-outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.1.zip
-outil_version: "1.1"
+statut: Disponible (version 1.2)
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.2.zip
+outil_version: "1.2"
 outil_romset: inthunt.zip
 outil_mame: true
 outil_steps: "Placez <code>inthunt.zip</code> (version mondiale) et le BIOS <code>neogeo.zip</code> de MAME dans le dossier de l'outil, puis double-cliquez sur <strong>Construire - Build.bat</strong> : les sons sont enregistrés dans votre MAME, comptez quelques minutes. Vous obtenez les fichiers pour NeoSD / MiSTer, Darksoft, BackBit et MAME."
@@ -31,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo : le shoot'em up sous-marin d'Irem sur Neo Geo (projet de fan, version 1.1)</strong></p>
+<p><strong>In The Hunt Neo : le shoot'em up sous-marin d'Irem sur Neo Geo (projet de fan, version 1.2)</strong></p>
 <p>Un portage de fan du jeu arcade <em>In The Hunt</em> (<em>Kaitei Daisensō</em> au Japon), le shoot'em up à défilement horizontal d'Irem (1993, carte M92), vers la Neo Geo (MVS/AES), écrit en C avec ngdevkit. Aux commandes du sous-marin Granvia, on affronte l'armée du D.A.S. entre la surface, les fonds marins et les grottes, avec des torpilles vers l'avant, des missiles vers le haut et des grenades qui coulent.</p>
 <h3>Comment ça marche</h3>
 <p>Le M92 n'a pas le même processeur que la Neo Geo (un NEC V33), le programme d'origine ne peut donc pas tourner tel quel. Comme pour mon portage d'<a href="{{ '/jeux/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>, sur la même carte, le jeu est récrit en C pour le 68000 en lisant le code V33 et en traçant l'original image par image dans MAME : les déplacements, la caméra, les tirs, les trajectoires et les scripts d'apparition des ennemis sont repris de l'arcade, pas refaits à l'œil, puis comparés au jeu original sur des parties rejouées.</p>
@@ -45,12 +45,12 @@ captures:
 <li>Tout l'enchaînement de l'arcade : logo, écran titre, briefing, entrée dans le stage, STAGE CLEAR, mort et réapparition dans la bulle, TIME OVER, CONTINUE avec ses chiffres en cubes 3D, GAME OVER, TOP 10 et saisie du nom</li>
 <li>Un écran OPTIONS ajouté au jeu : vies (2 à 5), continue, stage de départ, tir automatique, difficulté</li>
 <li>Deux joueurs en même temps : le second entre à tout moment avec START 2, CONTINUE pour chacun, classement et saisie des noms à deux ; pause avec SELECT</li>
+<li>L'écran STAGE CLEAR complet (bonus de chaque joueur, médaille, deux panneaux à deux joueurs) et la fin spéciale à deux joueurs : le duel final et ses deux issues</li>
 <li>Les démonstrations de l'écran titre (stages 3, 5 et 2), jouées à partir des commandes enregistrées dans l'arcade</li>
 <li>L'écran de 240 lignes adapté aux 224 lignes de la Neo Geo par une caméra un peu plus haute, HUD placé dans la zone visible des téléviseurs</li>
 </ul>
 <h3>Encore à faire</h3>
 <ul>
-<li>La fin spéciale à deux joueurs et les bonus de l'écran STAGE CLEAR</li>
 <li>Les ralentissements quand l'écran est très chargé (boss des stages 3 et 5 notamment)</li>
 <li>Des tests sur le vrai matériel (MVS, AES, MiSTer) : vos retours sont les bienvenus</li>
 </ul>
