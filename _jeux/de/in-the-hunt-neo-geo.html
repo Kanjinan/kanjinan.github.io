@@ -4,9 +4,9 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot 'em up"
-statut: Verfügbar (Version 1.2)
-outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.2.zip
-outil_version: "1.2"
+statut: Verfügbar (Version 1.3)
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.3.zip
+outil_version: "1.3"
 outil_romset: inthunt.zip
 outil_mame: true
 outil_steps: "Lege <code>inthunt.zip</code> (Weltversion) und das MAME-BIOS <code>neogeo.zip</code> in den Ordner des Tools und doppelklicke dann auf <strong>Construire - Build.bat</strong>: Die Sounds werden in deinem MAME aufgenommen, das dauert ein paar Minuten. Du erhältst die Dateien für NeoSD / MiSTer, Darksoft, BackBit und MAME."
@@ -31,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo: Irems Unterwasser-Shoot 'em up auf dem Neo Geo (Fanprojekt, Version 1.2)</strong></p>
+<p><strong>In The Hunt Neo: Irems Unterwasser-Shoot 'em up auf dem Neo Geo (Fanprojekt, Version 1.3)</strong></p>
 <p>Eine Fan-Portierung des Arcade-Spiels <em>In The Hunt</em> (in Japan <em>Kaitei Daisensō</em>), Irems horizontal scrollendes Shoot 'em up (1993, M92-Platine), für das Neo Geo (MVS/AES), in C mit ngdevkit geschrieben. Am Steuer des U-Boots Granvia kämpft ihr gegen die Armee der D.A.S. – an der Oberfläche, am Meeresgrund und in Unterwasserhöhlen, mit Torpedos nach vorn, Raketen nach oben und sinkenden Wasserbomben.</p>
 <h3>Wie es funktioniert</h3>
 <p>Die M92-Platine hat nicht denselben Prozessor wie das Neo Geo (sondern einen NEC V33), das Originalprogramm kann also nicht unverändert laufen. Wie bei meiner Portierung von <a href="{{ '/de/spiele/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> auf derselben Platine wird das Spiel in C für den 68000 neu geschrieben: Ich lese den V33-Code und verfolge das Original Bild für Bild in MAME. Bewegungen, Kamera, Schüsse, Flugbahnen und die Erscheinungsskripte der Gegner werden aus dem Arcade-Spiel übernommen, nicht nach Augenmaß nachgebaut, und anschließend in nachgespielten Partien mit dem Original verglichen.</p>
@@ -43,8 +43,8 @@ captures:
 <li>Das U-Boot des Spielers, in einer nachgespielten Partie Bild für Bild identisch mit dem Original; die Grundwaffen und alle aufsammelbaren Waffen (schwere, Schockwellen- und Splittertorpedos, Fächer- und Lenkraketen, Minen, Flakgranaten) sowie die Kristalle</li>
 <li>Der Originalsound: 18 Musikstücke und Jingles und 107 Soundeffekte, vom Arcade-Spiel aufgenommen (YM2151 + GA20) und vom YM2610 als ADPCM abgespielt</li>
 <li>Der ganze Ablauf des Arcade-Spiels: Logo, Titelbildschirm, Briefing, Einfahrt in die Stage, STAGE CLEAR, Tod und Wiedereinstieg in der Blase, TIME OVER, CONTINUE mit seinen Ziffern aus 3D-Würfeln, GAME OVER, TOP 10 und Namenseingabe</li>
-<li>Ein neuer OPTIONS-Bildschirm: Leben (2 bis 5), Continue, Start-Stage, Dauerfeuer, Schwierigkeit</li>
-<li>Zwei Spieler gleichzeitig: Der zweite steigt jederzeit mit START 2 ein, CONTINUE für jeden Spieler, Rangliste und Namenseingabe zu zweit; Pause mit SELECT</li>
+<li>Ein neuer OPTIONS-Bildschirm: Leben (2 bis 5), Spielmodus ARCADE oder SPEED (jeder zweite gewöhnliche Gegner fällt weg, für flüssigeres Spiel), Start-Stage, Schwierigkeit, Münzmodus (auch FREE PLAY)</li>
+<li>Zwei Spieler gleichzeitig: Der zweite steigt jederzeit mit START 2 ein, CONTINUE für jeden Spieler, Rangliste und Namenseingabe zu zweit; Pause mit START</li>
 <li>Der vollständige STAGE-CLEAR-Bildschirm (Boni jedes Spielers, Medaille, zwei Tafeln bei zwei Spielern) und das besondere Ende zu zweit: das finale Duell mit seinen beiden Ausgängen</li>
 <li>Die Demos des Titelbildschirms (Stages 3, 5 und 2), gespielt mit den im Arcade-Spiel gespeicherten Eingaben</li>
 <li>Der 240-Zeilen-Bildschirm an die 224 Zeilen des Neo Geo angepasst, mit etwas längerem Kameraweg; HUD im sichtbaren Bereich von Röhrenfernsehern</li>

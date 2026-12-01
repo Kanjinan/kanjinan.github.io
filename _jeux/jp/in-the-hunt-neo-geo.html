@@ -4,9 +4,9 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "ネオジオ（MVS/AES）"
 genre: "シューティング"
-statut: 公開中（バージョン1.2）
-outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.2.zip
-outil_version: "1.2"
+statut: 公開中（バージョン1.3）
+outil: /fichiers/in-the-hunt-neo-geo/InTheHunt_NEO_Builder_1.3.zip
+outil_version: "1.3"
 outil_romset: inthunt.zip
 outil_mame: true
 outil_steps: "<code>inthunt.zip</code>（ワールド版）とMAMEのBIOS <code>neogeo.zip</code> をツールのフォルダに置き、<strong>Construire - Build.bat</strong> をダブルクリックします。サウンドはお使いのMAMEで録音するため、数分かかります。NeoSD / MiSTer、Darksoft、BackBit、MAME 用のファイルができあがります。"
@@ -31,7 +31,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo：アイレムの潜水艦シューティングをネオジオへ（ファンプロジェクト・バージョン1.2）</strong></p>
+<p><strong>In The Hunt Neo：アイレムの潜水艦シューティングをネオジオへ（ファンプロジェクト・バージョン1.3）</strong></p>
 <p>アイレムの横スクロールシューティング『<em>海底大戦争</em>』（海外版『<em>In The Hunt</em>』、1993年、M92基板）を、ネオジオ（MVS/AES）へ移植するファンプロジェクトです。ngdevkitを使いC言語で書いています。潜水艦グランヴィアを操り、前方への魚雷、上方へのミサイル、沈んでいく爆雷で、海上・海底・海中洞窟を舞台にD.A.S.の軍隊と戦います。</p>
 <h3>しくみ</h3>
 <p>M92基板のCPU（NEC V33）はネオジオとは異なるため、オリジナルのプログラムをそのまま動かすことはできません。同じ基板の<a href="{{ '/jp/games/undercover-cops-neo-geo/' | relative_url }}">アンダーカバーコップス</a>の移植と同じく、V33のコードを読み、MAMEでオリジナルを1フレームずつ追跡しながら、68000用にC言語で書き直しています。移動、カメラ、攻撃、軌道、敵の出現スクリプトは目分量で作り直すのではなくアーケード版から取り込み、リプレイでオリジナルと比較しています。</p>
@@ -43,8 +43,8 @@ captures:
 <li>自機の潜水艦はリプレイで1フレーム単位でオリジナルと一致。基本武器と全ての武器アイテム（重魚雷、衝撃波魚雷、拡散魚雷、扇状ミサイル、ホーミングミサイル、機雷、対空弾）とクリスタル</li>
 <li>オリジナルのサウンド：アーケード版（YM2151 + GA20）から録音した音楽・ジングル18曲と効果音107種を、YM2610のADPCMで再生</li>
 <li>アーケード版の流れをすべて再現：ロゴ、タイトル画面、ブリーフィング、ステージ開始、STAGE CLEAR、ミスと泡での復活、TIME OVER、3Dキューブの数字によるCONTINUE、GAME OVER、TOP 10とネームエントリー</li>
-<li>ゲームに追加したOPTIONS画面：残機（2〜5）、コンティニュー、開始ステージ、オート連射、難易度</li>
-<li>2人同時プレイ：2人目はいつでもSTART 2で参加でき、コンティニューはプレイヤーごと、ランキングとネームエントリーも2人分。SELECTでポーズ</li>
+<li>ゲームに追加したOPTIONS画面：残機（2〜5）、ゲームモードARCADE／SPEED（通常の敵を半分に減らして処理落ちを軽減）、開始ステージ、難易度、コインモード（FREE PLAYを含む）</li>
+<li>2人同時プレイ：2人目はいつでもSTART 2で参加でき、コンティニューはプレイヤーごと、ランキングとネームエントリーも2人分。STARTでポーズ</li>
 <li>STAGE CLEAR画面の完全再現（プレイヤーごとのボーナス、メダル、2人プレイ時の2枚のパネル）と、2人プレイ専用エンディング：最後の対決とその2つの結末</li>
 <li>タイトル画面のデモ（ステージ3、5、2）。アーケード版に記録された操作で再生</li>
 <li>240ラインの画面を、カメラの移動範囲を少し広げてネオジオの224ラインに対応。HUDはブラウン管テレビの表示範囲内</li>
