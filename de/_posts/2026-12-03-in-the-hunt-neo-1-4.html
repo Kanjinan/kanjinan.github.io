@@ -1,0 +1,20 @@
+---
+title: "In The Hunt Neo 1.4: Soft-DIP, durchlöcherte Türme und letzter Schliff"
+layout: post
+date: 2026-12-03 19:00:00 +0000
+jeu: in-the-hunt-neo-geo
+ref: "ithneo-2026-12-03-v14"
+---
+<p><em>In The Hunt Neo</em> ist meine Fan-Portierung von Irems Unterwasser-Shoot 'em up (1993, M92-Platine) auf das Neo Geo. Das ursprüngliche Programm für einen NEC V33 wird vollständig in C für den 68000 neu geschrieben, indem ich dem Code folge und jede Szene in MAME mit dem Arcade-Spiel vergleiche. Version 1.4 des Tools steht auf der <a href="{{ '/de/spiele/in-the-hunt-neo-geo/' | relative_url }}">Spielseite</a> zum Download bereit und ersetzt die 1.3; erstellen Sie Ihre ROMs damit einfach neu.</p>
+<h3>Stand der Portierung</h3>
+<p>Das ganze Spiel ist portiert: alle sechs Stages mit ihren Bossen, alle Waffen, der Originalsound, der STAGE-CLEAR-Bildschirm, CONTINUE, die Bestenliste, die Demos des Titelbildschirms, das Spiel zu zweit und seine beiden Enden, einschließlich des finalen Duells. Ein OPTIONS-Bildschirm legt Leben, Start-Stage, Schwierigkeit, Münzmodus (auch FREE PLAY) und den SPEED-Modus fest, der jeden zweiten gewöhnlichen Gegner weglässt, damit das Spiel flüssiger läuft. Wie immer enthält das Tool keine Daten des Originalspiels: Es erstellt die ROMs aus Ihrem eigenen MAME-Romset <code>inthunt.zip</code>.</p>
+<h3>Neu in 1.4</h3>
+<ul>
+<li>Die Starteinstellungen (Leben, Schwierigkeit, Spielmodus, Münzmodus, Demo-Sound) lassen sich auch im MVS-BIOS-Menü wählen, wie an einem echten Automaten</li>
+<li>Stage 2: Die Türme bekommen bei jedem zerstörten Abschnitt Löcher, wie im Original</li>
+<li>Stage 3: Die Überblendung der Wellen entspricht dem Arcade-Spiel</li>
+<li>Boss von Stage 4: Sein Schädel erscheint wieder über dem Felsen, und die Anzeige bleibt unter dem Sprite-Limit pro Zeile</li>
+<li>STAGE-CLEAR- und Namenseingabe-Bildschirm sind auf einem Röhrenfernseher vollständig lesbar: Am Rand wird nichts mehr abgeschnitten</li>
+<li>Alle Sounds des Originals sind dabei, auch die Felsbrocken des Riesen in Stage 5</li>
+</ul>
+<p>Bei sehr vollem Bildschirm gibt es noch einige Verlangsamungen. Rückmeldungen zur echten Hardware und zu MiSTer sind in den Kommentaren willkommen!</p>

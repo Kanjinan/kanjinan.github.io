@@ -1,0 +1,20 @@
+---
+title: "In The Hunt Neo 1.4: soft DIP, holed towers and final touches"
+layout: post
+date: 2026-12-03 19:00:00 +0000
+jeu: in-the-hunt-neo-geo
+ref: "ithneo-2026-12-03-v14"
+---
+<p><em>In The Hunt Neo</em> is my fan port of Irem's underwater shoot 'em up (1993, M92 board) to the Neo Geo. The original program, written for a NEC V33, is fully rewritten in C for the 68000 by following the code and comparing every scene with the arcade game in MAME. Version 1.4 of the building tool can be downloaded from the <a href="{{ '/en/games/in-the-hunt-neo-geo/' | relative_url }}">game page</a>; it replaces 1.3, so simply rebuild your ROMs with it.</p>
+<h3>Where the port stands</h3>
+<p>The whole game is ported: all six stages and their bosses, every weapon, the original sound, the STAGE CLEAR screen, CONTINUE, the high score table, the title screen demos, two-player games and both their endings, including the final duel. An OPTIONS screen sets lives, starting stage, difficulty, coin mode (including FREE PLAY) and SPEED mode, which leaves out every other ordinary enemy for smoother play. As always, the tool contains no data from the original game: it rebuilds the ROMs from your own MAME romset <code>inthunt.zip</code>.</p>
+<h3>New in 1.4</h3>
+<ul>
+<li>Starting settings (lives, difficulty, game mode, coin mode, demo sounds) can also be set in the MVS BIOS menu, as on a real cabinet</li>
+<li>Stage 2: the towers get holes as each section is destroyed, as in the original</li>
+<li>Stage 3: the wave fade matches the arcade</li>
+<li>Stage 4 boss: its skull shows above the rock again, and the display stays under the sprites-per-line limit</li>
+<li>The STAGE CLEAR and name entry screens are fully readable on a CRT TV: nothing is cut off at the edges</li>
+<li>Every sound of the original is in, including the giant's rocks in stage 5</li>
+</ul>
+<p>A few busy scenes still slow down. Feedback on real hardware and MiSTer is welcome in the comments!</p>
