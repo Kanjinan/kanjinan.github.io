@@ -1,0 +1,26 @@
+---
+title: "Ghouls'n Ghosts NEO 1.2 : moins de ralentissements"
+layout: post
+date: 2026-12-04 15:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-04-v12"
+---
+<p>La version 1.2 de l'outil de construction se télécharge sur la <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">page du jeu</a> et remplace la 1.1 : reconstruisez simplement vos ROM avec, à partir de votre romset ghouls.zip. Seule la ROM du programme (P1) change.</p>
+<h3>Moins de ralentissements</h3>
+<p>Un joueur m'a demandé de m'attaquer aux ralentissements qui restaient. Le code d'origine du jeu n'a pas changé : c'est la couche qui traduit le matériel CPS1 vers la Neo Geo qui travaille moins à chaque image.</p>
+<ul>
+<li><strong>Accès directs</strong> : les tests de collision avec le décor, la lecture des manettes, les lignes de décor et le texte du HUD passent par des routines dédiées au lieu de la traduction générique.</li>
+<li><strong>Sprites</strong> : la conversion ignore les cases vides du HUD et n'est plus refaite quand la liste des objets n'a pas changé depuis l'image précédente.</li>
+<li><strong>Travail inutile supprimé</strong> : palettes, ordre des couches et pluie ne sont plus recalculés quand rien n'a bougé.</li>
+</ul>
+<p>Mesures sur des scènes de test enregistrées, en part des images où le jeu tient sa vitesse normale :</p>
+<ul>
+<li>orage du stage 1 : d'environ 56 % à 68 % ;</li>
+<li>seconde moitié du stage 2 (sol qui s'enfonce, village en feu) : d'environ 65 % à 77 % ;</li>
+<li>stage 3 : déjà presque à pleine vitesse, il gagne encore un peu.</li>
+</ul>
+<p>L'affichage ne change pas : les images ont été comparées à celles de la version 1.1 sur 41 scènes de test.</p>
+<p>L'orage reste le passage le plus lent. Aux moments les plus chargés, le jeu d'origine occupe à lui seul presque tout le processeur, et aller plus loin demanderait des compromis visuels. Pour gagner de la vitesse, les hautes herbes n'y passent plus devant Arthur.</p>
+<h3>Rappel : la musique</h3>
+<p>Le billet de la 1.1 ne le mentionnait pas : depuis l'outil 1.1 publié le 14 novembre, la musique s'arrête correctement après un game over, la mort d'Arthur ou une reprise, comme sur l'arcade. La version 1.2 inclut bien sûr cette correction.</p>
+<p>Continuez à m'envoyer vos retours, sur vrai matériel comme sur MiSTer !</p>

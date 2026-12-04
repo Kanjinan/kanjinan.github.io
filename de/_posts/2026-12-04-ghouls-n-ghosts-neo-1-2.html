@@ -1,0 +1,26 @@
+---
+title: "Ghouls'n Ghosts NEO 1.2: weniger Ruckler"
+layout: post
+date: 2026-12-04 15:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-04-v12"
+---
+<p>Version 1.2 des Erstellungswerkzeugs steht auf der <a href="{{ '/de/spiele/daimakaimura-neo-geo/' | relative_url }}">Spielseite</a> zum Download bereit und ersetzt 1.1: Erstellt eure ROMs einfach damit neu, aus eurem Romset ghouls.zip. Nur das Programm-ROM (P1) ändert sich.</p>
+<h3>Weniger Ruckler</h3>
+<p>Ein Spieler hat mich gebeten, die verbleibenden Ruckler anzugehen. Der Originalcode des Spiels ist unverändert: Die Schicht, die die CPS1-Hardware auf das Neo Geo übersetzt, arbeitet bei jedem Bild weniger.</p>
+<ul>
+<li><strong>Direkte Zugriffe</strong>: Kollisionsprüfungen mit der Kulisse, das Lesen der Controller, Hintergrundzeilen und der HUD-Text laufen über eigene Routinen statt über die allgemeine Übersetzung.</li>
+<li><strong>Sprites</strong>: Die Umwandlung überspringt leere HUD-Kacheln und wird nicht mehr wiederholt, wenn sich die Objektliste seit dem vorigen Bild nicht geändert hat.</li>
+<li><strong>Unnötige Arbeit entfernt</strong>: Paletten, Ebenenreihenfolge und Regen werden nicht mehr neu berechnet, wenn sich nichts bewegt hat.</li>
+</ul>
+<p>Gemessen an aufgezeichneten Testszenen, als Anteil der Bilder, in denen das Spiel seine normale Geschwindigkeit hält:</p>
+<ul>
+<li>Gewitter in Stage 1: von etwa 56 % auf 68 %;</li>
+<li>zweite Hälfte von Stage 2 (versinkender Boden, brennendes Dorf): von etwa 65 % auf 77 %;</li>
+<li>Stage 3: schon fast mit voller Geschwindigkeit, legt noch etwas zu.</li>
+</ul>
+<p>Das Bild ändert sich nicht: Die Bilder wurden in 41 Testszenen mit Version 1.1 verglichen.</p>
+<p>Das Gewitter bleibt der langsamste Abschnitt. In seinen vollsten Momenten belegt das Originalspiel allein fast die gesamte CPU, und weitere Gewinne würden optische Kompromisse erfordern. Um Geschwindigkeit zu gewinnen, liegt das hohe Gras dort nicht mehr vor Arthur.</p>
+<h3>Zur Erinnerung: die Musik</h3>
+<p>Im Beitrag zu 1.1 fehlte es: Seit dem am 14. November veröffentlichten Werkzeug 1.1 stoppt die Musik nach einem Game Over, Arthurs Tod oder einem Continue korrekt, wie in der Arcade-Version. Version 1.2 enthält diese Korrektur natürlich auch.</p>
+<p>Schickt mir weiter eure Rückmeldungen, von echter Hardware wie vom MiSTer!</p>

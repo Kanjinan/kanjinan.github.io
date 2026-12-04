@@ -1,0 +1,26 @@
+---
+title: "Ghouls'n Ghosts NEO 1.2: less slowdown"
+layout: post
+date: 2026-12-04 15:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-04-v12"
+---
+<p>Version 1.2 of the build tool is available on the <a href="{{ '/en/games/daimakaimura-neo-geo/' | relative_url }}">game page</a> and replaces 1.1: just rebuild your ROMs with it from your ghouls.zip romset. Only the program ROM (P1) changes.</p>
+<h3>Less slowdown</h3>
+<p>A player asked me to tackle the remaining slowdown. The game's original code is unchanged: it is the layer translating the CPS1 hardware to the Neo Geo that does less work on every frame.</p>
+<ul>
+<li><strong>Direct access</strong>: collision checks against the scenery, controller reads, background rows and HUD text now go through dedicated routines instead of the generic translation.</li>
+<li><strong>Sprites</strong>: the conversion skips empty HUD tiles and is no longer redone when the object list has not changed since the previous frame.</li>
+<li><strong>Wasted work removed</strong>: palettes, layer order and rain are no longer recomputed when nothing has moved.</li>
+</ul>
+<p>Measured on recorded test scenes, as the share of frames where the game keeps its normal speed:</p>
+<ul>
+<li>stage 1 storm: from about 56% to 68%;</li>
+<li>second half of stage 2 (sinking ground, burning village): from about 65% to 77%;</li>
+<li>stage 3: already close to full speed, it gains a little more.</li>
+</ul>
+<p>The picture does not change: frames were compared with version 1.1 on 41 test scenes.</p>
+<p>The storm is still the slowest part. At its busiest moments, the original game alone uses almost all of the CPU, and going further would take visual compromises. To gain speed, the tall grass no longer passes in front of Arthur there.</p>
+<h3>Reminder: music</h3>
+<p>The 1.1 post did not mention it: since the 1.1 tool released on November 14, the music stops correctly after a game over, Arthur's death or a continue, just like the arcade. Version 1.2 of course includes this fix.</p>
+<p>Keep the feedback coming, from real hardware and MiSTer alike!</p>

@@ -1,0 +1,26 @@
+---
+title: "Ghouls'n Ghosts NEO 1.2: menos ralentizaciones"
+layout: post
+date: 2026-12-04 15:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-04-v12"
+---
+<p>La versión 1.2 de la herramienta de construcción se descarga en la <a href="{{ '/es/juegos/daimakaimura-neo-geo/' | relative_url }}">página del juego</a> y sustituye a la 1.1: basta con volver a construir tus ROM con ella a partir de tu romset ghouls.zip. Solo cambia la ROM del programa (P1).</p>
+<h3>Menos ralentizaciones</h3>
+<p>Un jugador me pidió que me ocupara de las ralentizaciones que quedaban. El código original del juego no ha cambiado: es la capa que traduce el hardware CPS1 a la Neo Geo la que trabaja menos en cada imagen.</p>
+<ul>
+<li><strong>Accesos directos</strong>: las comprobaciones de colisión con el decorado, la lectura de los mandos, las filas del decorado y el texto del HUD pasan por rutinas propias en lugar de la traducción genérica.</li>
+<li><strong>Sprites</strong>: la conversión omite las casillas vacías del HUD y ya no se repite cuando la lista de objetos no ha cambiado desde la imagen anterior.</li>
+<li><strong>Trabajo inútil eliminado</strong>: las paletas, el orden de las capas y la lluvia ya no se recalculan cuando nada se ha movido.</li>
+</ul>
+<p>Medido en escenas de prueba grabadas, como porcentaje de imágenes en las que el juego mantiene su velocidad normal:</p>
+<ul>
+<li>tormenta del nivel 1: de un 56 % a un 68 % aproximadamente;</li>
+<li>segunda mitad del nivel 2 (suelo que se hunde, pueblo en llamas): de un 65 % a un 77 % aproximadamente;</li>
+<li>nivel 3: ya casi a velocidad completa, gana todavía un poco.</li>
+</ul>
+<p>La imagen no cambia: se han comparado las imágenes con las de la versión 1.1 en 41 escenas de prueba.</p>
+<p>La tormenta sigue siendo el tramo más lento. En sus momentos más cargados, el juego original ocupa por sí solo casi todo el procesador, e ir más allá exigiría concesiones visuales. Para ganar velocidad, la hierba alta ya no pasa por delante de Arthur en ella.</p>
+<h3>Recordatorio: la música</h3>
+<p>La entrada de la 1.1 no lo mencionaba: desde la herramienta 1.1 publicada el 14 de noviembre, la música se detiene correctamente tras un game over, la muerte de Arthur o un continue, como en el arcade. La versión 1.2 incluye por supuesto esta corrección.</p>
+<p>¡Seguid enviándome vuestros comentarios, tanto en hardware real como en MiSTer!</p>
