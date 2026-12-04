@@ -1,0 +1,46 @@
+---
+layout: jeu
+titre: "The Punisher Neo"
+title: "The Punisher Neo"
+plateforme: "ネオジオ（MVS/AES）"
+genre: "ベルトスクロールアクション"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "カプコンの『パニッシャー』（1993年、CPS1）のネオジオ用ファン移植。オリジナルの68000プログラムを使い、CPS1のハードウェアアクセスを変換します。"
+cover: /images/jeux/the-punisher-neo-geo/cover.png
+tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
+captures:
+  - /images/jeux/the-punisher-neo-geo/capture-1.png
+  - /images/jeux/the-punisher-neo-geo/capture-2.png
+  - /images/jeux/the-punisher-neo-geo/capture-3.png
+  - /images/jeux/the-punisher-neo-geo/capture-4.png
+  - /images/jeux/the-punisher-neo-geo/capture-5.png
+---
+<p><strong>The Punisher Neo：カプコンのベルトスクロールアクションをネオジオで（ファンプロジェクト、開発中）</strong></p>
+<p>マーベルコミックを原作とするカプコンのアーケード用ベルトスクロールアクション『<em>パニッシャー</em>』（1993年、CPS1 QSound）を、ネオジオ（MVS/AES）に移植するファンプロジェクトです。パニッシャーことフランク・キャッスルとニック・フューリーが、1人または2人でニューヨークを舞台にキングピンを追い詰めます。拳、ナイフ、拾った武器、手榴弾で戦います。</p>
+<h3>しくみ</h3>
+<p>リメイクでも再現でもありません。<strong>オリジナルの68000プログラムがそのままネオジオで動きます。</strong>CPS1基板とネオジオはどちらもモトローラ68000を搭載しているので、ゲームロジック、敵、タイミング、難易度はアーケード版のままです。変わるのはハードウェアへのアクセスだけで、CPS1のビデオチップ、入力、サウンドに触れる命令はすべて変換レイヤーに回され、ネオジオのハードウェアで画面を組み立て直します。</p>
+<p>私の<a href="{{ '/jp/games/daimakaimura-neo-geo/' | relative_url }}">大魔界村</a>や<a href="{{ '/jp/games/un-squadron-neo-geo/' | relative_url }}">U.N.スコードロン</a>の移植と同じ手法ですが、課題が2つ増えます。『パニッシャー』の68000はすでにネオジオと同じ12MHzで動いているため変換に使える余裕がまったくないこと、そして1.5MBのプログラムがネオジオのRAM領域にまで及んでいることです。</p>
+<h3>予定</h3>
+<ul>
+<li>アーケード版の全ステージ・全ボスを60fpsで</li>
+<li>2人同時プレイ（パニッシャーとニック・フューリー）</li>
+<li>アーケード版から録音したオリジナルの音楽と効果音（QSound）を、YM2610のADPCMで再生</li>
+<li>CPS1の横384ピクセルの画面を320ピクセルに合わせ、HUDを再配置</li>
+<li>BIOSメニューでのMVS設定、AESモード（STARTでクレジット、ポーズ）、起動時のオプション画面</li>
+<li>実機とMiSTerでのテスト</li>
+</ul>
+<h3>現在の状況</h3>
+<ul>
+<li>ROMセットの解析が完了：CPS-B-21 QS3基板、グラフィックマッパーPS63B、サウンドはQSound。</li>
+<li>プログラム上位部分（1〜1.5MBのデータ）をネオジオのRAM領域の外へ移動：453個のポインタを修正し、オリジナル版のステージ1で18,000フレームにわたりピクセル単位で一致することを確認。</li>
+<li>次の段階：他のステージでも同じ確認を行い、その後オリジナルのプログラムをネオジオで起動、グラフィック、サウンド、オプションへ。</li>
+</ul>
+<h3>注意事項</h3>
+<ul>
+<li>現在のスクリーンショットはオリジナルのアーケード版（MAME）です。</li>
+<li>カプコンおよびマーベルとは無関係の、非公認のファンプロジェクトです。『<em>パニッシャー</em>』© マーベル、ゲーム © カプコン。</li>
+<li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。ツールがお手持ちのMAME ROMセット（<code>punisher.zip</code>、ワールド版）からROMを再構築します。</li>
+<li>ご質問やご意見はコメント欄へどうぞ。</li>
+</ul>

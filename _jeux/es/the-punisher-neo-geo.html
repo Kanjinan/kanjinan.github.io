@@ -1,0 +1,46 @@
+---
+layout: jeu
+titre: "The Punisher Neo"
+title: "The Punisher Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Beat 'em up"
+statut: En desarrollo
+commentaires: true
+ordre: 1
+resume: "Port de fan de The Punisher (Capcom, 1993, CPS1) a Neo Geo: el programa 68000 original, con el hardware CPS1 traducido."
+cover: /images/jeux/the-punisher-neo-geo/cover.png
+tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
+captures:
+  - /images/jeux/the-punisher-neo-geo/capture-1.png
+  - /images/jeux/the-punisher-neo-geo/capture-2.png
+  - /images/jeux/the-punisher-neo-geo/capture-3.png
+  - /images/jeux/the-punisher-neo-geo/capture-4.png
+  - /images/jeux/the-punisher-neo-geo/capture-5.png
+---
+<p><strong>The Punisher Neo: el beat 'em up de Capcom en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
+<p>Un port de fan del juego arcade <em>The Punisher</em>, el beat 'em up de Capcom basado en los cómics de Marvel (1993, CPS1 QSound), a Neo Geo (MVS/AES). Frank Castle, el Castigador, y Nick Fury, solos o a dúo, persiguen a Kingpin por todo Nueva York: puños, cuchillos, armas recogidas del suelo y granadas.</p>
+<h3>Cómo funciona</h3>
+<p>No es un remake ni una recreación: <strong>el programa 68000 original se ejecuta tal cual en la Neo Geo</strong>. La placa CPS1 y la Neo Geo usan ambas un Motorola 68000, así que la lógica del juego, los enemigos, el ritmo y la dificultad siguen siendo los del arcade. Solo cambian los accesos al hardware: cada instrucción que toca los chips de vídeo, los controles o el sonido del CPS1 se redirige a una capa de traducción que reconstruye la imagen en el hardware de Neo Geo.</p>
+<p>Es la misma técnica que en mis ports de <a href="{{ '/es/juegos/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> y <a href="{{ '/es/juegos/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a>, con dos retos más: el 68000 de <em>The Punisher</em> ya funciona a 12 MHz, como el de la Neo Geo, así que no queda ningún margen para la traducción, y su programa de 1,5 MB invade la zona donde la Neo Geo tiene su RAM.</p>
+<h3>Previsto</h3>
+<ul>
+<li>El juego arcade completo, todas las fases y jefes, a 60 imágenes/s</li>
+<li>El modo de dos jugadores simultáneos (Punisher y Nick Fury)</li>
+<li>La música y los efectos de sonido originales (QSound), grabados del arcade y reproducidos en ADPCM por el YM2610</li>
+<li>La pantalla de 384 píxeles del CPS1 recortada a 320 píxeles, con el HUD reorganizado</li>
+<li>Ajustes MVS en el menú de la BIOS, modo AES (créditos con START y pausa) y una pantalla de opciones al arrancar</li>
+<li>Pruebas en hardware real y en MiSTer</li>
+</ul>
+<h3>Estado actual</h3>
+<ul>
+<li>Análisis del romset terminado: placa CPS-B-21 QS3, mapper gráfico PS63B, sonido QSound.</li>
+<li>La parte alta del programa (datos de 1 a 1,5 MB) se ha sacado de la zona de RAM de la Neo Geo: 453 punteros corregidos, validados en el juego original durante 18 000 imágenes de la fase 1, idénticas píxel a píxel.</li>
+<li>Próximos pasos: la misma comprobación en las demás fases y, después, arrancar el programa original en la Neo Geo, gráficos, sonido y opciones.</li>
+</ul>
+<h3>Notas</h3>
+<ul>
+<li>Por ahora, las capturas muestran el juego arcade original (MAME).</li>
+<li>Proyecto de fan, sin relación con Capcom ni con Marvel ni aprobado por ellos. <em>The Punisher</em> © Marvel; juego © Capcom.</li>
+<li>Como en mis otros ports, no se distribuirá ningún dato del juego original: la herramienta reconstruirá las ROM a partir de tu propio romset de MAME (<code>punisher.zip</code>, versión mundial).</li>
+<li>¿Alguna pregunta o comentario? Dímelo en los comentarios.</li>
+</ul>
