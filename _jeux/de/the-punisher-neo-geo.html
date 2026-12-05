@@ -16,6 +16,9 @@ captures:
   - /images/jeux/the-punisher-neo-geo/capture-3.png
   - /images/jeux/the-punisher-neo-geo/capture-4.png
   - /images/jeux/the-punisher-neo-geo/capture-5.png
+  - /images/jeux/the-punisher-neo-geo/capture-6.png
+  - /images/jeux/the-punisher-neo-geo/capture-7.png
+  - /images/jeux/the-punisher-neo-geo/capture-8.png
 ---
 <p><strong>The Punisher Neo: Capcoms Beat 'em up auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
 <p>Eine Fan-Portierung des Arcade-Spiels <em>The Punisher</em>, Capcoms Beat 'em up nach den Marvel-Comics (1993, CPS1 QSound), auf das Neo Geo (MVS/AES). Frank Castle, der Punisher, und Nick Fury jagen allein oder zu zweit den Kingpin quer durch New York: mit Fäusten, Messern, aufgesammelten Waffen und Granaten.</p>
@@ -33,13 +36,18 @@ captures:
 </ul>
 <h3>Aktueller Stand</h3>
 <ul>
-<li>Analyse des ROM-Sets abgeschlossen: CPS-B-21-QS3-Platine, Grafik-Mapper PS63B, QSound-Sound.</li>
-<li>Der obere Teil des Programms (Daten von 1 bis 1,5 MB) ist aus dem Neo-Geo-RAM-Bereich verschoben: 453 Zeiger korrigiert, im Originalspiel über 18.000 Bilder von Stage 1 geprüft, pixelgenau identisch.</li>
-<li>Nächste Schritte: dieselbe Prüfung für die anderen Stages, danach Start des originalen Programms auf dem Neo Geo, Grafik, Sound und Optionen.</li>
+<li>Das originale Programm läuft auf dem Neo Geo: Warnhinweis, Intro, Titelbild, Top 50, Charakterwahl und Spiel.</li>
+<li>Alle Stages und das Ende starten und laufen ohne Absturz (15.000 Bilder pro Stage in MAME); Start auf MiSTer (MVS-Modus) bestätigt.</li>
+<li>Der obere Teil des Programms ist vollständig aus dem Neo-Geo-RAM verschoben: über 3.000 Zeiger korrigiert, in allen Stages des Originalspiels erfasst.</li>
+<li>Sound: Musik und Soundeffekte vom Arcade-Spiel aufgenommen, vom YM2610 abgespielt, mit Stereo und Loop-Effekten.</li>
+<li>Bildschirm auf 320 Pixel zugeschnitten, HUD je nach Spielerzahl neu angeordnet, zu breite Texte neu umbrochen.</li>
+<li>Intro bildgenau identisch mit dem Original; Ruckler im Intro und beim Laden behoben.</li>
+<li>Vorerst nur MVS: Im AES-Modus (Konsole) fordert eine Meldung auf, das System auf MVS umzustellen.</li>
+<li>Noch zu tun: Anzeigeprioritäten zwischen den Ebenen, Text des Abspanns, einige Ruckler beim Laden, AES-Modus und Optionen, Tests auf echter Hardware.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots zeigen vorerst das originale Arcade-Spiel (MAME).</li>
+<li>Die Screenshots stammen aus der Portierung (Entwicklungsversion) in MAME.</li>
 <li>Fanprojekt, weder mit Capcom noch mit Marvel verbunden oder von ihnen genehmigt. <em>The Punisher</em> © Marvel; Spiel © Capcom.</li>
 <li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Das Tool baut die ROMs aus eurem eigenen MAME-ROM-Set (<code>punisher.zip</code>, Weltversion) neu auf.</li>
 <li>Fragen oder Anmerkungen? Schreibt sie in die Kommentare.</li>
