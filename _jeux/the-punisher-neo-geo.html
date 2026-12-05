@@ -5,6 +5,11 @@ title: "The Punisher Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Beat'em up"
 statut: En développement
+outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.1.zip
+outil_version: "0.1"
+outil_romset: punisher.zip
+outil_mame: true
+outil_steps: "Placez <code>punisher.zip</code> (version mondiale) dans le dossier de l'outil, avec <code>qsound.zip</code> s'il n'est pas déjà dans le dossier roms de votre MAME, puis double-cliquez sur <strong>Construire - Build.bat</strong> : les sons sont enregistrés dans votre MAME, comptez quelques minutes. Vous obtenez le fichier <code>.neo</code> pour NeoSD / MiSTer (système en MVS) et les ROM pour MAME."
 commentaires: true
 ordre: 1
 resume: "Portage de fan de The Punisher (Capcom, 1993, CPS1) sur Neo Geo : le programme 68000 d'origine, avec le matériel CPS1 traduit."
@@ -36,19 +41,21 @@ captures:
 </ul>
 <h3>État actuel</h3>
 <ul>
-<li>Le programme d'origine tourne sur la Neo Geo : avertissement, intro, écran titre, Top 50, choix du personnage et parties.</li>
-<li>Tous les stages et la fin se lancent et tournent sans plantage (15 000 images par stage dans MAME) ; démarrage confirmé sur MiSTer (mode MVS).</li>
+<li>Le jeu complet tourne sur la Neo Geo, à un ou deux joueurs : avertissement, intro, écran titre, Top 50, choix du personnage, tous les stages, écran de continue, GAME OVER et fin.</li>
+<li>Tous les stages tournent sans plantage (12 000 images par stage dans MAME, grenades comprises) ; démarrage confirmé sur MiSTer (mode MVS).</li>
 <li>Partie haute du programme entièrement déplacée hors de la RAM Neo Geo : plus de 3 000 pointeurs corrigés, relevés sur tous les stages du jeu original.</li>
 <li>Son : musiques et bruitages enregistrés depuis l'arcade, joués par le YM2610, avec la stéréo et les bruitages en boucle.</li>
-<li>Écran recadré à 320 px, HUD réorganisé selon le nombre de joueurs, textes trop larges remis en page.</li>
-<li>Intro identique à l'original à l'image près, lenteurs de l'intro et des chargements corrigées.</li>
+<li>Écran recadré à 320 px : tout le HUD tient dans la zone visible d'un écran cathodique, réorganisé selon le nombre de joueurs ; textes trop larges remis en page ; écran de continue et compte à rebours en place.</li>
+<li>La protection anti-modification du jeu est respectée : à partir du stage 2, les ennemis ne meurent plus tout seuls.</li>
+<li>Priorités d'affichage du CPS1 rendues (palmiers, bus du stage 1 devant les personnages) ; flash rouge des grenades bien plus fluide ; un blocage pendant le combat contre Scully corrigé.</li>
+<li>Ralentissements en jeu réduits d'environ un tiers ; intro identique à l'original à l'image près.</li>
 <li>Pour l'instant MVS seulement : en mode AES (console), un message demande de passer le système en MVS.</li>
-<li>Reste à faire : priorités d'affichage entre les plans, textes du générique de fin, quelques ralentissements aux chargements, mode AES et options, tests sur vrai matériel.</li>
+<li>Reste à faire : quelques ralentissements dans les passages chargés, certains effets de priorité, le panneau GO vers la gauche, le texte du générique de fin, le mode AES et les options, des tests sur vrai matériel.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Les captures sont prises dans MAME sur le portage (version de développement).</li>
 <li>Projet de fan, sans lien avec Capcom ni Marvel, ni approuvé par eux. <em>The Punisher</em> © Marvel ; jeu © Capcom.</li>
-<li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : l'outil reconstruira les ROM à partir de votre propre romset MAME (<code>punisher.zip</code>, version mondiale).</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessous (version de test 0.1) reconstruit les ROM à partir de votre propre romset MAME (<code>punisher.zip</code>, version mondiale).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

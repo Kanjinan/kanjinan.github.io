@@ -5,6 +5,11 @@ title: "The Punisher Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Beat 'em up"
 statut: En desarrollo
+outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.1.zip
+outil_version: "0.1"
+outil_romset: punisher.zip
+outil_mame: true
+outil_steps: "Coloca <code>punisher.zip</code> (versión mundial) en la carpeta de la herramienta, junto con <code>qsound.zip</code> si no está ya en la carpeta roms de tu MAME, y haz doble clic en <strong>Construire - Build.bat</strong>: los sonidos se graban en tu MAME, tarda unos minutos. Obtendrás el archivo <code>.neo</code> para NeoSD / MiSTer (sistema en MVS) y las ROM para MAME."
 commentaires: true
 ordre: 1
 resume: "Port de fan de The Punisher (Capcom, 1993, CPS1) a Neo Geo: el programa 68000 original, con el hardware CPS1 traducido."
@@ -36,19 +41,21 @@ captures:
 </ul>
 <h3>Estado actual</h3>
 <ul>
-<li>El programa original funciona en la Neo Geo: aviso, intro, pantalla de título, Top 50, selección de personaje y partidas.</li>
-<li>Todas las fases y el final arrancan y funcionan sin cuelgues (15 000 imágenes por fase en MAME); arranque confirmado en MiSTer (modo MVS).</li>
+<li>El juego completo funciona en la Neo Geo, con uno o dos jugadores: aviso, intro, pantalla de título, Top 50, selección de personaje, todas las fases, pantalla de continuar, GAME OVER y final.</li>
+<li>Todas las fases funcionan sin cuelgues (12 000 imágenes por fase en MAME, granadas incluidas); arranque confirmado en MiSTer (modo MVS).</li>
 <li>La parte alta del programa, totalmente sacada de la RAM de la Neo Geo: más de 3000 punteros corregidos, recogidos en todas las fases del juego original.</li>
 <li>Sonido: música y efectos grabados del arcade, reproducidos por el YM2610, con estéreo y efectos en bucle.</li>
-<li>Pantalla recortada a 320 píxeles, HUD reorganizado según el número de jugadores, textos demasiado anchos recolocados.</li>
-<li>Intro idéntica al original imagen a imagen; corregidas las ralentizaciones de la intro y de las cargas.</li>
+<li>Pantalla recortada a 320 píxeles: todo el HUD cabe en la zona visible de una pantalla CRT, reorganizado según el número de jugadores; textos demasiado anchos recolocados; pantalla de continuar y cuenta atrás correctas.</li>
+<li>Se respeta la comprobación antimodificación del juego: a partir de la fase 2, los enemigos ya no mueren solos.</li>
+<li>Prioridades de visualización del CPS1 reproducidas (palmeras, el autobús de la fase 1 delante de los personajes); destello rojo de las granadas mucho más fluido; corregido un bloqueo en el combate contra Scully.</li>
+<li>Ralentizaciones en juego reducidas en alrededor de un tercio; intro idéntica al original imagen a imagen.</li>
 <li>Por ahora solo MVS: en modo AES (consola), un mensaje pide cambiar el sistema a MVS.</li>
-<li>Pendiente: prioridades de visualización entre planos, textos de los créditos finales, algunas ralentizaciones en las cargas, modo AES y opciones, pruebas en hardware real.</li>
+<li>Pendiente: algunas ralentizaciones en las escenas cargadas, ciertos efectos de prioridad, el cartel GO hacia la izquierda, el texto de los créditos finales, el modo AES y las opciones, pruebas en hardware real.</li>
 </ul>
 <h3>Notas</h3>
 <ul>
 <li>Las capturas están tomadas en MAME del port (versión de desarrollo).</li>
 <li>Proyecto de fan, sin relación con Capcom ni con Marvel ni aprobado por ellos. <em>The Punisher</em> © Marvel; juego © Capcom.</li>
-<li>Como en mis otros ports, no se distribuirá ningún dato del juego original: la herramienta reconstruirá las ROM a partir de tu propio romset de MAME (<code>punisher.zip</code>, versión mundial).</li>
+<li>Como en mis otros ports, no se distribuye ningún dato del juego original: la herramienta de abajo (versión de prueba 0.1) reconstruye las ROM a partir de tu propio romset de MAME (<code>punisher.zip</code>, versión mundial).</li>
 <li>¿Alguna pregunta o comentario? Dímelo en los comentarios.</li>
 </ul>
