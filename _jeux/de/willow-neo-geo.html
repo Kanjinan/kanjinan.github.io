@@ -1,0 +1,43 @@
+---
+layout: jeu
+titre: "Willow Neo"
+title: "Willow Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Action-Plattformer"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von Willow (Capcom, 1989, CPS1) auf das Neo Geo: das originale 68000-Programm, die CPS1-Hardware wird übersetzt."
+cover: /images/jeux/willow-neo-geo/cover.jpg
+tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
+captures:
+  - /images/jeux/willow-neo-geo/flyer-1.jpg
+  - /images/jeux/willow-neo-geo/flyer-2.jpg
+---
+<p><strong>Willow Neo: Capcoms Actionspiel auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
+<p>Eine Fan-Portierung des Arcade-Spiels <em>Willow</em>, Capcoms Action-Plattformer nach dem Lucasfilm-Film (1989, CPS1), auf das Neo Geo (MVS/AES). Von Stage zu Stage spielt man abwechselnd Willow, den Zauberlehrling, und Madmartigan, den Schwertkämpfer, um die kleine Elora zu beschützen und Königin Bavmorda zu besiegen. Mit dem gesammelten Gold kauft man in den Läden neue Zauber und neue Schwerter.</p>
+<h3>So funktioniert es</h3>
+<p>Das ist weder ein Remake noch eine Nachbildung: <strong>Das originale 68000-Programm läuft unverändert auf dem Neo Geo</strong>. Die CPS1-Platine und das Neo Geo haben beide einen Motorola 68000; Spiellogik, Gegner, Tempo und Schwierigkeit bleiben also die der Arcade-Fassung. Nur die Hardwarezugriffe ändern sich: Jeder Befehl, der die Videochips, die Steuerung oder den Sound des CPS1 anspricht, wird an eine Übersetzungsschicht umgeleitet, die das Bild auf der Neo-Geo-Hardware neu aufbaut.</p>
+<p>Es ist dieselbe Technik wie bei meinen Portierungen von <a href="{{ '/de/spiele/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/de/spiele/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> und <a href="{{ '/de/spiele/the-punisher-neo-geo/' | relative_url }}">The Punisher</a>. <em>Willow</em> ist <em>U.N. Squadron</em> sehr ähnlich: dieselbe Platinengeneration, dieselbe Soundschaltung und ein 68000 mit 10 MHz, der der Übersetzung auf dem 12-MHz-68000 des Neo Geo Spielraum lässt.</p>
+<h3>Geplant</h3>
+<ul>
+<li>Das komplette Arcade-Spiel, alle 6 Stages und alle Bosse, mit 60 Bildern/s</li>
+<li>Willow und Madmartigan im Wechsel, mit Zaubern, Schwertern und Läden</li>
+<li>Die originale Musik, Soundeffekte und Stimmen, aus der Arcade-Fassung aufgenommen und vom YM2610 als ADPCM abgespielt</li>
+<li>Der 384-px-Bildschirm des CPS1 auf 320 px zugeschnitten, mit neu angeordnetem HUD</li>
+<li>MVS-Einstellungen im BIOS-Menü, AES-Modus (Credits über START und Pause) und ein Optionsbildschirm beim Start</li>
+<li>Tests auf echter Hardware und auf MiSTer</li>
+</ul>
+<h3>Aktueller Stand</h3>
+<ul>
+<li>Das Projekt hat begonnen: Das ROM-Set wurde in MAME analysiert (Videoregister, Hardwarezugriffe, Sounds und Einstellungen erfasst).</li>
+<li>Übersetzungsschicht von <em>U.N. Squadron</em> übernommen und an die <em>Willow</em>-Platine angepasst; Grafiken konvertiert und Sounds aus der Arcade-Fassung aufgenommen.</li>
+<li>Erster vollständiger Build erstellt; am Start des Spiels auf dem Neo Geo wird gerade gearbeitet.</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Bilder sind vorerst die amerikanischen und japanischen Arcade-Flyer (Vorder- und Rückseite); Screenshots der Portierung folgen, sobald das Spiel etwas anzeigt.</li>
+<li>Fanprojekt, weder mit Capcom noch mit Lucasfilm verbunden oder von ihnen genehmigt. <em>Willow</em> © Lucasfilm Ltd.; Spiel © Capcom.</li>
+<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Tool wird die ROMs aus eurem eigenen MAME-ROM-Set (<code>willow.zip</code>, Weltversion) neu aufbauen.</li>
+<li>Fragen oder Anmerkungen? Schreibt sie in die Kommentare.</li>
+</ul>
