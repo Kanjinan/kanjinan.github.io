@@ -5,8 +5,8 @@ title: "The Punisher Neo"
 plateforme: "ネオジオ（MVS/AES）"
 genre: "ベルトスクロールアクション"
 statut: 開発中
-outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.1.zip
-outil_version: "0.1"
+outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.2.zip
+outil_version: "0.2"
 outil_romset: punisher.zip
 outil_mame: true
 outil_steps: "<code>punisher.zip</code>（ワールド版）をツールのフォルダに置き、MAMEのromsフォルダにまだなければ <code>qsound.zip</code> も一緒に置いてから、<strong>Construire - Build.bat</strong> をダブルクリックします。サウンドはお使いのMAMEで録音されるため、数分かかります。NeoSD / MiSTer 用の <code>.neo</code> ファイル（システムはMVSに設定）とMAME用のROMができあがります。"
@@ -49,13 +49,14 @@ captures:
 <li>ゲームの改造チェックに対応：ステージ2以降で敵がひとりでに倒れる現象を解消。</li>
 <li>CPS1の表示優先度を再現（ヤシの木、ステージ1のバスがキャラクターの手前に）。グレネードの赤いフラッシュが大幅に滑らかに。スカリー戦でのフリーズを修正。</li>
 <li>ゲーム中の処理落ちを約3分の1削減。イントロはオリジナルとフレーム単位で一致。</li>
+<li>バージョン0.2：乱戦がより滑らかに。画面が非常に混み合ったとき（1ラインに96スプライト超、ネオジオの上限）は、プレイヤーや手前の背景ではなく奥の敵から消えるように。ステージ3のバーのスツールとカウンターがキャラクターの手前に。デモ画面のサウンドを初期設定でオンに。ずれていたTOP 50を修正。</li>
 <li>現時点ではMVS専用：AES（家庭用）モードではMVSへの切り替えを促すメッセージが表示されます。</li>
-<li>残りの作業：混み合う場面での一部の処理落ち、一部の優先度表示、左向きのGO表示、エンディングのスタッフロール、AESモードとオプション、実機でのテスト。</li>
+<li>残りの作業：非常に混み合う場面での一部の処理落ち、一部の優先度表示、左向きのGO表示、エンディングのスタッフロール、AESモードとオプション、実機でのテスト。</li>
 </ul>
 <h3>注意事項</h3>
 <ul>
 <li>スクリーンショットは移植版（開発中）をMAMEで撮影したものです。</li>
 <li>カプコンおよびマーベルとは無関係の、非公認のファンプロジェクトです。『<em>パニッシャー</em>』© マーベル、ゲーム © カプコン。</li>
-<li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。下のツール（テスト版0.1）がお手持ちのMAME ROMセット（<code>punisher.zip</code>、ワールド版）からROMを再構築します。</li>
+<li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。下のツール（テスト版0.2）がお手持ちのMAME ROMセット（<code>punisher.zip</code>、ワールド版）からROMを再構築します。</li>
 <li>ご質問やご意見はコメント欄へどうぞ。</li>
 </ul>

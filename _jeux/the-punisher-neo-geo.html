@@ -5,8 +5,8 @@ title: "The Punisher Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Beat'em up"
 statut: En développement
-outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.1.zip
-outil_version: "0.1"
+outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.2.zip
+outil_version: "0.2"
 outil_romset: punisher.zip
 outil_mame: true
 outil_steps: "Placez <code>punisher.zip</code> (version mondiale) dans le dossier de l'outil, avec <code>qsound.zip</code> s'il n'est pas déjà dans le dossier roms de votre MAME, puis double-cliquez sur <strong>Construire - Build.bat</strong> : les sons sont enregistrés dans votre MAME, comptez quelques minutes. Vous obtenez le fichier <code>.neo</code> pour NeoSD / MiSTer (système en MVS) et les ROM pour MAME."
@@ -49,13 +49,14 @@ captures:
 <li>La protection anti-modification du jeu est respectée : à partir du stage 2, les ennemis ne meurent plus tout seuls.</li>
 <li>Priorités d'affichage du CPS1 rendues (palmiers, bus du stage 1 devant les personnages) ; flash rouge des grenades bien plus fluide ; un blocage pendant le combat contre Scully corrigé.</li>
 <li>Ralentissements en jeu réduits d'environ un tiers ; intro identique à l'original à l'image près.</li>
+<li>Version 0.2 : jeu plus fluide dans les mêlées ; quand l'écran est très chargé (plus de 96 sprites sur une ligne, limite de la Neo Geo), ce sont les ennemis du fond qui s'effacent, plus le joueur ni le décor de premier plan ; tabourets et comptoir du bar (stage 3) devant les personnages ; son du mode démo actif par défaut ; Top 50 qui se décalait corrigé.</li>
 <li>Pour l'instant MVS seulement : en mode AES (console), un message demande de passer le système en MVS.</li>
-<li>Reste à faire : quelques ralentissements dans les passages chargés, certains effets de priorité, le panneau GO vers la gauche, le texte du générique de fin, le mode AES et les options, des tests sur vrai matériel.</li>
+<li>Reste à faire : quelques ralentissements dans les passages très chargés, certains effets de priorité, le panneau GO vers la gauche, le texte du générique de fin, le mode AES et les options, des tests sur vrai matériel.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Les captures sont prises dans MAME sur le portage (version de développement).</li>
 <li>Projet de fan, sans lien avec Capcom ni Marvel, ni approuvé par eux. <em>The Punisher</em> © Marvel ; jeu © Capcom.</li>
-<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessous (version de test 0.1) reconstruit les ROM à partir de votre propre romset MAME (<code>punisher.zip</code>, version mondiale).</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessous (version de test 0.2) reconstruit les ROM à partir de votre propre romset MAME (<code>punisher.zip</code>, version mondiale).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

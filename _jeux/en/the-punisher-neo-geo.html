@@ -5,8 +5,8 @@ title: "The Punisher Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Beat 'em up"
 statut: In development
-outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.1.zip
-outil_version: "0.1"
+outil: /fichiers/the-punisher-neo-geo/Punisher_NEO_Builder_0.2.zip
+outil_version: "0.2"
 outil_romset: punisher.zip
 outil_mame: true
 outil_steps: "Put <code>punisher.zip</code> (world version) in the tool's folder, along with <code>qsound.zip</code> if it is not already in your MAME roms folder, then double-click <strong>Construire - Build.bat</strong>: the sounds are recorded in your MAME, which takes a few minutes. You get the <code>.neo</code> file for NeoSD / MiSTer (system set to MVS) and the ROMs for MAME."
@@ -49,13 +49,14 @@ captures:
 <li>The game's anti-tampering check is satisfied: from stage 2 on, enemies no longer die on their own.</li>
 <li>CPS1 display priorities rendered (palm trees, the stage 1 bus in front of the characters); much smoother red grenade flash; a freeze during the Scully fight fixed.</li>
 <li>In-game slowdowns cut by about a third; intro identical to the original frame by frame.</li>
+<li>Version 0.2: smoother big fights; on very busy screens (over 96 sprites on a line, the Neo Geo limit), background enemies now drop out first, no longer the player or the foreground scenery; the stage 3 bar stools and counter in front of the characters; attract mode sound on by default; the shifting Top 50 list fixed.</li>
 <li>MVS only for now: in AES (console) mode, a message asks you to switch the system to MVS.</li>
-<li>Still to do: some slowdowns in busy scenes, some priority effects, the left-pointing GO sign, the ending credits text, AES mode and options, testing on real hardware.</li>
+<li>Still to do: some slowdowns in very busy scenes, some priority effects, the left-pointing GO sign, the ending credits text, AES mode and options, testing on real hardware.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>The screenshots are taken in MAME from the port (development version).</li>
 <li>Fan project, not affiliated with or endorsed by Capcom or Marvel. <em>The Punisher</em> © Marvel; game © Capcom.</li>
-<li>As with my other ports, no original game data is distributed: the tool below (test version 0.1) rebuilds the ROMs from your own MAME romset (<code>punisher.zip</code>, world version).</li>
+<li>As with my other ports, no original game data is distributed: the tool below (test version 0.2) rebuilds the ROMs from your own MAME romset (<code>punisher.zip</code>, world version).</li>
 <li>Questions or feedback? Let me know in the comments.</li>
 </ul>
