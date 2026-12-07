@@ -1,0 +1,55 @@
+---
+layout: jeu
+titre: "OutRun Neo"
+title: "OutRun Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Racing"
+statut: In development
+commentaires: true
+ordre: 1
+resume: "Fan port of OutRun (Sega, 1986) to the Neo Geo: the original 68000 program runs the race, and the road is rebuilt line by line."
+cover: /images/jeux/outrun-neo-geo/cover.jpg
+tags: ["sega", "neogeo", "Pseudo-3D", "Pixel Art"]
+captures:
+  - /images/jeux/outrun-neo-geo/capture-1.png
+  - /images/jeux/outrun-neo-geo/capture-2.png
+  - /images/jeux/outrun-neo-geo/capture-3.png
+  - /images/jeux/outrun-neo-geo/flyer-1.jpg
+  - /images/jeux/outrun-neo-geo/flyer-2.jpg
+  - /images/jeux/outrun-neo-geo/borne-1.jpg
+  - /images/jeux/outrun-neo-geo/borne-2.jpg
+  - /images/jeux/outrun-neo-geo/logo.jpg
+---
+<p><strong>OutRun Neo: Sega's legendary racer on the Neo Geo (fan project, in development)</strong></p>
+<p>A fan port of the arcade game <em>OutRun</em> (Sega, 1986) to the Neo Geo (MVS/AES). Behind the wheel of a red convertible, with your passenger beside you, you race against the clock through five stages. At the end of each stage the road forks in two: fifteen sceneries and five different goals. And before the start, you pick your music on the radio.</p>
+<h3>How it works</h3>
+<p>The <em>OutRun</em> board has two 68000s: one runs the game, the other computes the road for a dedicated chip. I measured their load in MAME, during a race: together they need about 1.25 times a full 68000. The Neo Geo has only one, at 12 MHz, so running both programs as they are is out of the question.</p>
+<p>The port is a hybrid:</p>
+<ul>
+<li><strong>The original main program runs unchanged</strong>, as in my ports of <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a> and <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">Willow</a>: the racing logic, the traffic, the timer and the difficulty are those of the arcade. Only the accesses to the Sega hardware are redirected to a translation layer.</li>
+<li><strong>The second processor is replaced</strong>: the road is recomputed 30 times per second and drawn line by line by a raster engine already proven on the Neo Geo, a chain of sprites cut again on every screen line.</li>
+<li><strong>Sprites</strong>: Sega's chip both enlarges and shrinks sprites, while the Neo Geo can only shrink them. Sprites shown large (the palm trees, for example) are therefore stored enlarged in ROM, and the Neo Geo shrink does the rest.</li>
+</ul>
+<p>The goal is 30 frames per second, the arcade's own rate. The measurements show it will fit, but without much headroom.</p>
+<h3>Planned</h3>
+<ul>
+<li>The complete arcade game: the 5 stages, the 15 sceneries, the forks and the 5 endings</li>
+<li>The original music to pick on the radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), sound effects and voices, recorded from the arcade and played as ADPCM by the YM2610</li>
+<li>MVS settings in the BIOS menu and AES mode</li>
+<li>Tests on real hardware and on MiSTer</li>
+</ul>
+<h3>Current status</h3>
+<ul>
+<li>The project has just started (December 2026). It is still a study: nothing is playable yet.</li>
+<li>Load measurement of the two arcade processors: done, and it is what set the hybrid architecture.</li>
+<li>Sprites: Sega's graphics format is decoded (284 different sprites found in the attract mode and the first stage); a test ROM shows them on the Neo Geo with hardware shrink, in the right colors.</li>
+<li>Road: the road of the first stage, recorded in MAME, is replayed on the Neo Geo by the line-by-line engine, curves and hills included, at 30 frames per second (the three screenshots).</li>
+<li>Next step: running the original program of the main processor on the Neo Geo.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The screenshots come from a test ROM in MAME: the road alone, with no scenery or car; the numbers at the bottom left are debug information. They are followed by the Japanese flyer (front and back), the two cabinets and the logo; the cover is the Spanish flyer.</li>
+<li>Fan project, not affiliated with or endorsed by Sega. <em>OutRun</em> © Sega.</li>
+<li>As with my other ports, no data from the original game will be distributed: a tool will rebuild the ROMs from your own MAME romset (<code>outrun.zip</code>).</li>
+<li>A question, a comment? Let me know in the comments.</li>
+</ul>

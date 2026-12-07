@@ -1,0 +1,55 @@
+---
+layout: jeu
+titre: "OutRun Neo"
+title: "OutRun Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "レース"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "アウトラン（セガ、1986年）のネオジオ向けファン移植。レースはオリジナルの68000プログラム、道路はラインごとに再構築。"
+cover: /images/jeux/outrun-neo-geo/cover.jpg
+tags: ["sega", "neogeo", "Pseudo-3D", "Pixel Art"]
+captures:
+  - /images/jeux/outrun-neo-geo/capture-1.png
+  - /images/jeux/outrun-neo-geo/capture-2.png
+  - /images/jeux/outrun-neo-geo/capture-3.png
+  - /images/jeux/outrun-neo-geo/flyer-1.jpg
+  - /images/jeux/outrun-neo-geo/flyer-2.jpg
+  - /images/jeux/outrun-neo-geo/borne-1.jpg
+  - /images/jeux/outrun-neo-geo/borne-2.jpg
+  - /images/jeux/outrun-neo-geo/logo.jpg
+---
+<p><strong>OutRun Neo：セガの名作レースゲームをネオジオで（ファンプロジェクト、開発中）</strong></p>
+<p>アーケードゲーム『アウトラン』（セガ、1986年）のネオジオ（MVS/AES）向けファン移植です。助手席に彼女を乗せた赤いオープンカーで、5つのステージを時間内に走り抜けます。各ステージの終わりで道は二手に分かれ、15のシーンと5つのゴールがあります。スタート前にはラジオで曲を選べます。</p>
+<h3>しくみ</h3>
+<p>『アウトラン』の基板には68000が2つあります。1つはゲーム本体を、もう1つは専用チップのために道路を計算します。MAMEでレース中の負荷を測ったところ、2つ合わせて68000約1.25個分でした。ネオジオの68000は12MHzの1つだけなので、2つのプログラムをそのまま動かすことはできません。</p>
+<p>そこで移植はハイブリッド方式です：</p>
+<ul>
+<li><strong>メインプログラムはオリジナルのまま動作</strong>：<a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">大魔界村</a>、<a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">パニッシャー</a>、<a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">ウィロー</a>の移植と同じく、レースのロジック、交通、タイム、難易度はアーケードそのままです。セガのハードウェアへのアクセスだけを変換レイヤーに振り向けます。</li>
+<li><strong>2つ目のCPUは置き換え</strong>：道路は毎秒30回計算し直し、ネオジオで実績のあるラスターエンジン（画面のラインごとに切り直すスプライトの列）でライン単位に描画します。</li>
+<li><strong>スプライト</strong>：セガのチップは拡大も縮小もできますが、ネオジオは縮小のみです。大きく表示されるスプライト（ヤシの木など）は拡大した状態でROMに収め、残りはネオジオの縮小機能で処理します。</li>
+</ul>
+<p>目標はアーケードと同じ毎秒30フレームです。測定では収まりますが、余裕は大きくありません。</p>
+<h3>予定</h3>
+<ul>
+<li>アーケード版の完全移植：5ステージ、15シーン、分岐、5つのエンディング</li>
+<li>ラジオで選べるオリジナル曲（「Magical Sound Shower」「Passing Breeze」「Splash Wave」）、効果音、音声をアーケードから録音し、YM2610のADPCMで再生</li>
+<li>BIOSメニューでのMVS設定とAESモード</li>
+<li>実機とMiSTerでのテスト</li>
+</ul>
+<h3>現在の状況</h3>
+<ul>
+<li>プロジェクトは始まったばかりです（2026年12月）。まだ調査段階で、遊べる状態ではありません。</li>
+<li>アーケードの2つのCPUの負荷測定：完了。この結果でハイブリッド方式に決めました。</li>
+<li>スプライト：セガのグラフィック形式を解析済み（デモと第1ステージで284種類を確認）。テストROMでネオジオのハードウェア縮小を使い、正しい色で表示できています。</li>
+<li>道路：MAMEで記録した第1ステージの道路を、カーブと起伏も含めてネオジオのラインエンジンで毎秒30フレームで再生できています（3枚のスクリーンショット）。</li>
+<li>次のステップ：メインCPUのオリジナルプログラムをネオジオで動かすこと。</li>
+</ul>
+<h3>注意事項</h3>
+<ul>
+<li>スクリーンショットはMAME上のテストROMのもので、背景も車もない道路だけです。左下の数字はデバッグ情報です。続いて日本版チラシ（表・裏）、2種類の筐体、ロゴ。カバーはスペイン版チラシです。</li>
+<li>ファンプロジェクトであり、セガとは無関係で、セガの承認も受けていません。『アウトラン』© セガ。</li>
+<li>ほかの移植と同じく、オリジナルゲームのデータは一切配布しません。お手持ちのMAMEロムセット（<code>outrun.zip</code>）からROMを作るツールを用意する予定です。</li>
+<li>質問やご意見はコメント欄へどうぞ。</li>
+</ul>

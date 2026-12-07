@@ -1,0 +1,55 @@
+---
+layout: jeu
+titre: "OutRun Neo"
+title: "OutRun Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Rennspiel"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von OutRun (Sega, 1986) auf das Neo Geo: das originale 68000-Programm für das Rennen, die Straße Zeile für Zeile neu aufgebaut."
+cover: /images/jeux/outrun-neo-geo/cover.jpg
+tags: ["sega", "neogeo", "Pseudo-3D", "Pixel Art"]
+captures:
+  - /images/jeux/outrun-neo-geo/capture-1.png
+  - /images/jeux/outrun-neo-geo/capture-2.png
+  - /images/jeux/outrun-neo-geo/capture-3.png
+  - /images/jeux/outrun-neo-geo/flyer-1.jpg
+  - /images/jeux/outrun-neo-geo/flyer-2.jpg
+  - /images/jeux/outrun-neo-geo/borne-1.jpg
+  - /images/jeux/outrun-neo-geo/borne-2.jpg
+  - /images/jeux/outrun-neo-geo/logo.jpg
+---
+<p><strong>OutRun Neo: Segas legendäres Rennspiel auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
+<p>Eine Fan-Portierung des Arcade-Spiels <em>OutRun</em> (Sega, 1986) auf das Neo Geo (MVS/AES). Am Steuer eines roten Cabrios, die Beifahrerin an der Seite, fährt man gegen die Uhr durch fünf Etappen. Am Ende jeder Etappe gabelt sich die Straße: fünfzehn Landschaften und fünf verschiedene Ziele. Und vor dem Start wählt man seine Musik im Radio.</p>
+<h3>So funktioniert es</h3>
+<p>Die <em>OutRun</em>-Platine hat zwei 68000: Der eine führt das Spiel aus, der andere berechnet die Straße für einen eigenen Chip. Ich habe ihre Auslastung in MAME während eines Rennens gemessen: Zusammen brauchen sie etwa das 1,25-Fache eines ganzen 68000. Das Neo Geo hat nur einen, mit 12 MHz. Beide Programme unverändert laufen zu lassen, ist also ausgeschlossen.</p>
+<p>Die Portierung ist hybrid:</p>
+<ul>
+<li><strong>Das originale Hauptprogramm läuft unverändert</strong>, wie bei meinen Portierungen von <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a> und <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">Willow</a>: Rennlogik, Verkehr, Zeitlimit und Schwierigkeit bleiben die der Arcade. Nur die Zugriffe auf die Sega-Hardware werden auf eine Übersetzungsschicht umgeleitet.</li>
+<li><strong>Der zweite Prozessor wird ersetzt</strong>: Die Straße wird 30-mal pro Sekunde neu berechnet und von einer auf dem Neo Geo bereits bewährten Raster-Engine Zeile für Zeile gezeichnet, einer Sprite-Kette, die in jeder Bildschirmzeile neu zugeschnitten wird.</li>
+<li><strong>Sprites</strong>: Segas Chip vergrößert und verkleinert Sprites, das Neo Geo kann sie nur verkleinern. Groß dargestellte Sprites (etwa die Palmen) liegen deshalb vergrößert im ROM, den Rest erledigt der Shrink des Neo Geo.</li>
+</ul>
+<p>Ziel sind 30 Bilder pro Sekunde, die Bildrate der Arcade. Die Messungen zeigen, dass es reicht, aber ohne viel Spielraum.</p>
+<h3>Geplant</h3>
+<ul>
+<li>Das komplette Arcade-Spiel: die 5 Etappen, die 15 Landschaften, die Gabelungen und die 5 Enden</li>
+<li>Die Originalmusik zur Wahl im Radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), Soundeffekte und Stimmen, vom Arcade-Spiel aufgenommen und vom YM2610 als ADPCM abgespielt</li>
+<li>MVS-Einstellungen im BIOS-Menü und AES-Modus</li>
+<li>Tests auf echter Hardware und auf MiSTer</li>
+</ul>
+<h3>Aktueller Stand</h3>
+<ul>
+<li>Das Projekt hat gerade erst begonnen (Dezember 2026). Es ist noch eine Studie: Spielbar ist noch nichts.</li>
+<li>Messung der Auslastung der beiden Arcade-Prozessoren: erledigt, sie hat die hybride Architektur festgelegt.</li>
+<li>Sprites: Segas Grafikformat ist entschlüsselt (284 verschiedene Sprites im Demo-Modus und in der ersten Etappe erfasst); ein Test-ROM zeigt sie auf dem Neo Geo mit Hardware-Shrink in den richtigen Farben.</li>
+<li>Straße: Die Straße der ersten Etappe, in MAME aufgezeichnet, wird auf dem Neo Geo von der Zeilen-Engine wiedergegeben, mit Kurven und Hügeln, bei 30 Bildern pro Sekunde (die drei Screenshots).</li>
+<li>Nächster Schritt: das Originalprogramm des Hauptprozessors auf dem Neo Geo zum Laufen bringen.</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Screenshots stammen aus einem Test-ROM in MAME: nur die Straße, ohne Landschaft und Auto; die Zahlen unten links sind Debug-Informationen. Danach folgen der japanische Flyer (Vorder- und Rückseite), die beiden Automaten und das Logo; das Titelbild ist der spanische Flyer.</li>
+<li>Fanprojekt, ohne Verbindung zu Sega und nicht von Sega genehmigt. <em>OutRun</em> © Sega.</li>
+<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Tool wird die ROMs aus deinem eigenen MAME-Romset (<code>outrun.zip</code>) erzeugen.</li>
+<li>Eine Frage, eine Anmerkung? Schreib es mir in die Kommentare.</li>
+</ul>
