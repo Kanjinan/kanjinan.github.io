@@ -11,6 +11,17 @@ resume: "カプコンの『ウィロー』（1989年、CPS1）のネオジオ用
 cover: /images/jeux/willow-neo-geo/cover.jpg
 tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
 captures:
+  - /images/jeux/willow-neo-geo/capture-1.png
+  - /images/jeux/willow-neo-geo/capture-2.png
+  - /images/jeux/willow-neo-geo/capture-3.png
+  - /images/jeux/willow-neo-geo/capture-4.png
+  - /images/jeux/willow-neo-geo/capture-5.png
+  - /images/jeux/willow-neo-geo/capture-6.png
+  - /images/jeux/willow-neo-geo/capture-7.png
+  - /images/jeux/willow-neo-geo/capture-8.png
+  - /images/jeux/willow-neo-geo/capture-9.png
+  - /images/jeux/willow-neo-geo/capture-10.png
+  - /images/jeux/willow-neo-geo/capture-11.png
   - /images/jeux/willow-neo-geo/flyer-1.jpg
   - /images/jeux/willow-neo-geo/flyer-2.jpg
 ---
@@ -30,13 +41,16 @@ captures:
 </ul>
 <h3>現在の状況</h3>
 <ul>
-<li>プロジェクトを開始しました。MAMEでROMセットを解析済みです（ビデオレジスタ、ハードウェアアクセス、サウンド、設定を記録）。</li>
-<li>『U.N.スコードロン』の変換レイヤーを『ウィロー』の基板に合わせて改造し、グラフィックを変換、サウンドをアーケード版から録音しました。</li>
-<li>最初の完全なビルドができました。現在、ネオジオでのゲームの起動を調整中です。</li>
+<li>ネオジオ上で最初から最後までプレイできるようになりました。イントロ、タイトル画面、王国の地図、ボスを含む全6ステージ、魔法使いのショップ、コンティニュー画面、GAME OVER、スタッフロール付きのエンディングまで動作します。</li>
+<li>MAMEで全ステージがウィローでもマドマーティガンでもクラッシュせずに動作します。起動時のメニューで開始ステージを選べます。</li>
+<li>サウンド：アーケード版から録音した音楽、効果音、ボイスをYM2610で再生し、アーケード版と同じ流れ（ボス、ステージクリア、コンティニュー、デモ）と音楽のフェードアウトを再現しました。正確なループがない長い曲には専用のループを作りました。</li>
+<li>画面はブラウン管テレビ向けの余白付きで320ピクセルに切り詰め、HUD、テキスト、会話を表示範囲内に収めました。ショップ、地図、エンディングのスタッフロールは全体が見えるよう横幅を3/4に縮め、WILLOWのロゴとステージ名も画面に収まるよう作り直しました。</li>
+<li>処理落ちを大幅に軽減しました（ステージ1のボス戦はアーケード版の90%以上の速度）。</li>
+<li>今後の作業：非常に混み合う場面に残る処理落ち、AESモード、実機とMiSTerでのテスト、その後ROM作成ツールの公開。</li>
 </ul>
 <h3>注意事項</h3>
 <ul>
-<li>画像は今のところアーケード版のアメリカと日本のチラシ（表と裏）です。移植版のスクリーンショットは、ゲームが画面に表示されるようになり次第掲載します。</li>
+<li>スクリーンショットは移植版（開発版）をMAMEで撮影したものです。その後にアーケード版のアメリカと日本のチラシが続きます。</li>
 <li>カプコンおよびルーカスフィルムとは無関係の、非公認のファンプロジェクトです。『<em>ウィロー</em>』© Lucasfilm Ltd.、ゲーム © カプコン。</li>
 <li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。今後公開するツールが、お手持ちのMAME ROMセット（<code>willow.zip</code>、ワールド版）からROMを再構築します。</li>
 <li>ご質問やご意見はコメント欄へどうぞ。</li>

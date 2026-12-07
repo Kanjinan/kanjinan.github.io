@@ -11,6 +11,17 @@ resume: "Portage de fan de Willow (Capcom, 1989, CPS1) sur Neo Geo : le programm
 cover: /images/jeux/willow-neo-geo/cover.jpg
 tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
 captures:
+  - /images/jeux/willow-neo-geo/capture-1.png
+  - /images/jeux/willow-neo-geo/capture-2.png
+  - /images/jeux/willow-neo-geo/capture-3.png
+  - /images/jeux/willow-neo-geo/capture-4.png
+  - /images/jeux/willow-neo-geo/capture-5.png
+  - /images/jeux/willow-neo-geo/capture-6.png
+  - /images/jeux/willow-neo-geo/capture-7.png
+  - /images/jeux/willow-neo-geo/capture-8.png
+  - /images/jeux/willow-neo-geo/capture-9.png
+  - /images/jeux/willow-neo-geo/capture-10.png
+  - /images/jeux/willow-neo-geo/capture-11.png
   - /images/jeux/willow-neo-geo/flyer-1.jpg
   - /images/jeux/willow-neo-geo/flyer-2.jpg
 ---
@@ -30,13 +41,16 @@ captures:
 </ul>
 <h3>État actuel</h3>
 <ul>
-<li>Le projet a démarré : analyse du romset faite dans MAME (registres vidéo, accès au matériel, sons et réglages relevés).</li>
-<li>Couche de traduction reprise d'<em>U.N. Squadron</em> et adaptée à la carte de <em>Willow</em> ; graphismes convertis et sons enregistrés depuis l'arcade.</li>
-<li>Premier build complet assemblé ; le démarrage du jeu sur la Neo Geo est en cours de mise au point.</li>
+<li>Le jeu tourne du début à la fin sur la Neo Geo : intro, écran titre, carte du royaume, les 6 stages avec leurs boss, boutiques du sorcier, écran de continue, GAME OVER et fin avec le générique.</li>
+<li>Tous les stages tournent sans plantage dans MAME, Willow comme Madmartigan ; un menu au démarrage permet de choisir le stage de départ.</li>
+<li>Son : musiques, bruitages et voix enregistrés depuis l'arcade et joués par le YM2610, avec les mêmes enchaînements que l'arcade (boss, fin de stage, continue, mode démo) et les fondus de fin de musique ; les longues musiques sans boucle exacte ont reçu une boucle sur mesure.</li>
+<li>Écran recadré à 320 px avec une marge pour les écrans cathodiques : HUD, textes et dialogues tiennent dans la zone visible ; la boutique, la carte et le générique de fin sont resserrés aux 3/4 de leur largeur pour apparaître en entier ; logo WILLOW et noms de stage refaits pour tenir à l'écran.</li>
+<li>Ralentissements fortement réduits (combat contre le boss du stage 1 à plus de 90 % de la vitesse de l'arcade).</li>
+<li>Reste à faire : les ralentissements qui restent dans les passages très chargés, le mode AES, des tests sur vrai matériel et sur MiSTer, puis l'outil de construction.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les images sont pour l'instant les flyers arcade américain et japonais (recto et verso) ; les captures du portage viendront dès que le jeu s'affichera.</li>
+<li>Les captures sont prises dans MAME sur le portage (version de développement) ; suivent les flyers arcade américain et japonais.</li>
 <li>Projet de fan, sans lien avec Capcom ni Lucasfilm, ni approuvé par eux. <em>Willow</em> © Lucasfilm Ltd. ; jeu © Capcom.</li>
 <li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira les ROM à partir de votre propre romset MAME (<code>willow.zip</code>, version mondiale).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>

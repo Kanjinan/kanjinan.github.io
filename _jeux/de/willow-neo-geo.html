@@ -11,6 +11,17 @@ resume: "Fan-Portierung von Willow (Capcom, 1989, CPS1) auf das Neo Geo: das ori
 cover: /images/jeux/willow-neo-geo/cover.jpg
 tags: ["2D", "capcom", "CPS1", "neogeo", "Pixel Art"]
 captures:
+  - /images/jeux/willow-neo-geo/capture-1.png
+  - /images/jeux/willow-neo-geo/capture-2.png
+  - /images/jeux/willow-neo-geo/capture-3.png
+  - /images/jeux/willow-neo-geo/capture-4.png
+  - /images/jeux/willow-neo-geo/capture-5.png
+  - /images/jeux/willow-neo-geo/capture-6.png
+  - /images/jeux/willow-neo-geo/capture-7.png
+  - /images/jeux/willow-neo-geo/capture-8.png
+  - /images/jeux/willow-neo-geo/capture-9.png
+  - /images/jeux/willow-neo-geo/capture-10.png
+  - /images/jeux/willow-neo-geo/capture-11.png
   - /images/jeux/willow-neo-geo/flyer-1.jpg
   - /images/jeux/willow-neo-geo/flyer-2.jpg
 ---
@@ -30,13 +41,16 @@ captures:
 </ul>
 <h3>Aktueller Stand</h3>
 <ul>
-<li>Das Projekt hat begonnen: Das ROM-Set wurde in MAME analysiert (Videoregister, Hardwarezugriffe, Sounds und Einstellungen erfasst).</li>
-<li>Übersetzungsschicht von <em>U.N. Squadron</em> übernommen und an die <em>Willow</em>-Platine angepasst; Grafiken konvertiert und Sounds aus der Arcade-Fassung aufgenommen.</li>
-<li>Erster vollständiger Build erstellt; am Start des Spiels auf dem Neo Geo wird gerade gearbeitet.</li>
+<li>Das Spiel läuft auf dem Neo Geo von Anfang bis Ende: Intro, Titelbild, Karte des Königreichs, alle 6 Stages mit ihren Bossen, die Läden des Zauberers, Continue-Bildschirm, GAME OVER und das Ende mit dem Abspann.</li>
+<li>Alle Stages laufen in MAME ohne Absturz, mit Willow wie mit Madmartigan; ein Menü beim Start erlaubt die Wahl der Start-Stage.</li>
+<li>Sound: Musik, Soundeffekte und Stimmen aus der Arcade-Fassung aufgenommen und vom YM2610 abgespielt, mit denselben Abläufen wie in der Arcade (Bosse, Stage-Ende, Continue, Demo-Modus) und dem Ausblenden der Musik; lange Stücke ohne exakte Schleife haben eine eigene Schleife bekommen.</li>
+<li>Bild auf 320 px zugeschnitten, mit Rand für Röhrenfernseher: HUD, Texte und Dialoge liegen im sichtbaren Bereich; Laden, Karte und Abspann sind auf 3/4 ihrer Breite gestaucht, damit sie vollständig zu sehen sind; WILLOW-Logo und Stage-Namen wurden passend neu gestaltet.</li>
+<li>Ruckler stark reduziert (der Bosskampf in Stage 1 läuft mit über 90 % der Arcade-Geschwindigkeit).</li>
+<li>Noch zu tun: die restlichen Ruckler in sehr vollen Szenen, der AES-Modus, Tests auf echter Hardware und auf MiSTer, danach das Build-Tool.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Bilder sind vorerst die amerikanischen und japanischen Arcade-Flyer (Vorder- und Rückseite); Screenshots der Portierung folgen, sobald das Spiel etwas anzeigt.</li>
+<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion), danach folgen die amerikanischen und japanischen Arcade-Flyer.</li>
 <li>Fanprojekt, weder mit Capcom noch mit Lucasfilm verbunden oder von ihnen genehmigt. <em>Willow</em> © Lucasfilm Ltd.; Spiel © Capcom.</li>
 <li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Tool wird die ROMs aus eurem eigenen MAME-ROM-Set (<code>willow.zip</code>, Weltversion) neu aufbauen.</li>
 <li>Fragen oder Anmerkungen? Schreibt sie in die Kommentare.</li>
