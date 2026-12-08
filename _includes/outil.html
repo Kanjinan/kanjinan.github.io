@@ -2,17 +2,19 @@
 <section class="outil">
   <h2>🛠️ {{ t.tool_title }}</h2>
   <p>{% if page.outil_p1 %}{{ page.outil_p1 }}{% else %}{{ t.tool_p1 | replace: "%s", page.outil_romset }}{% endif %}</p>
-{% if page.outil_web %}
-  <div id="webbuild" class="webbuild" data-manifest="{{ page.outil_web_manifest }}" data-slug="{{ page.slug }}" data-t="{{ t.wb.js | jsonify | escape }}">
+{% if page.outil_web or page.outil_web_engine %}
+  <div id="webbuild" class="webbuild" data-manifest="{{ page.outil_web_manifest }}"{% if page.outil_web_engine %} data-engine="{{ page.outil_web_engine | relative_url }}"{% endif %} data-slug="{{ page.slug }}" data-t="{{ t.wb.js | jsonify | escape }}">
     <h3>⚡ {{ t.wb.title }}</h3>
-    <p>{{ t.wb.p }}</p>
-    <label class="wb-drop"><input type="file" multiple accept=".cue,.bin"><span>📂 {{ t.wb.drop }}</span><span class="wb-files meta"></span></label>
+    {% if page.outil_web_engine %}<p>{{ t.wb.p_romset | replace: "%s", page.outil_romset }}</p>
+    <label class="wb-drop"><input type="file" multiple accept="{{ page.outil_web_accept | default: '.zip' }}"><span>📂 {{ t.wb.drop_romset | replace: "%s", page.outil_romset }}</span><span class="wb-files meta"></span></label>
+    {% else %}<p>{{ t.wb.p }}</p>
+    <label class="wb-drop"><input type="file" multiple accept=".cue,.bin"><span>📂 {{ t.wb.drop }}</span><span class="wb-files meta"></span></label>{% endif %}
     <p><button type="button" class="button wb-go" disabled data-goatcounter-click="outil-web-clic-{{ page.slug }}">{{ t.wb.go }} (v{{ page.outil_version }})</button></p>
     <progress hidden></progress>
     <ol class="wb-log"></ol>
     <p class="wb-result"></p>
   </div>
-  <script type="module" src="{{ page.outil_web | relative_url }}"></script>
+  <script type="module" src="{% if page.outil_web_engine %}{{ '/fichiers/web/ui.js' | relative_url }}{% else %}{{ page.outil_web | relative_url }}{% endif %}"></script>
   <h3>{{ t.wb.alt }}</h3>
 {% endif %}
   <p>{% if page.outil_need %}{{ page.outil_need }}{% elsif page.outil_mame %}{{ t.tool_need_mame }}{% else %}{{ t.tool_need }}{% endif %}</p>

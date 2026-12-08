@@ -65,6 +65,8 @@ fr:
     drop: "Choisir les fichiers du CD ou les glisser ici"
     go: "Construire"
     alt: "Sans navigateur : l'outil Python"
+    p_romset: "Sélectionnez (ou glissez ici) votre romset MAME <code>%s</code>, puis cliquez sur <strong>Construire</strong>. Tout se passe sur votre ordinateur : <strong>aucun fichier n'est envoyé sur Internet</strong>. Il faut un navigateur récent (Chrome, Edge, Firefox, Safari)."
+    drop_romset: "Choisir %s ou le glisser ici"
     js:
       chosen: "%s fichier .cue, %s fichier(s) .bin"
       step_cd: "Vérification du CD…"
@@ -78,6 +80,15 @@ fr:
       missing: "fichier introuvable : %s (sélectionnez le .cue ET tous ses .bin)."
       no_cue: "aucun fichier .cue ne correspond aux .bin sélectionnés."
       bad_cd: "CD incorrect ou incomplet (piste %s). Il faut le dump Redump : %s"
+      chosen_n: "%s fichiers choisis"
+      step_rs: "Vérification du romset %s…"
+      rs_missing: "%s : absent"
+      rs_crc: "%s : CRC %s, attendu %s"
+      rs_bad: "le romset ne correspond pas à %s."
+      step_patch: "Application des patchs…"
+      patch_bad: "%s : résultat incorrect (SHA-1)."
+      step_formats: "Préparation des autres formats…"
+      other_formats: "Autres formats : MAME, Darksoft, BackBit (.zip)"
   comments_title: Retours des testeurs
   comments_intro: "Bugs, ralentissements, différences avec l'arcade : indiquez votre matériel (console AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) et l'endroit du jeu. Il faut un compte GitHub (gratuit) pour commenter. Les messages en français comme en anglais sont les bienvenus."
 en:
@@ -147,6 +158,8 @@ en:
     drop: "Choose the CD files or drop them here"
     go: "Build"
     alt: "Without a browser: the Python tool"
+    p_romset: "Select (or drop here) your MAME romset <code>%s</code>, then click <strong>Build</strong>. Everything happens on your computer: <strong>no file is sent over the Internet</strong>. You need a recent browser (Chrome, Edge, Firefox, Safari)."
+    drop_romset: "Choose %s or drop it here"
     js:
       chosen: "%s .cue file, %s .bin file(s)"
       step_cd: "Checking the CD…"
@@ -160,6 +173,15 @@ en:
       missing: "file not found: %s (select the .cue AND all its .bin files)."
       no_cue: "no .cue file matches the selected .bin files."
       bad_cd: "wrong or incomplete CD (track %s). The Redump dump is required: %s"
+      chosen_n: "%s files selected"
+      step_rs: "Checking the %s romset…"
+      rs_missing: "%s: missing"
+      rs_crc: "%s: CRC %s, expected %s"
+      rs_bad: "the romset does not match %s."
+      step_patch: "Applying the patches…"
+      patch_bad: "%s: wrong result (SHA-1)."
+      step_formats: "Preparing the other formats…"
+      other_formats: "Other formats: MAME, Darksoft, BackBit (.zip)"
   comments_title: Tester feedback
   comments_intro: "Bugs, slowdowns, differences from the arcade: please mention your hardware (AES/MVS console, NeoSD, Darksoft, BackBit, MiSTer, MAME) and where it happens in the game. A (free) GitHub account is needed to comment. Messages in English or French are welcome."
 de:
@@ -229,6 +251,8 @@ de:
     drop: "CD-Dateien auswählen oder hierher ziehen"
     go: "Erstellen"
     alt: "Ohne Browser: das Python-Tool"
+    p_romset: "Wähle dein MAME-Romset <code>%s</code> aus (oder ziehe es hierher) und klicke dann auf <strong>Erstellen</strong>. Alles passiert auf deinem Computer: <strong>Es wird keine Datei ins Internet geschickt</strong>. Du brauchst einen aktuellen Browser (Chrome, Edge, Firefox, Safari)."
+    drop_romset: "%s auswählen oder hierher ziehen"
     js:
       chosen: "%s .cue-Datei, %s .bin-Datei(en)"
       step_cd: "CD wird geprüft…"
@@ -242,6 +266,15 @@ de:
       missing: "Datei nicht gefunden: %s (wähle die .cue UND alle ihre .bin-Dateien aus)."
       no_cue: "Keine .cue-Datei passt zu den ausgewählten .bin-Dateien."
       bad_cd: "Falsche oder unvollständige CD (Track %s). Benötigt wird der Redump-Dump: %s"
+      chosen_n: "%s Dateien ausgewählt"
+      step_rs: "Romset %s wird geprüft…"
+      rs_missing: "%s: fehlt"
+      rs_crc: "%s: CRC %s, erwartet %s"
+      rs_bad: "Das Romset passt nicht zu %s."
+      step_patch: "Patches werden angewendet…"
+      patch_bad: "%s: falsches Ergebnis (SHA-1)."
+      step_formats: "Andere Formate werden vorbereitet…"
+      other_formats: "Andere Formate: MAME, Darksoft, BackBit (.zip)"
   comments_title: Feedback der Tester
   comments_intro: "Bugs, Ruckler, Unterschiede zum Arcade-Original: Bitte nenne deine Hardware (AES/MVS-Konsole, NeoSD, Darksoft, BackBit, MiSTer, MAME) und die Stelle im Spiel. Zum Kommentieren brauchst du ein (kostenloses) GitHub-Konto. Nachrichten auf Deutsch, Englisch oder Französisch sind willkommen."
 es:
@@ -311,6 +344,8 @@ es:
     drop: "Elige los archivos del CD o arrástralos aquí"
     go: "Crear"
     alt: "Sin navegador: la herramienta en Python"
+    p_romset: "Selecciona (o arrastra aquí) tu romset de MAME <code>%s</code> y haz clic en <strong>Crear</strong>. Todo ocurre en tu ordenador: <strong>no se envía ningún archivo por Internet</strong>. Necesitas un navegador reciente (Chrome, Edge, Firefox, Safari)."
+    drop_romset: "Elige %s o arrástralo aquí"
     js:
       chosen: "%s archivo .cue, %s archivo(s) .bin"
       step_cd: "Comprobando el CD…"
@@ -324,6 +359,15 @@ es:
       missing: "archivo no encontrado: %s (selecciona el .cue Y todos sus .bin)."
       no_cue: "ningún archivo .cue corresponde a los .bin seleccionados."
       bad_cd: "CD incorrecto o incompleto (pista %s). Se necesita el dump de Redump: %s"
+      chosen_n: "%s archivos seleccionados"
+      step_rs: "Comprobando el romset %s…"
+      rs_missing: "%s: falta"
+      rs_crc: "%s: CRC %s, se esperaba %s"
+      rs_bad: "el romset no corresponde a %s."
+      step_patch: "Aplicando los parches…"
+      patch_bad: "%s: resultado incorrecto (SHA-1)."
+      step_formats: "Preparando los demás formatos…"
+      other_formats: "Otros formatos: MAME, Darksoft, BackBit (.zip)"
   comments_title: Comentarios de los testers
   comments_intro: "Bugs, ralentizaciones, diferencias con el arcade: indica tu hardware (consola AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) y el lugar del juego. Necesitas una cuenta de GitHub (gratuita) para comentar. Los mensajes en español, inglés o francés son bienvenidos."
 ja:
@@ -393,6 +437,8 @@ ja:
     drop: "CDのファイルを選択、またはここにドラッグ"
     go: "ビルド"
     alt: "ブラウザを使わない場合：Pythonツール"
+    p_romset: "MAMEのROMセット <code>%s</code> を選択するかここにドラッグし、<strong>ビルド</strong>をクリックします。処理はすべてお使いのパソコン上で行われ、<strong>ファイルがインターネットに送信されることはありません</strong>。最新のブラウザ（Chrome、Edge、Firefox、Safari）が必要です。"
+    drop_romset: "%s を選択、またはここにドラッグ"
     js:
       chosen: ".cueファイル %s 個、.binファイル %s 個"
       step_cd: "CDを確認しています…"
@@ -406,5 +452,14 @@ ja:
       missing: "ファイルが見つかりません：%s（.cue とすべての .bin を選択してください）。"
       no_cue: "選択した .bin に対応する .cue ファイルがありません。"
       bad_cd: "CDが正しくないか不完全です（トラック %s）。Redump形式のダンプが必要です：%s"
+      chosen_n: "%s 個のファイルを選択しました"
+      step_rs: "ROMセット %s を確認しています…"
+      rs_missing: "%s：見つかりません"
+      rs_crc: "%s：CRC %s（正しくは %s）"
+      rs_bad: "ROMセットが %s と一致しません。"
+      step_patch: "パッチを適用しています…"
+      patch_bad: "%s：結果が正しくありません（SHA-1）。"
+      step_formats: "その他の形式を準備しています…"
+      other_formats: "その他の形式：MAME、Darksoft、BackBit（.zip）"
   comments_title: テスターからのフィードバック
   comments_intro: "バグ、処理落ち、アーケード版との違いなど：お使いの機材（AES/MVS本体、NeoSD、Darksoft、BackBit、MiSTer、MAME）と、ゲーム内の場所を書いてください。コメントには（無料の）GitHubアカウントが必要です。日本語・英語・フランス語のメッセージを歓迎します。"
