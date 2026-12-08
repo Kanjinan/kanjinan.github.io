@@ -1,9 +1,9 @@
-// Worker : enregistre une commande son du jeu original dans MAME (WebAssembly),
+// Worker commun aux portages CPS1 : enregistre une commande son du jeu original dans MAME (WebAssembly),
 // puis encode en ADPCM les segments du plan qui viennent de cet enregistrement.
-import { loadMono, encodeSegment, CPS_FPS } from "./gng-sound.js";
+import { loadMono, encodeSegment, CPS_FPS } from "./cps1-sound.js";
 import ResampleModule from "./resample.mjs";
 
-let mameFactory, mameWasm, romZip, lua, fft;
+let mameFactory, mameWasm, romZip, lua, fft, set, env;
 
 async function init(d) {
   const [src, wasm] = await Promise.all([
@@ -14,6 +14,8 @@ async function init(d) {
   mameWasm = wasm;
   romZip = d.romZip;
   lua = d.lua;
+  set = d.set;          // jeu MAME : ghouls, unsquad...
+  env = d.env;          // prefixe des variables lues par le script Lua : GNG, SND...
   fft = await ResampleModule();
 }
 
@@ -28,7 +30,7 @@ function resample(x, n) {
   return y;
 }
 
-/** builder.py record() : mame ghouls -video none -nothrottle -samplerate 48000 -wavwrite ... */
+/** builder.py record() : mame <set> -video none -nothrottle -samplerate 48000 -wavwrite ... */
 async function record(src, secs) {
   const cmd = parseInt(src.slice(-2), 16);
   const log = [];
@@ -37,16 +39,16 @@ async function record(src, secs) {
     print: (t) => log.push(t),
     printErr: (t) => log.push(t),
     preRun: [(m) => {
-      m.ENV.GNG_CMD = String(cmd);
-      m.ENV.GNG_FRAMES = String(Math.trunc(secs * CPS_FPS));
+      m.ENV[env + "_CMD"] = String(cmd);
+      m.ENV[env + "_FRAMES"] = String(Math.trunc(secs * CPS_FPS));
       m.FS.mkdir("/roms");
-      m.FS.writeFile("/roms/ghouls.zip", romZip);
+      m.FS.writeFile(`/roms/${set}.zip`, romZip);
       m.FS.writeFile("/render_sound.lua", lua);
     }],
   });
   let code = 0;
   try {
-    code = M.callMain(["ghouls", "-noreadconfig", "-rompath", "/roms", "-video", "none", "-sound", "none",
+    code = M.callMain([set, "-noreadconfig", "-rompath", "/roms", "-video", "none", "-sound", "none",
       "-nothrottle", "-skip_gameinfo", "-keyboardprovider", "none", "-mouseprovider", "none", "-joystickprovider", "none", "-lightgunprovider", "none", "-samplerate", "48000", "-wavwrite", "/rec.wav",
       "-autoboot_script", "/render_sound.lua"]);
   } catch (e) {

@@ -1,0 +1,29 @@
+{
+ "version": "0.2",
+ "romset": {
+  "aru_30.11f": "24d8f88d",
+  "aru_35.11h": "8b954b59",
+  "aru_31.12f": "33e9694b",
+  "aru_36.12h": "7cc8fb9e",
+  "ar-32m.8h": "ae1d7fb0",
+  "ar-5m.7a": "bf4575d8",
+  "ar-7m.9a": "a02945f4",
+  "ar-1m.3a": "5965ca8d",
+  "ar-3m.5a": "ac6db17d"
+ },
+ "prg_sha1": "b2e4afc2b430d443677f8e3f70c1776a743bddbc",
+ "layout": {
+  "pal_lut": 1109820,
+  "s1_tab": 1240892,
+  "txt_fr_d0": 1281382,
+  "txt_fr_d1": 1263596
+ },
+ "sha1": {
+  "p1": "1d4ebab4b0c29f758ffca0a82fbe8266b3da8dc8",
+  "c1": "5ce11fe90a618019bac0fdd93ce2333b0f7badb7",
+  "c2": "c8c66d540aaba5529375ae6a50e99ee4879080ae",
+  "s1": "530beff823b4eb1bbefd2be5745775ceb6270718",
+  "m1": "5014f5c7b9fdd38e26532f4580dd7e126a18eb81",
+  "v1": "da641e97680f1e8ea8a6be23ded0a0625bcb6590"
+ }
+}
