@@ -67,6 +67,7 @@ fr:
     alt: "Sans navigateur : l'outil Python"
     p_romset: "Sélectionnez (ou glissez ici) votre romset MAME <code>%s</code>, puis cliquez sur <strong>Construire</strong>. Tout se passe sur votre ordinateur : <strong>aucun fichier n'est envoyé sur Internet</strong>. Il faut un navigateur récent (Chrome, Edge, Firefox, Safari)."
     drop_romset: "Choisir %s ou le glisser ici"
+    sources: "Sources et licences des composants (MAME, pocketfft, ngdevkit)"
     js:
       chosen: "%s fichier .cue, %s fichier(s) .bin"
       step_cd: "Vérification du CD…"
@@ -89,6 +90,9 @@ fr:
       patch_bad: "%s : résultat incorrect (SHA-1)."
       step_formats: "Préparation des autres formats…"
       other_formats: "Autres formats : MAME, Darksoft, BackBit (.zip)"
+      step_gfx: "Conversion des graphismes et du programme…"
+      step_rec: "Enregistrement des sons dans MAME et encodage : %s / %s…"
+      v1_diff: "Son légèrement différent de la version de référence : jouable quand même."
   comments_title: Retours des testeurs
   comments_intro: "Bugs, ralentissements, différences avec l'arcade : indiquez votre matériel (console AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) et l'endroit du jeu. Il faut un compte GitHub (gratuit) pour commenter. Les messages en français comme en anglais sont les bienvenus."
 en:
@@ -160,6 +164,7 @@ en:
     alt: "Without a browser: the Python tool"
     p_romset: "Select (or drop here) your MAME romset <code>%s</code>, then click <strong>Build</strong>. Everything happens on your computer: <strong>no file is sent over the Internet</strong>. You need a recent browser (Chrome, Edge, Firefox, Safari)."
     drop_romset: "Choose %s or drop it here"
+    sources: "Component sources and licences (MAME, pocketfft, ngdevkit)"
     js:
       chosen: "%s .cue file, %s .bin file(s)"
       step_cd: "Checking the CD…"
@@ -182,6 +187,9 @@ en:
       patch_bad: "%s: wrong result (SHA-1)."
       step_formats: "Preparing the other formats…"
       other_formats: "Other formats: MAME, Darksoft, BackBit (.zip)"
+      step_gfx: "Converting the graphics and the program…"
+      step_rec: "Recording the sounds in MAME and encoding: %s / %s…"
+      v1_diff: "Sound slightly differs from the reference version: still playable."
   comments_title: Tester feedback
   comments_intro: "Bugs, slowdowns, differences from the arcade: please mention your hardware (AES/MVS console, NeoSD, Darksoft, BackBit, MiSTer, MAME) and where it happens in the game. A (free) GitHub account is needed to comment. Messages in English or French are welcome."
 de:
@@ -253,6 +261,7 @@ de:
     alt: "Ohne Browser: das Python-Tool"
     p_romset: "Wähle dein MAME-Romset <code>%s</code> aus (oder ziehe es hierher) und klicke dann auf <strong>Erstellen</strong>. Alles passiert auf deinem Computer: <strong>Es wird keine Datei ins Internet geschickt</strong>. Du brauchst einen aktuellen Browser (Chrome, Edge, Firefox, Safari)."
     drop_romset: "%s auswählen oder hierher ziehen"
+    sources: "Quellen und Lizenzen der Komponenten (MAME, pocketfft, ngdevkit)"
     js:
       chosen: "%s .cue-Datei, %s .bin-Datei(en)"
       step_cd: "CD wird geprüft…"
@@ -275,6 +284,9 @@ de:
       patch_bad: "%s: falsches Ergebnis (SHA-1)."
       step_formats: "Andere Formate werden vorbereitet…"
       other_formats: "Andere Formate: MAME, Darksoft, BackBit (.zip)"
+      step_gfx: "Grafik und Programm werden umgewandelt…"
+      step_rec: "Sounds werden in MAME aufgenommen und kodiert: %s / %s…"
+      v1_diff: "Sound weicht leicht von der Referenzversion ab: trotzdem spielbar."
   comments_title: Feedback der Tester
   comments_intro: "Bugs, Ruckler, Unterschiede zum Arcade-Original: Bitte nenne deine Hardware (AES/MVS-Konsole, NeoSD, Darksoft, BackBit, MiSTer, MAME) und die Stelle im Spiel. Zum Kommentieren brauchst du ein (kostenloses) GitHub-Konto. Nachrichten auf Deutsch, Englisch oder Französisch sind willkommen."
 es:
@@ -346,6 +358,7 @@ es:
     alt: "Sin navegador: la herramienta en Python"
     p_romset: "Selecciona (o arrastra aquí) tu romset de MAME <code>%s</code> y haz clic en <strong>Crear</strong>. Todo ocurre en tu ordenador: <strong>no se envía ningún archivo por Internet</strong>. Necesitas un navegador reciente (Chrome, Edge, Firefox, Safari)."
     drop_romset: "Elige %s o arrástralo aquí"
+    sources: "Fuentes y licencias de los componentes (MAME, pocketfft, ngdevkit)"
     js:
       chosen: "%s archivo .cue, %s archivo(s) .bin"
       step_cd: "Comprobando el CD…"
@@ -368,6 +381,9 @@ es:
       patch_bad: "%s: resultado incorrecto (SHA-1)."
       step_formats: "Preparando los demás formatos…"
       other_formats: "Otros formatos: MAME, Darksoft, BackBit (.zip)"
+      step_gfx: "Convirtiendo los gráficos y el programa…"
+      step_rec: "Grabando los sonidos en MAME y codificando: %s / %s…"
+      v1_diff: "El sonido difiere ligeramente de la versión de referencia: se puede jugar igualmente."
   comments_title: Comentarios de los testers
   comments_intro: "Bugs, ralentizaciones, diferencias con el arcade: indica tu hardware (consola AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) y el lugar del juego. Necesitas una cuenta de GitHub (gratuita) para comentar. Los mensajes en español, inglés o francés son bienvenidos."
 ja:
@@ -439,6 +455,7 @@ ja:
     alt: "ブラウザを使わない場合：Pythonツール"
     p_romset: "MAMEのROMセット <code>%s</code> を選択するかここにドラッグし、<strong>ビルド</strong>をクリックします。処理はすべてお使いのパソコン上で行われ、<strong>ファイルがインターネットに送信されることはありません</strong>。最新のブラウザ（Chrome、Edge、Firefox、Safari）が必要です。"
     drop_romset: "%s を選択、またはここにドラッグ"
+    sources: "コンポーネントのソースとライセンス（MAME、pocketfft、ngdevkit）"
     js:
       chosen: ".cueファイル %s 個、.binファイル %s 個"
       step_cd: "CDを確認しています…"
@@ -461,5 +478,8 @@ ja:
       patch_bad: "%s：結果が正しくありません（SHA-1）。"
       step_formats: "その他の形式を準備しています…"
       other_formats: "その他の形式：MAME、Darksoft、BackBit（.zip）"
+      step_gfx: "グラフィックとプログラムを変換しています…"
+      step_rec: "MAMEでサウンドを録音してエンコードしています：%s / %s…"
+      v1_diff: "サウンドが基準バージョンとわずかに異なりますが、プレイには問題ありません。"
   comments_title: テスターからのフィードバック
   comments_intro: "バグ、処理落ち、アーケード版との違いなど：お使いの機材（AES/MVS本体、NeoSD、Darksoft、BackBit、MiSTer、MAME）と、ゲーム内の場所を書いてください。コメントには（無料の）GitHubアカウントが必要です。日本語・英語・フランス語のメッセージを歓迎します。"

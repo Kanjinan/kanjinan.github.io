@@ -1,0 +1,36 @@
+Constructeur de Ghouls'n Ghosts NEO dans le navigateur - sources et licences
+Ghouls'n Ghosts NEO in-browser builder - sources and licences
+===========================================================================
+
+[FR]
+mame-cps1.js / mame-cps1.wasm : MAME 0.289 (https://www.mamedev.org), pilote
+CPS1 seul, compile en WebAssembly avec Emscripten 7.0.4. MAME est distribue
+sous licence GNU GPL version 2 ou ulterieure (MAME-COPYING.txt).
+  - Sources de MAME 0.289 : https://github.com/mamedev/mame/tree/mame0289
+  - Modifications appliquees : mame-0.289-worker.patch (fonctionnement dans un
+    Web Worker sans fenetre ni sortie son : boucle native a pleine vitesse,
+    aucune fenetre ni ecran SDL, pas de sauvegarde de configuration ; ajouts
+    d'inclusions pour le compilateur recent)
+  - Compilation : build_gng.sh (MSYS2 UCRT64 + Emscripten)
+resample.mjs : pocketfft (commit 33ae5dc, celui de numpy 2.5.4), licence BSD
+  a 3 clauses (pocketfft-LICENSE.md) ; adaptateur : resample.cpp.
+gng-sound.js : contient une traduction en JavaScript de adpcmtool.py de
+  ngdevkit (Damien Ciabrini), licence GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
+Le reste (gng-*.js, pyset.js, donnees) est mon travail. Aucune donnee du jeu
+original n'est fournie : tout vient du romset ghouls.zip du joueur.
+
+[EN]
+mame-cps1.js / mame-cps1.wasm: MAME 0.289 (https://www.mamedev.org), CPS1
+driver only, compiled to WebAssembly with Emscripten 7.0.4. MAME is licensed
+under the GNU GPL version 2 or later (MAME-COPYING.txt).
+  - MAME 0.289 sources: https://github.com/mamedev/mame/tree/mame0289
+  - Changes: mame-0.289-worker.patch (runs in a Web Worker with no window and
+    no sound output: native loop at full speed, no SDL window or display, no
+    configuration saving; extra includes for the recent compiler)
+  - Build: build_gng.sh (MSYS2 UCRT64 + Emscripten)
+resample.mjs: pocketfft (commit 33ae5dc, the one in numpy 2.5.4), 3-clause BSD
+  licence (pocketfft-LICENSE.md); wrapper: resample.cpp.
+gng-sound.js: includes a JavaScript translation of ngdevkit's adpcmtool.py
+  (Damien Ciabrini), GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
+Everything else (gng-*.js, pyset.js, data) is my own work. No data from the
+original game is included: everything comes from the player's ghouls.zip.

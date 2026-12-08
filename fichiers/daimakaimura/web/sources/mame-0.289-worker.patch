@@ -1,0 +1,159 @@
+diff --git a/3rdparty/ymfm/src/ymfm.h b/3rdparty/ymfm/src/ymfm.h
+index 18a3f942..95096c6f 100644
+--- a/3rdparty/ymfm/src/ymfm.h
++++ b/3rdparty/ymfm/src/ymfm.h
+@@ -38,6 +38,7 @@
+ #endif
+ 
+ #include <cassert>
++#include <cstdlib>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+diff --git a/scripts/genie.lua b/scripts/genie.lua
+index fa4a5bb6..067e3602 100644
+--- a/scripts/genie.lua
++++ b/scripts/genie.lua
+@@ -1104,6 +1104,7 @@ configuration { "asmjs" }
+ 	defines {
+ 		"ASIO_HAS_PTHREADS",
+ 		"SOUND_DISABLE_THREADING",
++		"MAME_WORKER",
+ 	}
+ 	linkoptions {
+ 		"-Wl,--start-group",
+@@ -1111,19 +1112,19 @@ configuration { "asmjs" }
+ 		"-s USE_SDL_TTF=3",
+ 		"-s DEFAULT_LIBRARY_FUNCS_TO_INCLUDE=\"['\\$$ERRNO_CODES']\"",
+ 		"-s EXPORTED_FUNCTIONS=\"['_main', '_malloc', '__ZN15running_machine30emscripten_get_running_machineEv', '__ZN15running_machine17emscripten_get_uiEv', '__ZN15running_machine20emscripten_get_soundEv', '__ZN15mame_ui_manager12set_show_fpsEb', '__ZNK15mame_ui_manager8show_fpsEv', '__ZN13sound_manager4muteEbh', '__ZN15running_machine15emscripten_saveEPKc', '__ZN15running_machine15emscripten_loadEPKc', '__ZN15running_machine21emscripten_hard_resetEv', '__ZN15running_machine21emscripten_soft_resetEv', '__ZN15running_machine15emscripten_exitEv']\"",
+-		"-s EXPORTED_RUNTIME_METHODS=\"['cwrap']\"",
+ 		"-s ERROR_ON_UNDEFINED_SYMBOLS=0",
+ 		"-s STACK_SIZE=5MB",
+ 		"-s MAX_WEBGL_VERSION=2",
+ 		"-s EXCEPTION_CATCHING_ALLOWED=\"['_ZN15running_machine17start_all_devicesEv','_ZN8chd_file11open_commonEb','_ZN8chd_file13read_metadataEjjRNSt3__212basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE','_ZN8chd_file13read_metadataEjjRNSt3__26vectorIhNS0_9allocatorIhEEEE','_ZNK19netlist_mame_device19base_validity_checkER16validity_checker']\"",
+-		"--pre-js " .. _MAKE.esc(MAME_DIR) .. "src/osd/modules/sound/js_sound.js",
+-		"--post-js " .. _MAKE.esc(MAME_DIR) .. "scripts/resources/emscripten/emscripten_post.js",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "bgfx/chains@bgfx/chains",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "bgfx/effects@bgfx/effects",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "bgfx/shaders/essl@bgfx/shaders/essl",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "artwork/bgfx@artwork/bgfx",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "artwork/lut-default.png@artwork/lut-default.png",
+-		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "artwork/slot-mask.png@artwork/slot-mask.png",
++		-- MAME_WORKER : module instanciable dans un Web Worker, sans page ni son
++		"--pre-js " .. _MAKE.esc(MAME_DIR) .. "scripts/resources/emscripten/worker_pre.js",
++		"-s MODULARIZE=1",
++		"-s EXPORT_NAME=MameModule",
++		"-s ENVIRONMENT=web,worker,node",
++		"-s ALLOW_MEMORY_GROWTH=1",
++		"-s INVOKE_RUN=0",
++		"-s EXIT_RUNTIME=1",
++		"-s EXPORTED_RUNTIME_METHODS=\"['FS','callMain','ENV']\"",
+ 	}
+ 	if _OPTIONS["OPTIMIZE"]~=nil then
+ 		if _OPTIONS["OPTIMIZE"]=="3" then
+diff --git a/scripts/resources/emscripten/worker_pre.js b/scripts/resources/emscripten/worker_pre.js
+new file mode 100644
+index 00000000..64fd6c2a
+--- /dev/null
++++ b/scripts/resources/emscripten/worker_pre.js
+@@ -0,0 +1,2 @@
++// MAME_WORKER : objets attendus par le code de MAME (sortie son JS non utilisee : -sound none)
++var JSMESS = {};
+diff --git a/scripts/src/main.lua b/scripts/src/main.lua
+index 70946f47..68e5948e 100644
+--- a/scripts/src/main.lua
++++ b/scripts/src/main.lua
+@@ -84,7 +84,7 @@ end
+ 		targetextension ".exe"
+ 
+ 	configuration { "asmjs" }
+-		targetextension ".html"
++		targetextension ".js"
+ 
+ 	configuration { }
+ 
+diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
+index 2298119b..3e2acb74 100644
+--- a/src/emu/machine.cpp
++++ b/src/emu/machine.cpp
+@@ -400,8 +400,9 @@ int running_machine::run(bool quiet)
+ 
+ 		export_http_api();
+ 
+-#if defined(__EMSCRIPTEN__)
++#if defined(__EMSCRIPTEN__) && !defined(MAME_WORKER)
+ 		// break out to our async javascript loop and halt
++		// (MAME_WORKER : dans un Web Worker, la boucle native tourne a pleine vitesse)
+ 		emscripten_set_running_machine(this);
+ #endif
+ 
+diff --git a/src/emu/render.cpp b/src/emu/render.cpp
+index 2bc6ac84..d44a6d7e 100644
+--- a/src/emu/render.cpp
++++ b/src/emu/render.cpp
+@@ -3686,6 +3686,9 @@ void render_manager::config_save(config_type cfg_type, util::xml::data_node *par
+ 	if (cfg_type != config_type::SYSTEM)
+ 		return;
+ 
++#if defined(MAME_WORKER)  // Web Worker : aucune fenetre, rien a sauver
++	return;
++#endif
+ 	// write out the interface target
+ 	if (m_ui_target->index() != 0)
+ 	{
+diff --git a/src/lib/formats/rpk.h b/src/lib/formats/rpk.h
+index f6e6360c..6f41bbab 100644
+--- a/src/lib/formats/rpk.h
++++ b/src/lib/formats/rpk.h
+@@ -13,6 +13,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "hash.h"
+ #include "unzip.h"
+ 
+diff --git a/src/osd/sdl3/osdsdl.cpp b/src/osd/sdl3/osdsdl.cpp
+index fc9cf7d3..5afa6d0c 100644
+--- a/src/osd/sdl3/osdsdl.cpp
++++ b/src/osd/sdl3/osdsdl.cpp
+@@ -279,6 +279,9 @@ void sdl_osd_interface::init(running_machine &machine)
+ 
+ 	/* do we want touch support or will we use mouse emulation? */
+ 	m_enable_touch = options().enable_touch();
++#if defined(MAME_WORKER)
++	m_enable_touch = false;
++#endif
+ 	try
+ 	{
+ 		if (m_enable_touch)
+@@ -313,12 +316,15 @@ void sdl_osd_interface::init(running_machine &machine)
+ #endif
+ 	/* Initialize SDL */
+ 
++#if !defined(MAME_WORKER)  // Web Worker : ni fenetre ni document, -video none
+ 	if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
+ 	{
+ 		osd_printf_error("Could not initialize SDL %s\n", SDL_GetError());
+ 		exit(-1);
+ 	}
+ 
++#endif
++
+ 	osd_sdl_info();
+ 
+ 	defines_verbose();
+diff --git a/src/osd/sdl3/video.cpp b/src/osd/sdl3/video.cpp
+index 3467fc15..49a58add 100644
+--- a/src/osd/sdl3/video.cpp
++++ b/src/osd/sdl3/video.cpp
+@@ -59,6 +59,9 @@ bool sdl_osd_interface::video_init()
+ 		return false;
+ 
+ 	// create the windows
++#if defined(MAME_WORKER)  // Web Worker : aucun ecran, -video none
++	video_config.numscreens = 0;
++#endif
+ 	for (index = 0; index < video_config.numscreens; index++)
+ 	{
+ 		osd_window_config conf;
