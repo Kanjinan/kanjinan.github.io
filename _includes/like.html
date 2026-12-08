@@ -1,0 +1,7 @@
+{%- comment -%}
+Bouton « J'aime » d'un portage (paramètre slug). Chaque clic est un événement GoatCounter
+« like-<slug> » ; le total est relu par stats.html comme les vues. Une seule fois par
+navigateur (localStorage) : GoatCounter ne sait pas retirer un clic.
+{%- endcomment -%}
+{%- assign tl = site.data.i18n[page.lang] | default: site.data.i18n.fr -%}
+<button type="button" class="like" data-like="{{ include.slug }}" data-gc-path="like-{{ include.slug }}" aria-pressed="false" title="{{ tl.like }}" data-liked="{{ tl.liked }}"><span class="coeur" aria-hidden="true">♥</span> <span class="n">0</span><span class="sr-only"> {{ tl.like }}</span></button>

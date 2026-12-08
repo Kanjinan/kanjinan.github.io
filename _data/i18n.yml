@@ -20,6 +20,9 @@ fr:
   itch_link: Mes jeux sur itch.io
   total_visits: visites au total
   views: vues
+  like: "J’aime"
+  liked: "Vous aimez ce portage"
+  to_top: "Haut de page"
   read_time: min de lecture
   itch_post: Billet d'origine sur itch.io
   all_posts: "← Tous les billets"
@@ -117,6 +120,9 @@ en:
   itch_link: My games on itch.io
   total_visits: total visits
   views: views
+  like: "Like"
+  liked: "You like this port"
+  to_top: "Back to top"
   read_time: min read
   itch_post: Original post on itch.io
   all_posts: "← All posts"
@@ -214,6 +220,9 @@ de:
   itch_link: Meine Spiele auf itch.io
   total_visits: Besuche insgesamt
   views: Aufrufe
+  like: "Gefällt mir"
+  liked: "Dir gefällt diese Portierung"
+  to_top: "Nach oben"
   read_time: Min. Lesezeit
   itch_post: Originalbeitrag auf itch.io
   all_posts: "← Alle Beiträge"
@@ -311,6 +320,9 @@ es:
   itch_link: Mis juegos en itch.io
   total_visits: visitas en total
   views: vistas
+  like: "Me gusta"
+  liked: "Te gusta esta adaptación"
+  to_top: "Volver arriba"
   read_time: min de lectura
   itch_post: Entrada original en itch.io
   all_posts: "← Todas las entradas"
@@ -408,6 +420,9 @@ ja:
   itch_link: itch.ioのゲーム一覧
   total_visits: 累計訪問数
   views: 閲覧
+  like: "いいね"
+  liked: "この移植に「いいね」しました"
+  to_top: "ページの先頭へ"
   read_time: 分で読めます
   itch_post: itch.ioの元記事
   all_posts: "← 記事一覧へ"

@@ -70,10 +70,21 @@
     © {{ 'now' | date: '%Y' }} {{ site.title }} · <a href="{{ t.feed | relative_url }}">{{ t.rss }}</a> · <a href="{{ site.itch }}">{{ t.itch_link }}</a>
     <span class="vues" data-gc-path="TOTAL" hidden> · <span class="n"></span> {{ t.total_visits }}</span>
   </footer>
+  <a class="to-top" href="#" aria-label="{{ t.to_top }}" title="{{ t.to_top }}" hidden>↑</a>
   {% include stats.html %}
   {% include visionneuse.html %}
   <script>
   // Mémorise la langue choisie (sélecteur ou bandeau) pour ne plus proposer de changer
+  // Flèche de retour en haut : visible dès qu'on a défilé d'un écran
+  (function () {
+    var b = document.querySelector('.to-top');
+    function maj() { b.hidden = window.scrollY < window.innerHeight * 0.8; }
+    window.addEventListener('scroll', maj, { passive: true }); maj();
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  })();
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-langue]');
     if (a) { try { localStorage.setItem('langue-choisie', a.getAttribute('data-langue')); } catch (err) {} }

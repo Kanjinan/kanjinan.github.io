@@ -4,17 +4,18 @@
   {% for j in liste %}
   {% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
   {% assign versions = site.jeux | where: "slug", j.slug | map: "url" | join: "|" %}
-  <a class="card" href="{{ j.url | relative_url }}">
+  <div class="card">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">
       <span class="card-platform">{{ j.plateforme }}</span>
-      <strong>{{ j.titre }}</strong>
+      <a class="card-link" href="{{ j.url | relative_url }}"><strong>{{ j.titre }}</strong></a>
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
+        {% include like.html slug=j.slug %}
         {% if billets_jeu.size > 0 %}<span>📝 {{ t.devlog_of }} {{ billets_jeu.first.date | date: t.date_format }}</span>{% endif %}
       </span>
     </div>
-  </a>
+  </div>
   {% endfor %}
 </div>

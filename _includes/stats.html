@@ -31,12 +31,34 @@
       // Une requête qui échoue (réseau, limite de débit…) ne doit pas masquer tout le compteur
       .catch(function () { return null; });
   }
+  function aime(slug) { try { return +(localStorage.getItem('like-' + slug) || 0); } catch (e) { return 0; } }
+  // Bouton « J'aime » (like.html) : un événement GoatCounter « like-<slug> », une fois par navigateur
+  document.querySelectorAll('button[data-like]').forEach(function (b) {
+    var slug = b.dataset.like;
+    function marque() { b.setAttribute('aria-pressed', 'true'); b.title = b.dataset.liked; }
+    if (aime(slug)) marque();
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (aime(slug)) return;
+      var n = (+b.dataset.n || 0) + 1;
+      b.dataset.n = n;
+      b.querySelector('.n').textContent = n.toLocaleString(locale);
+      try { localStorage.setItem('like-' + slug, String(n)); } catch (err) {}
+      marque();
+      b.classList.add('pop'); setTimeout(function () { b.classList.remove('pop'); }, 200);
+      var ev = { path: 'like-' + slug, title: 'J’aime ' + slug, event: true };
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(ev);
+      else fetch('https://{{ site.goatcounter }}.goatcounter.com/count?e=true&p=' + encodeURIComponent(ev.path) + '&t=' + encodeURIComponent(ev.title) + '&rnd=' + Math.random().toString(36).slice(2), { mode: 'no-cors', keepalive: true }).catch(function () {});
+    });
+  });
   els.forEach(function (el) {
     // Plusieurs chemins séparés par « | » (toutes les langues) : on additionne
     Promise.all(el.dataset.gcPath.split('|').map(compte))
       .then(function (ns) {
         if (ns.every(function (n) { return n === null; })) return;
         var n = ns.reduce(function (a, b) { return a + (b || 0); }, 0);
+        // J'aime donné ici : le total lu peut dater d'avant (cache de 10 min)
+        if (el.dataset.like) n = Math.max(n, aime(el.dataset.like));
         el.dataset.n = n;
         var out = el.querySelector('.n') || el;
         out.textContent = n.toLocaleString(locale);
