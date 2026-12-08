@@ -50,7 +50,7 @@ const A_STEP = [16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 
 const A_ADJ = [-1, -1, -1, -1, 2, 5, 7, 9];
 const B_TAB = [57, 57, 57, 57, 77, 102, 128, 153];
 
-function encodeA(pcm16) {
+export function encodeA(pcm16) {
   const total = Math.ceil(pcm16.length / 512) * 512;
   const out = new Uint8Array(total >> 1);
   let idx = 0, prev = 0;
@@ -76,7 +76,7 @@ function encodeA(pcm16) {
   return out;
 }
 
-function encodeB(pcm16) {
+export function encodeB(pcm16) {
   const total = Math.ceil(pcm16.length / 512) * 512;
   const out = new Uint8Array(total >> 1);
   let step = 127, prev = 0;
@@ -109,4 +109,11 @@ export function encodeSegment(x, s, resample, gain = 1) {
   if (data.length % 256) { const d = new Uint8Array(data.length + 256 - (data.length % 256)); d.set(data); data = d; }
   if (data.length !== s.size) throw new Error(`${s.name} : ${data.length} octets au lieu de ${s.size}`);
   return data;
+}
+
+/** Encodage des segments d'un enregistrement (appele par cps1-worker.js).
+ *  opts : {cmdFrame, gain} -> [{start, kind, data}] */
+export function encodeJob(wav, segments, resample, opts) {
+  const { x } = loadMono(wav, opts.cmdFrame || CMD_FRAME);
+  return segments.map((s) => ({ start: s.start, kind: s.kind, data: encodeSegment(x, s, resample, opts.gain || 1) }));
 }

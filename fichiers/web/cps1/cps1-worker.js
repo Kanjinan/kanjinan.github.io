@@ -1,9 +1,9 @@
-// Worker commun aux portages CPS1 : enregistre une commande son du jeu original dans MAME (WebAssembly),
-// puis encode en ADPCM les segments du plan qui viennent de cet enregistrement.
-import { loadMono, encodeSegment } from "./cps1-sound.js";
+// Worker commun aux portages (CPS1, M92) : enregistre une commande son du jeu original dans MAME
+// (WebAssembly), puis encode en ADPCM les segments du plan qui viennent de cet enregistrement.
+// Le module d'encodage (encodeJob) est propre a l'outil : cps1-sound.js par defaut.
 import ResampleModule from "./resample.mjs";
 
-let mameFactory, mameWasm, romZip, lua, fft, set, cmdFrame, gain;
+let mameFactory, mameWasm, romZip, lua, fft, set, opts, enc, extraArgs;
 
 async function init(d) {
   const [src, wasm] = await Promise.all([
@@ -15,8 +15,9 @@ async function init(d) {
   romZip = d.romZip;
   lua = d.lua;
   set = d.set;               // jeu MAME : ghouls, unsquad, punisher...
-  cmdFrame = d.cmdFrame;     // trame ou part la commande (debut coupe)
-  gain = d.gain;
+  opts = d.opts || {};       // options de l'encodage (trame de la commande, gain...)
+  extraArgs = d.extraArgs || [];
+  enc = await import(d.encoder || new URL("./cps1-sound.js", import.meta.url).href);
   fft = await ResampleModule();
 }
 
@@ -49,7 +50,7 @@ async function record(src, env) {
   try {
     code = M.callMain([set, "-noreadconfig", "-rompath", "/roms", "-video", "none", "-sound", "none",
       "-nothrottle", "-skip_gameinfo", "-keyboardprovider", "none", "-mouseprovider", "none", "-joystickprovider", "none", "-lightgunprovider", "none", "-samplerate", "48000", "-wavwrite", "/rec.wav",
-      "-autoboot_script", "/render_sound.lua"]);
+      "-autoboot_script", "/render_sound.lua", ...extraArgs]);
   } catch (e) {
     if (e && e.name === "ExitStatus") code = e.status; else throw e;
   }
@@ -66,8 +67,7 @@ self.onmessage = async (e) => {
     const t0 = performance.now();
     const wav = await record(d.src, d.env);
     const t1 = performance.now();
-    const { x } = loadMono(wav, cmdFrame);
-    const out = d.segments.map((s) => ({ start: s.start, kind: s.kind, data: encodeSegment(x, s, resample, gain) }));
+    const out = enc.encodeJob(wav, d.segments, resample, opts);
     self.postMessage({ type: "done", src: d.src, out, ms: [t1 - t0, performance.now() - t1] }, out.map((o) => o.data.buffer));
   } catch (err) {
     self.postMessage({ type: "error", src: d.src, error: String(err && err.message || err) });

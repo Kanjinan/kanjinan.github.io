@@ -1,0 +1,31 @@
+{
+ "version": "1.4",
+ "romset": {
+  "ith_-c0-.ic26": "4c1818cf",
+  "ith_-c1-.ic25": "91145bae",
+  "ith_-c2-.ic24": "fc03fe3b",
+  "ith_-c3-.ic23": "ee156a0a",
+  "ith_-000-.ic34": "a019766e",
+  "ith_-010-.ic35": "3fca3073",
+  "ith_-020-.ic36": "20d1b28b",
+  "ith_-030-.ic37": "90b6fd4b",
+  "ith_-l0-d.ic39": "5db79eb7",
+  "ith_-h0-d.ic28": "52f8e7a6",
+  "ith_-l1-b.ic27": "955a605a",
+  "ith_-h1-b.ic38": "fc2899df",
+  "ith_-sl0-.ic31": "18472d65",
+  "ith_-sh0-.ic30": "209c8b7f",
+  "ith_-da-.ic9": "318ee71a"
+ },
+ "sfix": "c2ea0cfd",
+ "prg_sha1": "8fee7790086bbe9f61f3561f7616d740edcaca16",
+ "c_size": 4194304,
+ "sha1": {
+  "p1": "00e44abcd9f4831f765a8f028b2edae3c310cc28",
+  "c1": "9ce1024f8263fa6306aba20a7f1a5111c7a5ff59",
+  "c2": "bb7e36d88b93fc57b153a4fa7069d19642d39cb7",
+  "s1": "f03ba24156a0d762cd105ac6d6035a63c5972596",
+  "m1": "5120cd03153a979e3cac08b542820e931784d13b",
+  "v1": "f6649b15e4110731e8e1e90bf259ffe8ebc54d71"
+ }
+}

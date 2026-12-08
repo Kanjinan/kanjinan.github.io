@@ -52,8 +52,9 @@ async function softlist(P, files) {
 function recordAll(P, plan, romZip, lua, progress, nWorkers) {
   const bySrc = new Map();
   for (const s of plan.segments) {
-    if (!bySrc.has(s.src)) bySrc.set(s.src, { src: s.src, secs: 0, segments: [] });
-    const j = bySrc.get(s.src);
+    const src = P.jobKey ? P.jobKey(s) : s.src;
+    if (!bySrc.has(src)) bySrc.set(src, { src, secs: 0, segments: [] });
+    const j = bySrc.get(src);
     j.secs = Math.max(j.secs, s.secs);
     j.segments.push(s);
   }
@@ -85,15 +86,17 @@ function recordAll(P, plan, romZip, lua, progress, nWorkers) {
         progress(++done, total);
         next(w);
       };
-      w.postMessage({ type: "init", mameJs: cps1("mame-cps1.js").href, mameWasm: cps1("mame-cps1.wasm").href,
-        romZip, lua, set: P.set, cmdFrame: P.cmdFrame || 120, gain: plan.gain || 1 });
+      w.postMessage({ type: "init", mameJs: (P.mameJs || cps1("mame-cps1.js")).href, mameWasm: (P.mameWasm || cps1("mame-cps1.wasm")).href,
+        romZip, lua, set: P.set, encoder: P.encoder, extraArgs: P.extraArgs,
+        opts: { cmdFrame: P.cmdFrame || 120, gain: plan.gain || 1 } });
     }
   });
 }
 
 /** P : {base (URL du dossier du jeu), manifest, game, set, env, label (romset attendue),
  *  neoTitle, neoName, zipTitle, description, ngh (nombre ou fonction de la P1), loadProgram(roms),
- *  facultatifs : cmdFrame, jobEnv(src, secs), extraRoms {nom: crc}, outputs(all, rw),
+ *  facultatifs : cmdFrame, jobEnv(src, secs), jobKey(segment), extraRoms {nom: crc}, outputs(all, rw),
+ *  mameJs / mameWasm (URL), encoder (URL du module encodeJob), extraArgs, finishV(vroms, plan),
  *  parts(roms, prg, ctx) -> {p1, c1, c2, s1, m1, want}} */
 export async function buildPort(files, ctx, P) {
   const { T, fmt } = ctx;
@@ -133,7 +136,8 @@ export async function buildPort(files, ctx, P) {
   const nWorkers = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
   const line = ctx.say(fmt(T.step_rec, 0, "?"));
   const lua = new TextDecoder().decode(await bytes("render_sound.lua"));
-  const vroms = await recordAll(P, plan, romZip, lua, (d, n) => { line.textContent = fmt(T.step_rec, d, n); ctx.progress(d, n); }, nWorkers);
+  let vroms = await recordAll(P, plan, romZip, lua, (d, n) => { line.textContent = fmt(T.step_rec, d, n); ctx.progress(d, n); }, nWorkers);
+  if (P.finishV) vroms = P.finishV(vroms, plan);
   let vdiff = false;
   for (const [k, d] of Object.entries(vroms)) if ((await rw.sha1(d)) !== man.sha1[k]) vdiff = true;
   if (vdiff) ctx.say(T.v1_diff);
@@ -153,9 +157,11 @@ export async function buildPort(files, ctx, P) {
   out.push({ path: ds + "prom", data: p1 }, { path: ds + "crom0", data: rw.interleaveWords(g.c1, g.c2) },
     { path: ds + "srom", data: g.s1 }, { path: ds + "m1rom", data: m1 }, { path: ds + "vroma0", data: v1 },
     { path: ds + "fpga", data: new TextEncoder().encode("10") });
-  const bb = { p1: p1.subarray(0, 0x100000), p2: p1.subarray(0x100000), s1: g.s1, m1, v1, c1: g.c1, c2: g.c2 };
+  // export_carts.export_backbit : P1 de plus de 1 Mo decoupee en p1 + p2 (banque $200000)
+  const bb = p1.length > 0x100000 ? { p1: p1.subarray(0, 0x100000), p2: p1.subarray(0x100000) } : { p1 };
+  Object.assign(bb, { s1: g.s1, m1, v1, c1: g.c1, c2: g.c2 });
   for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
-  out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(P, bb)) });
+  if (bb.p2) out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(P, bb)) });
   for (const k of ["p1", "s1", "m1", "v1", "c1", "c2"]) out.push({ path: `mame/${GAME}/${GAME}-${k}.${k}`, data: all[k] });
   return [
     { name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
