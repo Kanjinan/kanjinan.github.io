@@ -153,6 +153,17 @@ code { padding: 1px 4px; }
 /* Section outil de construction */
 .outil { margin: 32px 0; padding: 4px 20px 20px; max-width: 760px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; }
 .outil h2 { margin-top: 16px; }
+.webbuild { margin: 8px 0 24px; }
+.webbuild .wb-drop { display: block; padding: 18px; border: 2px dashed var(--accent); border-radius: 10px; cursor: pointer; text-align: center; }
+.webbuild .wb-drop.over { background: var(--bg, rgba(255,255,255,.06)); }
+.webbuild .wb-drop input { display: block; margin: 0 auto 8px; max-width: 100%; }
+.webbuild .wb-files { display: block; margin-top: 6px; }
+.webbuild .button[disabled] { opacity: .5; cursor: not-allowed; }
+.webbuild button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.webbuild progress { width: 100%; height: 14px; }
+.webbuild .wb-log { padding-left: 20px; }
+.webbuild .wb-log .err { color: #e5534b; font-weight: 700; }
+.webbuild .wb-log .ok { font-weight: 700; }
 .outil .vues { color: var(--muted); font-size: .9rem; margin-left: 8px; }
 
 /* Commentaires */

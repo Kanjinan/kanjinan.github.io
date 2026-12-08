@@ -17,7 +17,7 @@ ref: files
 {% endif %}
 
 {% assign chemins_outils = outils | map: "outil" | join: "|" | append: "|" %}
-{% capture autres %}{% for f in site.static_files %}{% if f.path contains '/fichiers/' %}{% assign cle = f.path | append: "|" %}{% unless chemins_outils contains cle %}
+{% capture autres %}{% for f in site.static_files %}{% if f.path contains '/fichiers/' and f.path contains '/web/' %}{% elsif f.path contains '/fichiers/' %}{% assign cle = f.path | append: "|" %}{% unless chemins_outils contains cle %}
   <li><a href="{{ f.path | relative_url }}" download>{{ f.name }}</a> <span class="meta">{{ f.modified_time | date: '%b %-d, %Y' }}</span></li>{% endunless %}{% endif %}{% endfor %}{% endcapture %}
 {% assign autres_net = autres | strip %}
 {% if autres_net != "" %}

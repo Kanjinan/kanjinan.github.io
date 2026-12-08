@@ -59,6 +59,25 @@ fr:
   tool_steps: "Placez <code>%s</code> dans le dossier de l'outil, puis double-cliquez sur <strong>Construire - Build.bat</strong>. Vous obtenez les fichiers pour NeoSD / MiSTer, Darksoft, BackBit et MAME."
   tool_button: Télécharger l'outil
   tool_note: "Les ROMs produites sont pour votre usage personnel : merci de ne pas les distribuer."
+  wb:
+    title: "Construire directement dans le navigateur"
+    p: "Sélectionnez (ou glissez ici) le <code>.cue</code> et ses <code>.bin</code>, ou leur dossier, puis cliquez sur <strong>Construire</strong>. Tout se passe sur votre ordinateur : <strong>aucun fichier n'est envoyé sur Internet</strong>. Il faut un navigateur récent (Chrome, Edge, Firefox, Safari) sur ordinateur, avec environ 1 Go de mémoire libre."
+    drop: "Choisir les fichiers du CD ou les glisser ici"
+    go: "Construire"
+    alt: "Sans navigateur : l'outil Python"
+    js:
+      chosen: "%s fichier .cue, %s fichier(s) .bin"
+      step_cd: "Vérification du CD…"
+      step_iso: "Fichiers du CD lus (%s Mo)."
+      step_music: "Conversion de la musique : %s / %s pistes…"
+      step_rom: "Construction de la ROM…"
+      sect_bad: "Section %s différente de la version de référence."
+      rom_bad: "la ROM construite n'est pas identique à la version de référence."
+      done: "Terminé en %s s. Si le téléchargement ne démarre pas, cliquez sur le bouton ci-dessus."
+      error: "Erreur :"
+      missing: "fichier introuvable : %s (sélectionnez le .cue ET tous ses .bin)."
+      no_cue: "aucun fichier .cue ne correspond aux .bin sélectionnés."
+      bad_cd: "CD incorrect ou incomplet (piste %s). Il faut le dump Redump : %s"
   comments_title: Retours des testeurs
   comments_intro: "Bugs, ralentissements, différences avec l'arcade : indiquez votre matériel (console AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) et l'endroit du jeu. Il faut un compte GitHub (gratuit) pour commenter. Les messages en français comme en anglais sont les bienvenus."
 en:
@@ -122,6 +141,25 @@ en:
   tool_steps: "Put <code>%s</code> in the tool's folder, then double-click <strong>Construire - Build.bat</strong>. You get the files for NeoSD / MiSTer, Darksoft, BackBit and MAME."
   tool_button: Download the tool
   tool_note: "The ROMs you build are for your personal use: please do not distribute them."
+  wb:
+    title: "Build it right in your browser"
+    p: "Select (or drop here) the <code>.cue</code> and its <code>.bin</code> files, or their folder, then click <strong>Build</strong>. Everything happens on your computer: <strong>no file is sent over the Internet</strong>. You need a recent desktop browser (Chrome, Edge, Firefox, Safari) and about 1 GB of free memory."
+    drop: "Choose the CD files or drop them here"
+    go: "Build"
+    alt: "Without a browser: the Python tool"
+    js:
+      chosen: "%s .cue file, %s .bin file(s)"
+      step_cd: "Checking the CD…"
+      step_iso: "CD files read (%s MB)."
+      step_music: "Converting the music: %s / %s tracks…"
+      step_rom: "Building the ROM…"
+      sect_bad: "Section %s differs from the reference version."
+      rom_bad: "the ROM built is not identical to the reference version."
+      done: "Done in %s s. If the download does not start, click the button above."
+      error: "Error:"
+      missing: "file not found: %s (select the .cue AND all its .bin files)."
+      no_cue: "no .cue file matches the selected .bin files."
+      bad_cd: "wrong or incomplete CD (track %s). The Redump dump is required: %s"
   comments_title: Tester feedback
   comments_intro: "Bugs, slowdowns, differences from the arcade: please mention your hardware (AES/MVS console, NeoSD, Darksoft, BackBit, MiSTer, MAME) and where it happens in the game. A (free) GitHub account is needed to comment. Messages in English or French are welcome."
 de:
@@ -185,6 +223,25 @@ de:
   tool_steps: "Lege <code>%s</code> in den Ordner des Tools und doppelklicke dann auf <strong>Construire - Build.bat</strong>. Du erhältst die Dateien für NeoSD / MiSTer, Darksoft, BackBit und MAME."
   tool_button: Tool herunterladen
   tool_note: "Die erstellten ROMs sind nur für deinen persönlichen Gebrauch: Bitte nicht weitergeben."
+  wb:
+    title: "Direkt im Browser erstellen"
+    p: "Wähle die <code>.cue</code> mit ihren <code>.bin</code>-Dateien oder ihren Ordner aus (oder ziehe sie hierher) und klicke dann auf <strong>Erstellen</strong>. Alles passiert auf deinem Computer: <strong>Es wird keine Datei ins Internet geschickt</strong>. Du brauchst einen aktuellen Desktop-Browser (Chrome, Edge, Firefox, Safari) und etwa 1 GB freien Arbeitsspeicher."
+    drop: "CD-Dateien auswählen oder hierher ziehen"
+    go: "Erstellen"
+    alt: "Ohne Browser: das Python-Tool"
+    js:
+      chosen: "%s .cue-Datei, %s .bin-Datei(en)"
+      step_cd: "CD wird geprüft…"
+      step_iso: "CD-Dateien gelesen (%s MB)."
+      step_music: "Musik wird umgewandelt: %s / %s Tracks…"
+      step_rom: "ROM wird erstellt…"
+      sect_bad: "Abschnitt %s weicht von der Referenzversion ab."
+      rom_bad: "Die erstellte ROM ist nicht identisch mit der Referenzversion."
+      done: "Fertig in %s s. Falls der Download nicht startet, klicke auf die Schaltfläche oben."
+      error: "Fehler:"
+      missing: "Datei nicht gefunden: %s (wähle die .cue UND alle ihre .bin-Dateien aus)."
+      no_cue: "Keine .cue-Datei passt zu den ausgewählten .bin-Dateien."
+      bad_cd: "Falsche oder unvollständige CD (Track %s). Benötigt wird der Redump-Dump: %s"
   comments_title: Feedback der Tester
   comments_intro: "Bugs, Ruckler, Unterschiede zum Arcade-Original: Bitte nenne deine Hardware (AES/MVS-Konsole, NeoSD, Darksoft, BackBit, MiSTer, MAME) und die Stelle im Spiel. Zum Kommentieren brauchst du ein (kostenloses) GitHub-Konto. Nachrichten auf Deutsch, Englisch oder Französisch sind willkommen."
 es:
@@ -248,6 +305,25 @@ es:
   tool_steps: "Coloca <code>%s</code> en la carpeta de la herramienta y haz doble clic en <strong>Construire - Build.bat</strong>. Obtendrás los archivos para NeoSD / MiSTer, Darksoft, BackBit y MAME."
   tool_button: Descargar la herramienta
   tool_note: "Las ROMs que crees son para tu uso personal: por favor, no las distribuyas."
+  wb:
+    title: "Créalo directamente en el navegador"
+    p: "Selecciona (o arrastra aquí) el <code>.cue</code> y sus <code>.bin</code>, o su carpeta, y haz clic en <strong>Crear</strong>. Todo ocurre en tu ordenador: <strong>no se envía ningún archivo por Internet</strong>. Necesitas un navegador reciente de escritorio (Chrome, Edge, Firefox, Safari) y alrededor de 1 GB de memoria libre."
+    drop: "Elige los archivos del CD o arrástralos aquí"
+    go: "Crear"
+    alt: "Sin navegador: la herramienta en Python"
+    js:
+      chosen: "%s archivo .cue, %s archivo(s) .bin"
+      step_cd: "Comprobando el CD…"
+      step_iso: "Archivos del CD leídos (%s MB)."
+      step_music: "Convirtiendo la música: %s / %s pistas…"
+      step_rom: "Creando la ROM…"
+      sect_bad: "La sección %s difiere de la versión de referencia."
+      rom_bad: "la ROM creada no es idéntica a la versión de referencia."
+      done: "Terminado en %s s. Si la descarga no empieza, haz clic en el botón de arriba."
+      error: "Error:"
+      missing: "archivo no encontrado: %s (selecciona el .cue Y todos sus .bin)."
+      no_cue: "ningún archivo .cue corresponde a los .bin seleccionados."
+      bad_cd: "CD incorrecto o incompleto (pista %s). Se necesita el dump de Redump: %s"
   comments_title: Comentarios de los testers
   comments_intro: "Bugs, ralentizaciones, diferencias con el arcade: indica tu hardware (consola AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) y el lugar del juego. Necesitas una cuenta de GitHub (gratuita) para comentar. Los mensajes en español, inglés o francés son bienvenidos."
 ja:
@@ -311,5 +387,24 @@ ja:
   tool_steps: "<code>%s</code> をツールのフォルダに置き、<strong>Construire - Build.bat</strong> をダブルクリックします。NeoSD / MiSTer、Darksoft、BackBit、MAME 用のファイルができあがります。"
   tool_button: ツールをダウンロード
   tool_note: "ビルドしたROMは個人での使用に限ります。配布はご遠慮ください。"
+  wb:
+    title: "ブラウザで直接ビルド"
+    p: "<code>.cue</code> と <code>.bin</code> ファイル（またはそのフォルダ）を選択するかここにドラッグし、<strong>ビルド</strong>をクリックします。処理はすべてお使いのパソコン上で行われ、<strong>ファイルがインターネットに送信されることはありません</strong>。パソコン用の最新ブラウザ（Chrome、Edge、Firefox、Safari）と約1GBの空きメモリが必要です。"
+    drop: "CDのファイルを選択、またはここにドラッグ"
+    go: "ビルド"
+    alt: "ブラウザを使わない場合：Pythonツール"
+    js:
+      chosen: ".cueファイル %s 個、.binファイル %s 個"
+      step_cd: "CDを確認しています…"
+      step_iso: "CDのファイルを読み込みました（%s MB）。"
+      step_music: "音楽を変換しています：%s / %s トラック…"
+      step_rom: "ROMをビルドしています…"
+      sect_bad: "セクション %s が基準バージョンと一致しません。"
+      rom_bad: "ビルドしたROMが基準バージョンと一致しません。"
+      done: "%s 秒で完了しました。ダウンロードが始まらない場合は、上のボタンをクリックしてください。"
+      error: "エラー："
+      missing: "ファイルが見つかりません：%s（.cue とすべての .bin を選択してください）。"
+      no_cue: "選択した .bin に対応する .cue ファイルがありません。"
+      bad_cd: "CDが正しくないか不完全です（トラック %s）。Redump形式のダンプが必要です：%s"
   comments_title: テスターからのフィードバック
   comments_intro: "バグ、処理落ち、アーケード版との違いなど：お使いの機材（AES/MVS本体、NeoSD、Darksoft、BackBit、MiSTer、MAME）と、ゲーム内の場所を書いてください。コメントには（無料の）GitHubアカウントが必要です。日本語・英語・フランス語のメッセージを歓迎します。"
