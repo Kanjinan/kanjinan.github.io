@@ -3,18 +3,19 @@
 // MAME 0.289 compile en WebAssembly enregistre les sons du jeu original, comme le
 // fait l'outil Python avec mame.exe.
 import * as rw from "../romweb.js";
+import { CPS_FPS } from "./cps1-sound.js";
 
 const cps1 = (f) => new URL(f, import.meta.url);
 const inflate = async (u8) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
 
-function neoFile(P, p, s, m, v1, c1, c2) {
+function neoFile(P, p, s, m, v1, v2, c1, c2) {
   const c = rw.interleaveBytes(c1, c2);
   const head = new Uint8Array(4096), dv = new DataView(head.buffer);
   head.set([0x4e, 0x45, 0x4f, 0x01]);
-  [p.length, s.length, m.length, v1.length, 0, c.length, 2026, 0, 0, P.ngh].forEach((x, k) => dv.setUint32(4 + 4 * k, x, true));
+  [p.length, s.length, m.length, v1.length, v2.length, c.length, 2026, 0, 0, typeof P.ngh === "function" ? P.ngh(p) : P.ngh].forEach((x, k) => dv.setUint32(4 + 4 * k, x, true));
   head.set(new TextEncoder().encode(P.neoTitle), 44);
   head.set(new TextEncoder().encode("HOMEBREW"), 77);
-  return [head, p, s, m, v1, c];
+  return [head, p, s, m, v1, v2, c];
 }
 
 async function softlist(P, files) {
@@ -47,7 +48,7 @@ async function softlist(P, files) {
   ].join("\n") + "\n";
 }
 
-/** Enregistrements MAME + encodage, repartis sur plusieurs workers. -> V1 */
+/** Enregistrements MAME + encodage, repartis sur plusieurs workers. -> {v1[, v2]} */
 function recordAll(P, plan, romZip, lua, progress, nWorkers) {
   const bySrc = new Map();
   for (const s of plan.segments) {
@@ -57,15 +58,20 @@ function recordAll(P, plan, romZip, lua, progress, nWorkers) {
     j.segments.push(s);
   }
   const todo = [...bySrc.values()].sort((a, b) => b.secs - a.secs);
-  const total = todo.length, v1 = new Uint8Array(plan.size);
+  const total = todo.length;
+  // un seul V (plan.size) ou V1 ADPCM-A + V2 ADPCM-B (plan.sizes, punlib)
+  const vroms = plan.sizes ? Object.fromEntries(Object.entries(plan.sizes).map(([k, n]) => [k, new Uint8Array(n)]))
+    : { v1: new Uint8Array(plan.size) };
+  const env = P.jobEnv || ((src, secs) => ({ [P.env + "_CMD"]: String(parseInt(src.slice(-2), 16)),
+    [P.env + "_FRAMES"]: String(Math.trunc(secs * CPS_FPS)) }));
   let done = 0;
   return new Promise((resolve, reject) => {
     const workers = [];
     const stop = (err) => { workers.forEach((w) => w.terminate()); reject(err); };
     const next = (w) => {
       const job = todo.shift();
-      if (!job) { w.terminate(); if (done === total) resolve(v1); return; }
-      w.postMessage({ type: "job", ...job });
+      if (!job) { w.terminate(); if (done === total) resolve(vroms); return; }
+      w.postMessage({ type: "job", ...job, env: env(job.src, job.secs) });
     };
     for (let i = 0; i < Math.min(nWorkers, total); i++) {
       const w = new Worker(cps1("cps1-worker.js"), { type: "module" });
@@ -75,18 +81,19 @@ function recordAll(P, plan, romZip, lua, progress, nWorkers) {
         const r = e.data;
         if (r.type === "ready") return next(w);
         if (r.type === "error") return stop(new Error(r.error));
-        for (const o of r.out) v1.set(o.data, o.start);
+        for (const o of r.out) vroms[plan.sizes && o.kind !== "a" ? "v2" : "v1"].set(o.data, o.start);
         progress(++done, total);
         next(w);
       };
       w.postMessage({ type: "init", mameJs: cps1("mame-cps1.js").href, mameWasm: cps1("mame-cps1.wasm").href,
-        romZip, lua, set: P.set, env: P.env });
+        romZip, lua, set: P.set, cmdFrame: P.cmdFrame || 120, gain: plan.gain || 1 });
     }
   });
 }
 
 /** P : {base (URL du dossier du jeu), manifest, game, set, env, label (romset attendue),
- *  neoTitle, neoName, zipTitle, description, ngh, loadProgram(roms),
+ *  neoTitle, neoName, zipTitle, description, ngh (nombre ou fonction de la P1), loadProgram(roms),
+ *  facultatifs : cmdFrame, jobEnv(src, secs), extraRoms {nom: crc}, outputs(all, rw),
  *  parts(roms, prg, ctx) -> {p1, c1, c2, s1, m1, want}} */
 export async function buildPort(files, ctx, P) {
   const { T, fmt } = ctx;
@@ -101,7 +108,7 @@ export async function buildPort(files, ctx, P) {
   // [1] romset
   ctx.say(fmt(T.step_rs, P.set));
   const entries = await rw.gatherRoms(files);
-  const wanted = { ...man.romset, ...(man.romset_mame || {}) };
+  const wanted = { ...man.romset, ...(man.romset_mame || {}), ...(P.extraRoms || {}) };
   const { roms, bad } = await rw.loadRoms(entries, wanted);
   if (bad.length) {
     for (const [n, c] of bad) ctx.say(c ? fmt(T.rs_crc, n, c, wanted[n]) : fmt(T.rs_missing, n), "err");
@@ -126,12 +133,21 @@ export async function buildPort(files, ctx, P) {
   const nWorkers = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
   const line = ctx.say(fmt(T.step_rec, 0, "?"));
   const lua = new TextDecoder().decode(await bytes("render_sound.lua"));
-  const v1 = await recordAll(P, plan, romZip, lua, (d, n) => { line.textContent = fmt(T.step_rec, d, n); ctx.progress(d, n); }, nWorkers);
-  if ((await rw.sha1(v1)) !== man.sha1.v1) ctx.say(T.v1_diff);
+  const vroms = await recordAll(P, plan, romZip, lua, (d, n) => { line.textContent = fmt(T.step_rec, d, n); ctx.progress(d, n); }, nWorkers);
+  let vdiff = false;
+  for (const [k, d] of Object.entries(vroms)) if ((await rw.sha1(d)) !== man.sha1[k]) vdiff = true;
+  if (vdiff) ctx.say(T.v1_diff);
+  const { v1 } = vroms, v2 = vroms.v2 || new Uint8Array(0);
 
   // [4] fichiers
   ctx.say(T.step_formats);
-  const neo = neoFile(P, p1, g.s1, m1, v1, g.c1, g.c2);
+  const neo = neoFile(P, p1, g.s1, m1, v1, v2, g.c1, g.c2);
+  const all = { p1, s1: g.s1, m1, v1, ...(vroms.v2 ? { v2 } : {}), c1: g.c1, c2: g.c2 };
+  if (P.outputs) {
+    const o = await P.outputs(all, rw);
+    return [{ name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
+      { name: `${P.zipTitle} ${man.version} - ${o.title}.zip`, blob: rw.makeZip(o.files), label: o.label(T) }];
+  }
   const out = [];
   const ds = `darksoft/${GAME}/`;
   out.push({ path: ds + "prom", data: p1 }, { path: ds + "crom0", data: rw.interleaveWords(g.c1, g.c2) },
@@ -140,7 +156,6 @@ export async function buildPort(files, ctx, P) {
   const bb = { p1: p1.subarray(0, 0x100000), p2: p1.subarray(0x100000), s1: g.s1, m1, v1, c1: g.c1, c2: g.c2 };
   for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
   out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(P, bb)) });
-  const all = { p1, s1: g.s1, m1, v1, c1: g.c1, c2: g.c2 };
   for (const k of ["p1", "s1", "m1", "v1", "c1", "c2"]) out.push({ path: `mame/${GAME}/${GAME}-${k}.${k}`, data: all[k] });
   return [
     { name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },

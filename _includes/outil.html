@@ -5,8 +5,8 @@
 {% if page.outil_web or page.outil_web_engine %}
   <div id="webbuild" class="webbuild" data-manifest="{{ page.outil_web_manifest }}"{% if page.outil_web_engine %} data-engine="{{ page.outil_web_engine | relative_url }}"{% endif %} data-slug="{{ page.slug }}" data-t="{{ t.wb.js | jsonify | escape }}">
     <h3>⚡ {{ t.wb.title }}</h3>
-    {% if page.outil_web_engine %}<p>{{ t.wb.p_romset | replace: "%s", page.outil_romset }}</p>
-    <label class="wb-drop"><input type="file" multiple accept="{{ page.outil_web_accept | default: '.zip' }}"><span>📂 {{ t.wb.drop_romset | replace: "%s", page.outil_romset }}</span><span class="wb-files meta"></span></label>
+    {% if page.outil_web_engine %}{% assign wb_romset = page.outil_web_romset | default: page.outil_romset %}<p>{{ t.wb.p_romset | replace: "%s", wb_romset }}</p>
+    <label class="wb-drop"><input type="file" multiple accept="{{ page.outil_web_accept | default: '.zip' }}"><span>📂 {{ t.wb.drop_romset | replace: "%s", wb_romset }}</span><span class="wb-files meta"></span></label>
     {% else %}<p>{{ t.wb.p }}</p>
     <label class="wb-drop"><input type="file" multiple accept=".cue,.bin"><span>📂 {{ t.wb.drop }}</span><span class="wb-files meta"></span></label>{% endif %}
     <p><button type="button" class="button wb-go" disabled data-goatcounter-click="outil-web-clic-{{ page.slug }}">{{ t.wb.go }} (v{{ page.outil_version }})</button></p>

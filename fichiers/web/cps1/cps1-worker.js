@@ -1,9 +1,9 @@
 // Worker commun aux portages CPS1 : enregistre une commande son du jeu original dans MAME (WebAssembly),
 // puis encode en ADPCM les segments du plan qui viennent de cet enregistrement.
-import { loadMono, encodeSegment, CPS_FPS } from "./cps1-sound.js";
+import { loadMono, encodeSegment } from "./cps1-sound.js";
 import ResampleModule from "./resample.mjs";
 
-let mameFactory, mameWasm, romZip, lua, fft, set, env;
+let mameFactory, mameWasm, romZip, lua, fft, set, cmdFrame, gain;
 
 async function init(d) {
   const [src, wasm] = await Promise.all([
@@ -14,8 +14,9 @@ async function init(d) {
   mameWasm = wasm;
   romZip = d.romZip;
   lua = d.lua;
-  set = d.set;          // jeu MAME : ghouls, unsquad...
-  env = d.env;          // prefixe des variables lues par le script Lua : GNG, SND...
+  set = d.set;               // jeu MAME : ghouls, unsquad, punisher...
+  cmdFrame = d.cmdFrame;     // trame ou part la commande (debut coupe)
+  gain = d.gain;
   fft = await ResampleModule();
 }
 
@@ -31,16 +32,14 @@ function resample(x, n) {
 }
 
 /** builder.py record() : mame <set> -video none -nothrottle -samplerate 48000 -wavwrite ... */
-async function record(src, secs) {
-  const cmd = parseInt(src.slice(-2), 16);
+async function record(src, env) {
   const log = [];
   const M = await mameFactory({
     instantiateWasm: (imports, ok) => { WebAssembly.instantiate(mameWasm, imports).then((inst) => ok(inst, mameWasm)); return {}; },
     print: (t) => log.push(t),
     printErr: (t) => log.push(t),
     preRun: [(m) => {
-      m.ENV[env + "_CMD"] = String(cmd);
-      m.ENV[env + "_FRAMES"] = String(Math.trunc(secs * CPS_FPS));
+      for (const [k, v] of Object.entries(env)) m.ENV[k] = v;   // variables lues par le script Lua
       m.FS.mkdir("/roms");
       m.FS.writeFile(`/roms/${set}.zip`, romZip);
       m.FS.writeFile("/render_sound.lua", lua);
@@ -65,10 +64,10 @@ self.onmessage = async (e) => {
   try {
     if (d.type === "init") { await init(d); self.postMessage({ type: "ready" }); return; }
     const t0 = performance.now();
-    const wav = await record(d.src, d.secs);
+    const wav = await record(d.src, d.env);
     const t1 = performance.now();
-    const { x } = loadMono(wav);
-    const out = d.segments.map((s) => ({ start: s.start, data: encodeSegment(x, s, resample) }));
+    const { x } = loadMono(wav, cmdFrame);
+    const out = d.segments.map((s) => ({ start: s.start, kind: s.kind, data: encodeSegment(x, s, resample, gain) }));
     self.postMessage({ type: "done", src: d.src, out, ms: [t1 - t0, performance.now() - t1] }, out.map((o) => o.data.buffer));
   } catch (err) {
     self.postMessage({ type: "error", src: d.src, error: String(err && err.message || err) });

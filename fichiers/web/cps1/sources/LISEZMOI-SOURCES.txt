@@ -1,5 +1,5 @@
 Constructeurs des portages CPS1 dans le navigateur - sources et licences
-(Ghouls'n Ghosts NEO, U.N. Squadron NEO)
+(Ghouls'n Ghosts NEO, U.N. Squadron NEO, The Punisher NEO)
 CPS1 ports in-browser builders - sources and licences
 ===========================================================================
 
@@ -17,9 +17,10 @@ resample.mjs : pocketfft (commit 33ae5dc, celui de numpy 2.5.4), licence BSD
   a 3 clauses (pocketfft-LICENSE.md) ; adaptateur : resample.cpp.
 cps1-sound.js : contient une traduction en JavaScript de adpcmtool.py de
   ngdevkit (Damien Ciabrini), licence GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
-Le reste (cps1-*.js, gng-*.js, unsq-*.js, pyset.js, donnees) est mon travail.
+Le reste (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, pyset.js, donnees) est mon
+travail.
 Aucune donnee des jeux originaux n'est fournie : tout vient du romset MAME du
-joueur (ghouls.zip, unsquad.zip).
+joueur (ghouls.zip, unsquad.zip, punisher.zip + qsound.zip).
 
 [EN]
 mame-cps1.js / mame-cps1.wasm: MAME 0.289 (https://www.mamedev.org), CPS1
@@ -34,6 +35,6 @@ resample.mjs: pocketfft (commit 33ae5dc, the one in numpy 2.5.4), 3-clause BSD
   licence (pocketfft-LICENSE.md); wrapper: resample.cpp.
 cps1-sound.js: includes a JavaScript translation of ngdevkit's adpcmtool.py
   (Damien Ciabrini), GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
-Everything else (cps1-*.js, gng-*.js, unsq-*.js, pyset.js, data) is my own
-work. No data from the original games is included: everything comes from the
-player's MAME romset (ghouls.zip, unsquad.zip).
+Everything else (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, pyset.js, data) is
+my own work. No data from the original games is included: everything comes from the
+player's MAME romset (ghouls.zip, unsquad.zip, punisher.zip + qsound.zip).

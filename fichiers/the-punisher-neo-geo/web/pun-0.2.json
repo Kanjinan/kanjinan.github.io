@@ -1,0 +1,56 @@
+{
+ "version": "0.2",
+ "romset": {
+  "pse_26.11e": "389a99d2",
+  "pse_30.11f": "68fb06ac",
+  "pse_27.12e": "3eb181c3",
+  "pse_31.12f": "37108e7b",
+  "pse_24.9e": "0f434414",
+  "pse_28.9f": "b732345d",
+  "pse_25.10e": "b77102e2",
+  "pse_29.10f": "ec037bce",
+  "ps_21.6f": "8affa5a9",
+  "ps-1m.3a": "77b7ccab",
+  "ps-3m.5a": "0122720b",
+  "ps-2m.4a": "64fa58d4",
+  "ps-4m.6a": "60da42c8",
+  "ps-5m.7a": "c54ea839",
+  "ps-7m.9a": "04c5acbd",
+  "ps-6m.8a": "a544f4cc",
+  "ps-8m.10a": "8f02f436",
+  "ps_q.5k": "49ff4446",
+  "ps-q1.1k": "31fd8726",
+  "ps-q2.2k": "980a9eef",
+  "ps-q3.3k": "0dd44491",
+  "ps-q4.4k": "bed42f03"
+ },
+ "prg_sha1": "33f29d6d27c4ef78222cec407cbe296a1ade1f6f",
+ "recipe": {
+  "blocks": [
+   [
+    2621440,
+    1048458,
+    1024
+   ]
+  ],
+  "atan": [
+   2625536,
+   1083324
+  ],
+  "layout": {
+   "pal_lut": 2804420,
+   "s1_tab": 2935492,
+   "text": 2951876
+  },
+  "text_sym": "pun_txt_0b7802"
+ },
+ "sha1": {
+  "p1": "4172f467348653302884ce3cbd29c4c655a3efed",
+  "s1": "c385f77b8e093276ee7f72bb7b4c1dde5128b2d5",
+  "m1": "ff8b91b01ea8de81705edac51cef9e7750f14818",
+  "v1": "d016acdfec0b5135a8d6d507bfb57a214b74bf6c",
+  "v2": "152c302ed49075ecd385857b29d6cc914c3a64fd",
+  "c1": "64b94e357646468433c89fba3004f89241cfefce",
+  "c2": "52a05a83e710248367e12a15046848a5d7d66d44"
+ }
+}

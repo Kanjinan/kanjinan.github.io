@@ -1,5 +1,6 @@
-// Ghouls'n Ghosts NEO : son (V1) a partir des enregistrements MAME.
-// Traduction fidele de gnglib.load_mono / build_vrom / write_wav et de adpcmtool.py (ngdevkit, LGPL).
+// Portages CPS1 : son (V1, V2) a partir des enregistrements MAME.
+// Traduction fidele de gnglib / unsqlib / punlib (load_mono, build_vrom(s), resample, write_wav)
+// et de adpcmtool.py (ngdevkit, LGPL).
 
 export const CPS_FPS = 59.637405, CMD_FRAME = 120, REC_RATE = 48000;
 
@@ -24,10 +25,10 @@ export function parseWav(buf) {
   return { rate, ch, pcm };
 }
 
-/** load_mono(cut=True) : retire le debut jusqu'a la commande, moyenne des canaux -> Float64Array */
-export function loadMono(wav) {
+/** load_mono(cut=True) : retire le debut jusqu'a la commande (trame cmdFrame), moyenne des canaux -> Float64Array */
+export function loadMono(wav, cmdFrame = CMD_FRAME) {
   const { rate, ch, pcm } = parseWav(wav);
-  const skip = Math.trunc(CMD_FRAME / CPS_FPS * rate);
+  const skip = Math.trunc(cmdFrame / CPS_FPS * rate);
   const frames = Math.floor(pcm.length / ch);
   const n = Math.max(0, frames - skip), x = new Float64Array(n);
   for (let i = 0; i < n; i++) {
@@ -94,12 +95,13 @@ function encodeB(pcm16) {
   return out;
 }
 
-/** Un segment du plan : extrait, reechantillonne (resample(x, n) -> Float64Array), encode.
+/** Un segment du plan : extrait, gain (punlib), reechantillonne (resample(x, n) -> Float64Array), encode.
  *  -> Uint8Array de s.size octets */
-export function encodeSegment(x, s, resample) {
-  const seg = x.subarray(s.a, s.b);
+export function encodeSegment(x, s, resample, gain = 1) {
+  let seg = x.subarray(s.a, s.b);
   if (seg.length !== s.b - s.a) throw new Error(`enregistrement ${s.src} trop court / recording too short`);
-  const n = roundHalfEven((seg.length * s.rate) / REC_RATE);
+  if (gain !== 1) seg = seg.map((v) => v * gain);
+  const n = roundHalfEven((seg.length * s.rate) / (s.srate || REC_RATE));
   const y = n > 0 ? resample(seg, n) : new Float64Array(0);
   const pcm = new Int16Array(y.length);
   for (let i = 0; i < y.length; i++) { const v = roundHalfEven(y[i]); pcm[i] = v < -32768 ? -32768 : v > 32767 ? 32767 : v; }

@@ -103,10 +103,20 @@ export function buildP1(prg, tables, layout, patchRaw, magic, pSize = 0x200000) 
   const s = new Uint8Array(pSize).fill(0xff);
   s.set(prg);
   for (const [name, off] of Object.entries(layout)) s.set(tables[name], off);
-  for (let i = 0; i < pSize; i += 2) { const t = s[i]; s[i] = s[i + 1]; s[i + 1] = t; }
+  return applyPatch(swapWords(s), patchRaw, magic);
+}
+
+/** echange les octets de chaque mot (format MAME de la P ROM) */
+export function swapWords(s) {
+  for (let i = 0; i < s.length; i += 2) { const t = s[i]; s[i] = s[i + 1]; s[i + 1] = t; }
+  return s;
+}
+
+/** apply_patch : source (deja au format MAME) -> {p1, want (SHA-1 attendu)} */
+export function applyPatch(s, patchRaw, magic) {
   check(key(patchRaw, 0, 8) === magic, "patch P1 invalide");
   const dv = new DataView(patchRaw.buffer, patchRaw.byteOffset, patchRaw.byteLength);
-  check(dv.getUint32(8, true) === pSize, "patch P1 : taille inattendue");
+  check(dv.getUint32(8, true) === s.length, "patch P1 : taille inattendue");
   const n = dv.getUint32(12, true);
   let pos = 16;
   for (let r = 0; r < n; r++) {
