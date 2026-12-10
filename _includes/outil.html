@@ -16,11 +16,13 @@
     {% if page.outil_web_sources %}<p class="meta"><a href="{{ page.outil_web_sources | relative_url }}">{{ t.wb.sources }}</a></p>{% endif %}
   </div>
   <script type="module" src="{% if page.outil_web_engine %}{{ '/fichiers/web/ui.js' | relative_url }}{% else %}{{ page.outil_web | relative_url }}{% endif %}"></script>
-  <h3>{{ t.wb.alt }}</h3>
 {% endif %}
+{% if page.outil %}
+{% if page.outil_web or page.outil_web_engine %}  <h3>{{ t.wb.alt }}</h3>{% endif %}
   <p>{% if page.outil_need %}{{ page.outil_need }}{% elsif page.outil_mame %}{{ t.tool_need_mame }}{% else %}{{ t.tool_need }}{% endif %}</p>
   <p>{% if page.outil_steps %}{{ page.outil_steps }}{% else %}{{ t.tool_steps | replace: "%s", page.outil_romset }}{% endif %}</p>
   <p><a class="button" href="{{ page.outil | relative_url }}" download data-goatcounter-click="outil-{{ page.slug }}" data-goatcounter-title="Outil {{ page.titre }} {{ page.outil_version }}">⬇ {{ t.tool_button }} (v{{ page.outil_version }})</a>
   <span class="vues" data-gc-path="outil-{{ page.slug }}" hidden>· <span class="n"></span> {{ t.download_clicks | downcase }}</span></p>
+{% endif %}
   <p class="meta">{{ t.tool_note }}</p>
 </section>

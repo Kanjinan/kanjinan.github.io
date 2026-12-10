@@ -6,13 +6,13 @@ ref: files
 {% assign t = site.data.i18n[page.lang] %}
 <h1>Dateien</h1>
 
-{% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil" %}
+{% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil_version" %}
 {% if outils.size > 0 %}
 <h2>Tools zum Erstellen der ROMs</h2>
-<p class="intro">Bei den Portierungen und ROM-Hacks kann man die ROMs nicht herunterladen: Ein Tool erstellt sie aus <strong>deinen eigenen Dateien des Originalspiels</strong> (MAME-Romset, Disketten oder CD). Es enthält keine Daten des Originalspiels. Die Voraussetzungen stehen auf der Seite des jeweiligen Spiels.</p>
+<p class="intro">Bei den Portierungen und ROM-Hacks kann man die ROMs nicht herunterladen: Ein Tool erstellt sie direkt im Browser, auf der Seite des jeweiligen Spiels, aus <strong>deinen eigenen Dateien des Originalspiels</strong> (MAME-Romset, Disketten oder CD). Es enthält keine Daten des Originalspiels, und es wird keine Datei ins Internet geschickt.</p>
 <ul class="files">
 {% for j in outils %}
-  <li><a href="{{ j.outil | relative_url }}" download>{{ j.outil | split: "/" | last }}</a> <span class="meta">· {{ j.titre }} v{{ j.outil_version }} · <a href="{{ j.url | relative_url }}">Anleitung</a></span></li>
+  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }} · im Browser erstellen</span></li>
 {% endfor %}
 </ul>
 {% endif %}

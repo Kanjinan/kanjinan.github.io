@@ -6,13 +6,13 @@ ref: files
 {% assign t = site.data.i18n[page.lang] %}
 <h1>ファイル</h1>
 
-{% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil" %}
+{% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil_version" %}
 {% if outils.size > 0 %}
 <h2>ROMをビルドするツール</h2>
-<p class="intro">移植作品とROMハックのROMはダウンロードできません。ツールが、<strong>ご自身でお持ちの元のゲームのファイル</strong>（MAME用ROMセット、ディスク、CD）からROMをビルドします。ツールには元のゲームのデータは含まれていません。必要な環境は各ゲームのページに記載しています。</p>
+<p class="intro">移植作品とROMハックのROMはダウンロードできません。各ゲームのページにあるツールが、ブラウザ上で直接、<strong>ご自身でお持ちの元のゲームのファイル</strong>（MAME用ROMセット、ディスク、CD）からROMをビルドします。ツールには元のゲームのデータは含まれておらず、ファイルがインターネットに送信されることもありません。</p>
 <ul class="files">
 {% for j in outils %}
-  <li><a href="{{ j.outil | relative_url }}" download>{{ j.outil | split: "/" | last }}</a> <span class="meta">· {{ j.titre }} v{{ j.outil_version }} · <a href="{{ j.url | relative_url }}">使い方</a></span></li>
+  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }} · ブラウザでビルド</span></li>
 {% endfor %}
 </ul>
 {% endif %}
