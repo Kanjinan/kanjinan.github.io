@@ -11,8 +11,17 @@ resume: "『レジェンド・オブ・ヒーロー トンマ』（アイレム�
 cover: /images/jeux/legend-of-hero-tonma-neo-geo/cover.png
 tags: ["2D", "irem", "M72", "neogeo", "Pixel Art"]
 captures:
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-1.png
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-1.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-3.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-4.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-5.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-6.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-7.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-8.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-9.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-10.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-11.png
 ---
 <p><strong>Legend of Hero Tonma Neo：アイレムの小さな英雄がネオジオに登場（ファンプロジェクト、開発中）</strong></p>
 <p>次の移植作品は、アーケードゲーム『<em>レジェンド・オブ・ヒーロー トンマ</em>』（アイレム、1989年）のネオジオ（MVS/AES）版です。カラフルなアクションゲームで、少年トンマが姫を救うために旅立ち、足場から足場へと飛び移りながら、大勢のモンスターに火の玉を投げつけます。1人でも2人でも遊べます。</p>
@@ -21,23 +30,25 @@ captures:
 <ul>
 <li><strong>オリジナルのプログラムを再コンパイル</strong>：ROMの作成時に、トランスレーターがゲームのV30命令を一つずつ68000のコードに変換します。そのため、ゲームロジック、敵、ステージ、難易度はアーケード版のままです。私にとって新しい手法です。同じ系統のCPUを使うアイレム基板の<a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>は、C言語で書き直しました。</li>
 <li><strong>画面</strong>：M72の2枚の背景面をネオジオのスプライトの列として描き直し、その上にゲームのスプライトを重ねます。全ステージの背景が色の欠けなしで2MBに収まります。</li>
-<li><strong>フレームレート</strong>：アーケード版は毎秒55フレーム、ネオジオは59フレームです。ゲームはフレームを落とさずに本来のペースで進みます。</li>
-</ul>
-<h3>予定</h3>
-<ul>
-<li>アーケード版の全編、1人プレイと2人プレイ</li>
-<li>オリジナルの音楽と効果音をアーケード版から録音し、YM2610で再生</li>
-<li>BIOSメニューでのMVS設定とAESモード</li>
-<li>実機とMiSTerでのテスト、その後ブラウザで使えるROM作成ツールの公開</li>
+<li><strong>フレームレート</strong>：アーケード版は毎秒55フレーム、ネオジオは59フレームです。ゲームはアーケード版と同じ本来のペースで進みます（フェード中を中心に約1％のフレーム落ち）。</li>
 </ul>
 <h3>現在の状況</h3>
 <ul>
-<li>2026年12月10日にプロジェクトを開始しました。再コンパイルしたプログラムがネオジオ上で起動し、タイトル画面は完成、デモモードの開始時にステージ1の背景が表示されます。</li>
-<li>今後の作業：デモモード中のクラッシュ、画面切り替え時のテキスト消去、ゲームプレイ、サウンド（現在は無音）、その他すべて。</li>
+<li>2026年12月10日にプロジェクトを開始しました。<strong>ゲーム全編がネオジオ上で動作します</strong>：タイトル画面、マップ、全7ステージ、ゲームオーバー。すべてのステージをMAMEでの自動プレイで確認し、クラッシュはありません。</li>
+<li>画面：アーケード版の横384ピクセルの画面をネオジオの320ピクセルの中央に表示し、スコアとタイムのパネルはゲーム画面の上に完全な形で作り直しています。</li>
+<li>サウンド：アーケード版の音楽14曲、効果音67種、音声を基板から録音し、YM2610で再生します。</li>
+<li>2人プレイはアーケード版と同じ交互プレイです（それぞれ自分のコントローラーを使用）。</li>
+<li>操作：A または C でショット、B または D でジャンプ。</li>
+<li>ほかの移植作品と同様に、起動時のロゴ、OPTIONS画面（タイトル画面でDボタン：残機、難易度、開始ステージ、デモサウンド、フリープレイ）、BIOSメニューでのMVS設定、MVSでのハイスコア保存に対応しています。</li>
+</ul>
+<h3>今後の作業</h3>
+<ul>
+<li>実機とMiSTerでのテスト</li>
+<li>ほかの移植作品と同じく、ブラウザで使えるROM作成ツール</li>
 </ul>
 <h3>注意事項</h3>
 <ul>
-<li>スクリーンショットは移植版（初日の夜の開発版）をMAMEで撮影したものです。タイトル画面と、タイトル画面のテキストが残ったままのステージ1の背景です。</li>
+<li>スクリーンショットは移植版（12月10日夜のバージョン）をMAMEで撮影したものです：タイトル画面、デモモード、全7ステージの各場面、OPTIONS画面。</li>
 <li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>Legend of Hero Tonma</em>』© アイレム。</li>
 <li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。今後公開するツールが、お手持ちのMAME ROMセット（<code>loht.zip</code>）からROMを再構築します。</li>
 <li>ご質問やご意見はコメント欄へどうぞ。</li>

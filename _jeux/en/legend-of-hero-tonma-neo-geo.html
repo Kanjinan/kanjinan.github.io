@@ -11,8 +11,17 @@ resume: "Fan port of Legend of Hero Tonma (Irem, 1989) to the Neo Geo: the origi
 cover: /images/jeux/legend-of-hero-tonma-neo-geo/cover.png
 tags: ["2D", "irem", "M72", "neogeo", "Pixel Art"]
 captures:
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-1.png
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-1.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-3.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-4.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-5.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-6.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-7.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-8.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-9.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-10.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-11.png
 ---
 <p><strong>Legend of Hero Tonma Neo: Irem's little hero on the Neo Geo (fan project, in development)</strong></p>
 <p>My next port: the arcade game <em>Legend of Hero Tonma</em> (Irem, 1989) to the Neo Geo (MVS/AES). A colourful action platformer: young Tonma sets out to rescue a princess, jumping from platform to platform and throwing fireballs at a horde of monsters, for one or two players.</p>
@@ -21,23 +30,25 @@ captures:
 <ul>
 <li><strong>The original program is recompiled</strong>: a translator turns each V30 instruction of the game into 68000 code, once and for all, when the ROM is built. The game logic, enemies, levels and difficulty therefore stay those of the arcade. This is a new approach for me: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, on an Irem board with a processor from the same family, was rewritten in C.</li>
 <li><strong>Graphics</strong>: the M72's two background layers are redrawn as columns of Neo Geo sprites, with the game's sprites on top. The backgrounds of every level fit in 2 MB, with no colour loss.</li>
-<li><strong>Frame rate</strong>: the arcade runs at 55 frames per second, the Neo Geo at 59; the game moves at its own pace, without dropping a frame.</li>
-</ul>
-<h3>Planned</h3>
-<ul>
-<li>The complete arcade game, for one or two players</li>
-<li>The original music and sound effects, recorded from the arcade and played by the YM2610</li>
-<li>MVS settings in the BIOS menu and AES mode</li>
-<li>Tests on real hardware and on MiSTer, then an in-browser ROM building tool</li>
+<li><strong>Frame rate</strong>: the arcade runs at 55 frames per second, the Neo Geo at 59; the game moves at its own pace, as on the cabinet (about 1% of frames dropped, mostly during fades).</li>
 </ul>
 <h3>Current status</h3>
 <ul>
-<li>Project started on 10 December 2026. The recompiled program boots on the Neo Geo: the title screen is complete and the first level's background shows up when the demo mode starts.</li>
-<li>Still to do: a crash in the demo mode, clearing the text between two screens, playable games, the sound (silent for now), then everything else.</li>
+<li>Project started on 10 December 2026. <strong>The complete game runs on the Neo Geo</strong>: title screen, map, all 7 levels, game over. Every level has been checked in automatic games in MAME, with no crash.</li>
+<li>The picture: the cabinet's 384-pixel screen is centred in the Neo Geo's 320; the score and time panel is rebuilt in full on top of the game.</li>
+<li>The sound: the 14 music tracks, 67 sound effects and the voices of the arcade, recorded from the cabinet and played by the YM2610.</li>
+<li>Two players, taking turns as on the cabinet (each with their own controller).</li>
+<li>Controls: A or C to shoot, B or D to jump.</li>
+<li>As in my other ports: logo at boot, an OPTIONS screen (D button on the title screen: lives, difficulty, starting level, demo sounds, free play), MVS settings in the BIOS menu and high scores saved on MVS.</li>
+</ul>
+<h3>Still to do</h3>
+<ul>
+<li>Tests on real hardware and on MiSTer</li>
+<li>An in-browser ROM building tool, as for my other ports</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Screenshots are taken in MAME from the port (development build from the first evening): the title screen, then the level 1 background with the title screen's text still on it.</li>
+<li>Screenshots are taken in MAME from the port (build from the evening of 10 December): title screen, demo mode, a stretch of each of the 7 levels, then the OPTIONS screen.</li>
 <li>Fan project, not affiliated with or endorsed by Irem. <em>Legend of Hero Tonma</em> © Irem.</li>
 <li>As with my other ports, no original game data will be distributed: a tool will rebuild the ROM from your own MAME romset (<code>loht.zip</code>).</li>
 <li>A question, a remark? Tell me in the comments.</li>

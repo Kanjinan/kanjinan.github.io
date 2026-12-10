@@ -11,8 +11,17 @@ resume: "Portage de fan de Legend of Hero Tonma (Irem, 1989) sur Neo Geo : le pr
 cover: /images/jeux/legend-of-hero-tonma-neo-geo/cover.png
 tags: ["2D", "irem", "M72", "neogeo", "Pixel Art"]
 captures:
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-1.png
-  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-1.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-2.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-3.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-4.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-5.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-6.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-7.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-8.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-9.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-10.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-11.png
 ---
 <p><strong>Legend of Hero Tonma Neo : le petit héros d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
 <p>Mon prochain portage : le jeu arcade <em>Legend of Hero Tonma</em> (Irem, 1989) vers la Neo Geo (MVS/AES). Un jeu d'action et de plates-formes coloré : le jeune Tonma part délivrer une princesse, saute de plate-forme en plate-forme et lance des boules de feu sur une ribambelle de monstres, à un ou deux joueurs.</p>
@@ -21,23 +30,25 @@ captures:
 <ul>
 <li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, à la construction de la ROM. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
 <li><strong>L'image</strong> : les deux plans de décor de la M72 sont redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus. Les décors de tous les niveaux tiennent en 2 Mo, sans perte de couleur.</li>
-<li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, sans trame perdue.</li>
-</ul>
-<h3>Prévu</h3>
-<ul>
-<li>Le jeu arcade complet, à un ou deux joueurs</li>
-<li>La musique et les bruitages d'origine, enregistrés depuis l'arcade et joués par le YM2610</li>
-<li>Les réglages MVS dans le menu du BIOS et le mode AES</li>
-<li>Des tests sur le vrai matériel et sur MiSTer, puis un outil de construction de la ROM dans le navigateur</li>
+<li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, comme sur la borne (environ 1 % de trames perdues, surtout pendant les fondus).</li>
 </ul>
 <h3>État actuel</h3>
 <ul>
-<li>Projet démarré le 10 décembre 2026. Le programme recompilé démarre sur la Neo Geo : l'écran titre est complet et le décor du premier niveau s'affiche au lancement du mode démo.</li>
-<li>Reste à faire : un plantage dans le mode démo, l'effacement des textes entre deux écrans, les parties jouables, le son (muet pour l'instant), puis tout le reste.</li>
+<li>Projet démarré le 10 décembre 2026. <strong>Le jeu complet tourne sur la Neo Geo</strong> : écran titre, carte, les 7 niveaux, fin de partie. Tous les niveaux ont été vérifiés en parties automatiques dans MAME, sans plantage.</li>
+<li>L'image : l'écran de 384 pixels de la borne est centré dans les 320 de la Neo Geo ; le panneau des scores et du temps est refait complet par-dessus le jeu.</li>
+<li>Le son : les 14 musiques, les 67 bruitages et les voix de l'arcade, enregistrés depuis la borne et joués par le YM2610.</li>
+<li>À deux joueurs, tour par tour comme sur la borne (chacun avec sa manette).</li>
+<li>Commandes : A ou C pour tirer, B ou D pour sauter.</li>
+<li>Comme mes autres portages : logo au démarrage, écran OPTIONS (bouton D à l'écran titre : vies, difficulté, niveau de départ, sons de démo, jeu gratuit), réglages MVS dans le menu du BIOS et meilleurs scores sauvegardés sur MVS.</li>
+</ul>
+<h3>Encore à faire</h3>
+<ul>
+<li>Des tests sur le vrai matériel et sur MiSTer</li>
+<li>Un outil de construction de la ROM dans le navigateur, comme pour mes autres portages</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les captures sont prises dans MAME sur le portage (version de développement du premier soir) : l'écran titre, puis le décor du niveau 1 sur lequel restent les textes de l'écran titre.</li>
+<li>Les captures sont prises dans MAME sur le portage (version du 10 décembre au soir) : écran titre, mode démo, un passage de chacun des 7 niveaux, puis l'écran OPTIONS.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Legend of Hero Tonma</em> © Irem.</li>
 <li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre romset MAME (<code>loht.zip</code>).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
