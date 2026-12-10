@@ -1,0 +1,44 @@
+---
+layout: jeu
+titre: "Legend of Hero Tonma Neo"
+title: "Legend of Hero Tonma Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Acción y plataformas"
+statut: En desarrollo
+commentaires: true
+ordre: 1
+resume: "Port de fan de Legend of Hero Tonma (Irem, 1989) a Neo Geo: el programa V30 original se recompila en código 68000."
+cover: /images/jeux/legend-of-hero-tonma-neo-geo/cover.png
+tags: ["2D", "irem", "M72", "neogeo", "Pixel Art"]
+captures:
+  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-1.png
+  - /images/jeux/legend-of-hero-tonma-neo-geo/portage-2.png
+---
+<p><strong>Legend of Hero Tonma Neo: el pequeño héroe de Irem en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
+<p>Mi próximo port: el juego arcade <em>Legend of Hero Tonma</em> (Irem, 1989) a Neo Geo (MVS/AES). Un colorido juego de acción y plataformas: el joven Tonma parte a rescatar a una princesa, salta de plataforma en plataforma y lanza bolas de fuego a una multitud de monstruos, para uno o dos jugadores.</p>
+<h3>Cómo funciona</h3>
+<p>El juego funciona en la placa M72 de Irem, con un procesador NEC V30 (de la familia del 8086). La Neo Geo tiene un 68000: los dos no hablan el mismo idioma.</p>
+<ul>
+<li><strong>El programa original se recompila</strong>: un traductor convierte cada instrucción V30 del juego en código 68000, de una vez por todas, al construir la ROM. La lógica del juego, los enemigos, los niveles y la dificultad siguen siendo los del arcade. Es un enfoque nuevo para mí: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, en una placa de Irem con un procesador de la misma familia, se reescribió en C.</li>
+<li><strong>Imagen</strong>: los dos planos de fondo de la M72 se redibujan como columnas de sprites de Neo Geo, con los sprites del juego encima. Los fondos de todos los niveles caben en 2 MB, sin pérdida de color.</li>
+<li><strong>Velocidad</strong>: el arcade funciona a 55 imágenes por segundo y la Neo Geo a 59; el juego avanza a su propio ritmo, sin perder ninguna imagen.</li>
+</ul>
+<h3>Previsto</h3>
+<ul>
+<li>El juego arcade completo, para uno o dos jugadores</li>
+<li>La música y los efectos de sonido originales, grabados del arcade y reproducidos por el YM2610</li>
+<li>Los ajustes MVS en el menú de la BIOS y el modo AES</li>
+<li>Pruebas en hardware real y en MiSTer, y después una herramienta para construir la ROM en el navegador</li>
+</ul>
+<h3>Estado actual</h3>
+<ul>
+<li>Proyecto iniciado el 10 de diciembre de 2026. El programa recompilado arranca en la Neo Geo: la pantalla de título está completa y el fondo del primer nivel aparece al empezar el modo demo.</li>
+<li>Queda por hacer: un cuelgue en el modo demo, borrar los textos entre dos pantallas, las partidas jugables, el sonido (mudo por ahora) y todo lo demás.</li>
+</ul>
+<h3>Notas</h3>
+<ul>
+<li>Las capturas están tomadas en MAME del port (versión de desarrollo de la primera noche): la pantalla de título y luego el fondo del nivel 1, donde aún quedan los textos de la pantalla de título.</li>
+<li>Proyecto de fan, sin relación con Irem ni aprobado por Irem. <em>Legend of Hero Tonma</em> © Irem.</li>
+<li>Como en mis otros ports, no se distribuirá ningún dato del juego original: una herramienta reconstruirá la ROM a partir de tu propio romset de MAME (<code>loht.zip</code>).</li>
+<li>¿Una pregunta, un comentario? Déjamelo en los comentarios.</li>
+</ul>
