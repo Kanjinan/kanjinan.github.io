@@ -25,8 +25,6 @@ layout: default
   <img class="jeu-cover" src="{{ page.cover | relative_url }}" alt="{{ page.titre }}">
   </header>
 
-  <div class="prose">{{ content }}</div>
-
   {% if page.captures %}
   <h2>{{ t.screenshots }}</h2>
   <div class="gallery">
@@ -34,14 +32,16 @@ layout: default
   </div>
   {% endif %}
 
+  {% if page.outil or page.outil_web or page.outil_web_engine %}{% include outil.html %}{% endif %}
+
+  <div class="prose">{{ content }}</div>
+
   {% if page.tags %}<p class="tags">{% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}</p>{% endif %}
 
   {% if page.video %}
   <h2>{{ t.video }}</h2>
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.video }}" title="{{ t.video }} {{ t.of }} {{ page.titre }}" loading="lazy" allowfullscreen></iframe></div>
   {% endif %}
-
-  {% if page.outil or page.outil_web or page.outil_web_engine %}{% include outil.html %}{% endif %}
 
   {% if page.testeurs %}{% include testeurs.html %}{% endif %}
 
