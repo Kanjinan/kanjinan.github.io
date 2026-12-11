@@ -1,0 +1,51 @@
+---
+layout: jeu
+titre: "Cosmic Cop Neo"
+title: "Cosmic Cop Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Shoot'em up"
+statut: En développement
+commentaires: true
+ordre: 1
+resume: "Portage de fan de Cosmic Cop (Irem, 1991) sur Neo Geo : le shoot'em up horizontal où la vitesse du défilement dépend de la position du vaisseau."
+cover: /images/jeux/cosmic-cop-neo-geo/cover.png
+tags: ["2D", "irem", "M84", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/cosmic-cop-neo-geo/portage-1.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-2.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-3.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-4.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-5.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-6.png
+---
+<p><strong>Cosmic Cop Neo : la police de l'espace d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
+<p>Mon prochain portage : le jeu arcade <em>Cosmic Cop</em> (Irem, 1991 ; <em>Armed Police Unit Gallop</em> au Japon) vers la Neo Geo (MVS/AES). Un shoot'em up horizontal au-dessus d'une ville futuriste, avec une idée originale : plus le vaisseau avance vers la droite de l'écran, plus le décor défile vite. À vous de choisir entre foncer et prendre le temps de viser.</p>
+<!--marche--><h3>Comment ça marche</h3>
+<p>Le jeu tourne sur la carte M84 d'Irem, avec un processeur NEC V35 (de la famille du 8086). La Neo Geo a un 68000 : comme pour <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a> et <a href="{{ '/jeux/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>, le jeu est réécrit en C, en relevant son comportement dans le programme d'origine.</p>
+<ul>
+<li><strong>Les règles d'origine</strong> : la loi de vitesse de la caméra, les déplacements et le tir du vaisseau, les missiles à tête chercheuse ou la séquence de destruction sont relevés dans le code V35 et vérifiés trame par trame contre MAME.</li>
+<li><strong>L'image</strong> : la M84 a deux plans de décor en tuiles, que la Neo Geo n'a pas. Les niveaux sont reconstitués depuis le jeu en marche, puis redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus.</li>
+<li><strong>L'écran</strong> : l'arcade affiche 384 × 256 pixels, la Neo Geo 320 × 224. Toute la zone de vol reste visible ; seule une bande à droite, où arrivent les ennemis, est coupée.</li>
+<li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; les vitesses sont recalculées pour garder le même rythme en temps réel.</li>
+</ul>
+<!--/marche--><h3>Prévu</h3>
+<ul>
+<li>Le jeu arcade complet, avec toutes ses armes</li>
+<li>La musique et les bruitages d'origine, enregistrés depuis l'arcade et joués par le YM2610</li>
+<li>Les réglages MVS dans le menu du BIOS et le mode AES</li>
+<li>Des tests sur le vrai matériel et sur MiSTer, puis un outil de construction de la ROM dans le navigateur</li>
+</ul>
+<h3>État actuel</h3>
+<ul>
+<li>Projet démarré le 11 décembre 2026. Une première démo du stage 1 tourne déjà sur la Neo Geo : la ville et le rail défilent sur deux plans, à la vitesse de l'arcade qui dépend de la position du vaisseau.</li>
+<li>Le vaisseau se pilote au joystick et tire ; les ennemis de la première partie du stage apparaissent, peuvent être abattus et explosent ; les missiles à tête chercheuse visent le joueur.</li>
+<li>Un contact détruit le vaisseau, comme dans l'original : explosion, fondu au noir, « PLAYER 1 READY », trois vies puis GAME OVER.</li>
+<li>Reste à faire : la deuxième partie du stage et son boss, les murs destructibles, les cycles de couleurs, le HUD, les armes améliorées, le son (muet pour l'instant), puis les autres stages.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Les captures sont prises dans MAME sur le portage (version de développement du premier soir). La ligne du haut (section, position, vitesse, vies) est un affichage de mise au point, pas le HUD du jeu.</li>
+<li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Cosmic Cop</em> © Irem.</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre romset MAME (<code>cosmccop.zip</code>).</li>
+<li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
+</ul>

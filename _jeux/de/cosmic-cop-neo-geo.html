@@ -1,0 +1,53 @@
+---
+layout: jeu
+titre: "Cosmic Cop Neo"
+title: "Cosmic Cop Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Shoot 'em up"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von Cosmic Cop (Irem, 1991) für das Neo Geo: das horizontale Shoot 'em up, in dem die Scrollgeschwindigkeit von der Position des Schiffs abhängt."
+cover: /images/jeux/cosmic-cop-neo-geo/cover.png
+tags: ["2D", "irem", "M84", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/cosmic-cop-neo-geo/portage-1.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-2.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-3.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-4.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-5.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-6.png
+---
+<p><strong>Cosmic Cop Neo : la police de l'espace d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
+<p>Mon prochain portage : le jeu arcade <em>Cosmic Cop</em> (Irem, 1991 ; <em>Armed Police Unit Gallop</em> au Japon) vers la Neo Geo (MVS/AES). Un shoot'em up horizontal au-dessus d'une ville futuriste, avec une idée originale : plus le vaisseau avance vers la droite de l'écran, plus le décor défile vite. À vous de choisir entre foncer et prendre le temps de viser.</p>
+<p><strong>Cosmic Cop Neo: Irems Weltraumpolizei auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
+<p>Meine nächste Portierung: das Arcade-Spiel <em>Cosmic Cop</em> (Irem, 1991; in Japan <em>Armed Police Unit Gallop</em>) für das Neo Geo (MVS/AES). Ein horizontales Shoot 'em up über einer futuristischen Stadt, mit einer originellen Idee: Je weiter dein Schiff nach rechts fliegt, desto schneller scrollt die Landschaft. Du entscheidest, ob du vorpreschst oder dir Zeit zum Zielen nimmst.</p>
+<!--marche--><h3>So funktioniert es</h3>
+<p>Das Spiel läuft auf Irems M84-Platine mit einem NEC-V35-Prozessor (aus der 8086-Familie). Das Neo Geo hat einen 68000: Wie bei <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a> und <a href="{{ '/jeux/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> wird das Spiel in C neu geschrieben, wobei sein Verhalten aus dem Originalprogramm übernommen wird.</p>
+<ul>
+<li><strong>Die originalen Regeln</strong>: Das Geschwindigkeitsgesetz der Kamera, Bewegung und Schüsse des Schiffs, die zielsuchenden Raketen und der Ablauf der Zerstörung werden aus dem V35-Code gelesen und Bild für Bild mit MAME verglichen.</li>
+<li><strong>Grafik</strong>: Die M84 hat zwei Hintergrundebenen aus Kacheln, die das Neo Geo nicht hat. Die Level werden aus dem laufenden Spiel rekonstruiert und dann als Spalten von Neo-Geo-Sprites neu gezeichnet, darüber die Sprites des Spiels.</li>
+<li><strong>Bildschirm</strong>: Die Arcade-Fassung zeigt 384 × 256 Pixel, das Neo Geo 320 × 224. Der gesamte Flugbereich bleibt sichtbar; nur ein Streifen rechts, wo die Gegner hereinkommen, wird abgeschnitten.</li>
+<li><strong>Bildrate</strong>: Die Arcade-Fassung läuft mit 55 Bildern pro Sekunde, das Neo Geo mit 59; die Geschwindigkeiten werden umgerechnet, damit das Tempo in Echtzeit gleich bleibt.</li>
+</ul>
+<!--/marche--><h3>Geplant</h3>
+<ul>
+<li>Das vollständige Arcade-Spiel mit allen Waffen</li>
+<li>Die originale Musik und die Soundeffekte, von der Arcade-Fassung aufgenommen und vom YM2610 abgespielt</li>
+<li>MVS-Einstellungen im BIOS-Menü und AES-Modus</li>
+<li>Tests auf echter Hardware und auf MiSTer, danach ein Werkzeug zum Erstellen der ROM im Browser</li>
+</ul>
+<h3>Aktueller Stand</h3>
+<ul>
+<li>Projekt am 11. Dezember 2026 gestartet. Eine erste Demo von Stage 1 läuft bereits auf dem Neo Geo: Stadt und Schiene scrollen auf zwei Ebenen, mit der Geschwindigkeit der Arcade-Fassung, die von der Position des Schiffs abhängt.</li>
+<li>Das Schiff wird mit dem Joystick gesteuert und schießt; die Gegner des ersten Teils der Stage erscheinen, lassen sich abschießen und explodieren; zielsuchende Raketen nehmen den Spieler ins Visier.</li>
+<li>Jede Berührung zerstört das Schiff, wie im Original: Explosion, Abblende, „PLAYER 1 READY“, drei Leben, dann GAME OVER.</li>
+<li>Noch zu tun: der zweite Teil der Stage mit seinem Boss, die zerstörbaren Mauern, die Farbzyklen, das HUD, die verbesserten Waffen, der Ton (bisher stumm), dann die übrigen Stages.</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom ersten Abend). Die obere Zeile (Abschnitt, Position, Geschwindigkeit, Leben) ist eine Debug-Anzeige, nicht das HUD des Spiels.</li>
+<li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>Cosmic Cop</em> © Irem.</li>
+<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Werkzeug wird die ROM aus deinem eigenen MAME-Romset (<code>cosmccop.zip</code>) neu erstellen.</li>
+<li>Eine Frage, eine Anmerkung? Schreib sie mir in die Kommentare.</li>
+</ul>

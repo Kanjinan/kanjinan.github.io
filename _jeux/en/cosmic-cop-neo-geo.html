@@ -1,0 +1,53 @@
+---
+layout: jeu
+titre: "Cosmic Cop Neo"
+title: "Cosmic Cop Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Shoot 'em up"
+statut: In development
+commentaires: true
+ordre: 1
+resume: "Fan port of Cosmic Cop (Irem, 1991) to the Neo Geo: the horizontal shoot 'em up where the scrolling speed depends on the position of your ship."
+cover: /images/jeux/cosmic-cop-neo-geo/cover.png
+tags: ["2D", "irem", "M84", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/cosmic-cop-neo-geo/portage-1.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-2.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-3.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-4.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-5.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-6.png
+---
+<p><strong>Cosmic Cop Neo : la police de l'espace d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
+<p>Mon prochain portage : le jeu arcade <em>Cosmic Cop</em> (Irem, 1991 ; <em>Armed Police Unit Gallop</em> au Japon) vers la Neo Geo (MVS/AES). Un shoot'em up horizontal au-dessus d'une ville futuriste, avec une idée originale : plus le vaisseau avance vers la droite de l'écran, plus le décor défile vite. À vous de choisir entre foncer et prendre le temps de viser.</p>
+<p><strong>Cosmic Cop Neo: Irem's space police on the Neo Geo (fan project, in development)</strong></p>
+<p>My next port: the arcade game <em>Cosmic Cop</em> (Irem, 1991; <em>Armed Police Unit Gallop</em> in Japan) to the Neo Geo (MVS/AES). A horizontal shoot 'em up above a futuristic city, with an original idea: the further your ship moves to the right of the screen, the faster the scenery scrolls. It is up to you to rush ahead or take the time to aim.</p>
+<!--marche--><h3>How it works</h3>
+<p>The game runs on Irem's M84 board, with an NEC V35 processor (from the 8086 family). The Neo Geo has a 68000: as with <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a> and <a href="{{ '/jeux/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>, the game is rewritten in C, with its behaviour taken from the original program.</p>
+<ul>
+<li><strong>The original rules</strong>: the camera speed law, the ship's movement and shots, the homing missiles and the destruction sequence are read from the V35 code and checked frame by frame against MAME.</li>
+<li><strong>Graphics</strong>: the M84 has two tile background layers, which the Neo Geo lacks. The levels are rebuilt from the running game, then redrawn as columns of Neo Geo sprites, with the game's sprites on top.</li>
+<li><strong>Screen</strong>: the arcade displays 384 × 256 pixels, the Neo Geo 320 × 224. The whole flight area stays visible; only a strip on the right, where the enemies come in, is cut.</li>
+<li><strong>Frame rate</strong>: the arcade runs at 55 frames per second, the Neo Geo at 59; speeds are recalculated to keep the same pace in real time.</li>
+</ul>
+<!--/marche--><h3>Planned</h3>
+<ul>
+<li>The complete arcade game, with all its weapons</li>
+<li>The original music and sound effects, recorded from the arcade and played by the YM2610</li>
+<li>MVS settings in the BIOS menu and AES mode</li>
+<li>Tests on real hardware and on MiSTer, then an in-browser ROM building tool</li>
+</ul>
+<h3>Current status</h3>
+<ul>
+<li>Project started on 11 December 2026. A first demo of stage 1 already runs on the Neo Geo: the city and the rail scroll on two layers, at the arcade speed that depends on the ship's position.</li>
+<li>The ship is steered with the joystick and fires; the enemies of the first part of the stage appear, can be shot down and explode; homing missiles aim at the player.</li>
+<li>Any contact destroys the ship, as in the original: explosion, fade to black, "PLAYER 1 READY", three lives then GAME OVER.</li>
+<li>Still to do: the second part of the stage and its boss, the destructible walls, the colour cycles, the HUD, the upgraded weapons, the sound (silent for now), then the other stages.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Screenshots are taken in MAME from the port (development build from the first evening). The top line (section, position, speed, lives) is a debug display, not the game's HUD.</li>
+<li>Fan project, not affiliated with or endorsed by Irem. <em>Cosmic Cop</em> © Irem.</li>
+<li>As with my other ports, no original game data will be distributed: a tool will rebuild the ROM from your own MAME romset (<code>cosmccop.zip</code>).</li>
+<li>A question, a remark? Tell me in the comments.</li>
+</ul>

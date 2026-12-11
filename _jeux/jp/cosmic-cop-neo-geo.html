@@ -1,0 +1,53 @@
+---
+layout: jeu
+titre: "Cosmic Cop Neo"
+title: "Cosmic Cop Neo"
+plateforme: "ネオジオ（MVS/AES）"
+genre: "シューティング"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "コズミックコップ（アイレム、1991年）のネオジオ向けファン移植。自機の位置でスクロール速度が変わる横スクロールシューティングです。"
+cover: /images/jeux/cosmic-cop-neo-geo/cover.png
+tags: ["2D", "irem", "M84", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/cosmic-cop-neo-geo/portage-1.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-2.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-3.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-4.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-5.png
+  - /images/jeux/cosmic-cop-neo-geo/portage-6.png
+---
+<p><strong>Cosmic Cop Neo : la police de l'espace d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
+<p>Mon prochain portage : le jeu arcade <em>Cosmic Cop</em> (Irem, 1991 ; <em>Armed Police Unit Gallop</em> au Japon) vers la Neo Geo (MVS/AES). Un shoot'em up horizontal au-dessus d'une ville futuriste, avec une idée originale : plus le vaisseau avance vers la droite de l'écran, plus le décor défile vite. À vous de choisir entre foncer et prendre le temps de viser.</p>
+<p><strong>Cosmic Cop Neo：アイレムの宇宙警察がネオジオに登場（ファンプロジェクト、開発中）</strong></p>
+<p>次の移植作品は、アーケードゲーム『<em>コズミックコップ</em>』（アイレム、1991年。日本では『<em>ギャロップ アームドポリスユニット</em>』）のネオジオ（MVS/AES）版です。未来都市の上空を舞台にした横スクロールシューティングで、自機が画面の右に進むほど背景のスクロールが速くなるという独特のアイデアがあります。突き進むか、じっくり狙うかはプレイヤー次第です。</p>
+<!--marche--><h3>仕組み</h3>
+<p>このゲームはアイレムのM84基板で動作し、CPUはNEC V35（8086系）です。ネオジオのCPUは68000なので、<a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>や<a href="{{ '/jeux/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>と同じく、オリジナルのプログラムから動作を読み取ってC言語で書き直しています。</p>
+<ul>
+<li><strong>オリジナルのルール</strong>：カメラの速度の法則、自機の移動と射撃、ホーミングミサイル、撃墜時の演出などをV35のコードから読み取り、MAMEと1フレームずつ照合しています。</li>
+<li><strong>画面</strong>：M84にはネオジオにないタイルの背景面が2枚あります。動作中のゲームからステージを再構成し、ネオジオのスプライトの列として描き直して、その上にゲームのスプライトを重ねます。</li>
+<li><strong>画面サイズ</strong>：アーケード版は384×256ピクセル、ネオジオは320×224です。飛行エリアはすべて表示され、敵が入ってくる右端の帯だけが切れます。</li>
+<li><strong>フレームレート</strong>：アーケード版は毎秒55フレーム、ネオジオは59フレームです。実時間で同じテンポになるよう速度を計算し直しています。</li>
+</ul>
+<!--/marche--><h3>予定</h3>
+<ul>
+<li>アーケード版の全編、すべての武器を含む</li>
+<li>オリジナルの音楽と効果音をアーケード版から録音し、YM2610で再生</li>
+<li>BIOSメニューでのMVS設定とAESモード</li>
+<li>実機とMiSTerでのテスト、その後ブラウザで使えるROM作成ツールの公開</li>
+</ul>
+<h3>現在の状況</h3>
+<ul>
+<li>2026年12月11日にプロジェクトを開始しました。ステージ1の最初のデモがすでにネオジオで動いています。都市とレールが2枚の面でスクロールし、その速度はアーケード版と同じく自機の位置で決まります。</li>
+<li>自機はジョイスティックで操作して射撃でき、ステージ前半の敵が出現し、撃ち落とすと爆発します。ホーミングミサイルはプレイヤーを狙ってきます。</li>
+<li>オリジナルと同じく、接触すると自機は破壊されます。爆発、暗転、「PLAYER 1 READY」、残機3からGAME OVERまで再現しています。</li>
+<li>今後の作業：ステージ後半とボス、破壊できる壁、色のサイクル、HUD、パワーアップした武器、サウンド（現在は無音）、そして残りのステージ。</li>
+</ul>
+<h3>注意事項</h3>
+<ul>
+<li>スクリーンショットは移植版（初日の夜の開発版）をMAMEで撮影したものです。上の行（セクション、位置、速度、残機）はデバッグ表示で、ゲームのHUDではありません。</li>
+<li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>Cosmic Cop</em>』© アイレム。</li>
+<li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。今後公開するツールが、お手持ちのMAME ROMセット（<code>cosmccop.zip</code>）からROMを再構築します。</li>
+<li>ご質問やご意見はコメント欄へどうぞ。</li>
+</ul>
