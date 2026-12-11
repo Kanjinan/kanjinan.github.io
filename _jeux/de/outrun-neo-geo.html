@@ -27,7 +27,7 @@ captures:
 ---
 <p><strong>OutRun Neo: Segas legendäres Rennspiel auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
 <p>Eine Fan-Portierung des Arcade-Spiels <em>OutRun</em> (Sega, 1986) auf das Neo Geo (MVS/AES). Am Steuer eines roten Cabrios, die Beifahrerin an der Seite, fährt man gegen die Uhr durch fünf Etappen. Am Ende jeder Etappe gabelt sich die Straße: fünfzehn Landschaften und fünf verschiedene Ziele. Und vor dem Start wählt man seine Musik im Radio.</p>
-<h3>Wie es funktioniert</h3>
+<!--marche--><h3>Wie es funktioniert</h3>
 <p>Die Platine von <em>OutRun</em> hat zwei 68000: Der eine führt das Spiel aus, der andere berechnet die Straße für einen eigenen Chip. Das Neo Geo hat nur einen, mit 12 MHz.</p>
 <ul>
 <li><strong>Beide Originalprogramme laufen unverändert</strong>, abwechselnd auf dem 68000 des Neo Geo, wie bei meinen Portierungen von <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a> und <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">Willow</a>: Rennlogik, Verkehr, Zeit, Schwierigkeit und Straßenberechnung sind die des Automaten. Nur die Zugriffe auf die Sega-Hardware werden auf eine Übersetzungsschicht umgeleitet.</li>
@@ -35,7 +35,7 @@ captures:
 <li><strong>Sprites</strong>: Segas Chip kann Sprites vergrößern und verkleinern, das Neo Geo nur verkleinern. Groß angezeigte Sprites (zum Beispiel die Palmen) liegen daher vergrößert im ROM, den Rest erledigt das Shrinking des Neo Geo, innerhalb seiner Grenze von 96 Sprites pro Zeile.</li>
 </ul>
 <p>Der Preis: Jedes der beiden Programme braucht fast einen ganzen 68000. Das Spiel macht deshalb vorerst 15 Schritte pro Sekunde statt 30, also etwa die halbe Geschwindigkeit des Automaten. Um das aufzuholen, werden die aufwendigsten Teile der Berechnung durch nativen Code ersetzt.</p>
-<h3>Geplant</h3>
+<!--/marche--><h3>Geplant</h3>
 <ul>
 <li>Das komplette Arcade-Spiel: die 5 Etappen, die 15 Landschaften, die Abzweigungen und die 5 Enden</li>
 <li>Die Originalmusik zur Wahl im Radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), die Soundeffekte und die Stimmen, vom Automaten aufgenommen und vom YM2610 als ADPCM abgespielt</li>

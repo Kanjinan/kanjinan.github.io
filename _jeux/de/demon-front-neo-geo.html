@@ -19,10 +19,10 @@ captures:
 ---
 <p><strong>Demon Front Neo: das Run and Gun von IGS auf dem Neo Geo (Fanprojekt, in Entwicklung)</strong></p>
 <p>Eine Fan-Portierung von <em>Demon Front</em> (IGS, 2002), dem Run and Gun der PGM-Arcadeplatine, auf das Neo Geo (MVS/AES), geschrieben in C und 68000-Assembler.</p>
-<h3>So funktioniert es</h3>
+<!--marche--><h3>So funktioniert es</h3>
 <p>Auf der PGM läuft das gesamte Spiel (Logik, KI, Level, Animationen) auf einem geschützten ARM7-Prozessor. Der 68000 dient nur als Grafik- und Soundserver: In jedem Frame führt er die Befehlsliste aus, die ihm der ARM schickt.</p>
 <p>Die Portierung spielt keine Aufnahmen ab, sondern übernimmt die Original-Engine. Der ARM-Code (533 Funktionen) und das 68000-Programm wurden disassembliert und entschlüsselt und dann für das Neo Geo in C umgesetzt. Grafiken (über 22.000 Einzelbilder), Paletten, Animationen, Level-Skripte, Gegnerverhalten und Sounds werden direkt aus den ROMs des Spiels konvertiert. MAME dient nur noch dazu, Frame für Frame zu prüfen, dass sich die Portierung wie das Original verhält.</p>
-<h3>Bereits umgesetzt</h3>
+<!--/marche--><h3>Bereits umgesetzt</h3>
 <ul>
 <li>Die originale Bildschirmabfolge: IGS-Logo, Story, Titelbild, Demos, HOW TO PLAY und Heldenrangliste</li>
 <li>Alle sechs Stages mit ihren Bossen, dazwischen der originale SELECT-STAGE-Bildschirm</li>

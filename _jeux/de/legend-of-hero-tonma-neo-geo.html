@@ -4,7 +4,13 @@ titre: "Legend of Hero Tonma Neo"
 title: "Legend of Hero Tonma Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action-Plattformer"
-statut: In Entwicklung
+statut: Verfügbar (Version 1.0)
+outil_version: "1.0"
+outil_romset: loht.zip
+outil_web_engine: /fichiers/legend-of-hero-tonma-neo-geo/web/loht-core.js
+outil_web_accept: ".zip"
+outil_web_romset: "loht.zip + neogeo.zip"
+outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
 commentaires: true
 ordre: 1
 resume: "Fan-Portierung von Legend of Hero Tonma (Irem, 1989) auf das Neo Geo: Das originale V30-Programm wird in 68000-Code übersetzt."
@@ -23,19 +29,20 @@ captures:
   - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-10.png
   - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-11.png
 ---
-<p><strong>Legend of Hero Tonma Neo: Irems kleiner Held auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
-<p>Meine nächste Portierung: das Arcade-Spiel <em>Legend of Hero Tonma</em> (Irem, 1989) für das Neo Geo (MVS/AES). Ein farbenfroher Action-Plattformer: Der junge Tonma zieht los, um eine Prinzessin zu retten, springt von Plattform zu Plattform und wirft Feuerbälle auf eine Schar von Monstern, allein oder zu zweit.</p>
-<h3>So funktioniert es</h3>
+<p><strong>Legend of Hero Tonma Neo: Irems kleiner Held auf dem Neo Geo (Fan-Projekt, Version 1.0)</strong></p>
+<p>Eine Fan-Portierung des Arcade-Spiels <em>Legend of Hero Tonma</em> (Irem, 1989) für das Neo Geo (MVS/AES). Ein farbenfroher Action-Plattformer: Der junge Tonma zieht los, um eine Prinzessin zu retten, springt von Plattform zu Plattform und wirft Feuerbälle auf eine Schar von Monstern, allein oder zu zweit.</p>
+<!--marche--><h3>So funktioniert es</h3>
 <p>Das Spiel läuft auf Irems M72-Platine mit einem NEC-V30-Prozessor (aus der 8086-Familie). Das Neo Geo hat einen 68000: Die beiden sprechen nicht dieselbe Sprache.</p>
 <ul>
-<li><strong>Das Originalprogramm wird neu übersetzt</strong>: Ein Übersetzer wandelt jeden V30-Befehl des Spiels beim Erstellen der ROM ein für alle Mal in 68000-Code um. Spiellogik, Gegner, Level und Schwierigkeit bleiben also die der Arcade-Fassung. Das ist für mich ein neuer Ansatz: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, auf einer Irem-Platine mit einem Prozessor derselben Familie, wurde in C neu geschrieben.</li>
+<li><strong>Das Originalprogramm wird neu übersetzt</strong>: Ein Übersetzer wandelt jeden V30-Befehl des Spiels beim Erstellen der ROM ein für alle Mal in 68000-Code um: Das erledigt das Werkzeug auf dieser Seite, auf deinem Computer. Spiellogik, Gegner, Level und Schwierigkeit bleiben also die der Arcade-Fassung. Das ist für mich ein neuer Ansatz: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, auf einer Irem-Platine mit einem Prozessor derselben Familie, wurde in C neu geschrieben.</li>
 <li><strong>Grafik</strong>: Die beiden Hintergrundebenen der M72 werden als Spalten von Neo-Geo-Sprites neu gezeichnet, darüber die Sprites des Spiels. Die Hintergründe aller Level passen ohne Farbverlust in 2 MB.</li>
-<li><strong>Bildrate</strong>: Die Arcade-Fassung läuft mit 55 Bildern pro Sekunde, das Neo Geo mit 59; das Spiel läuft wie am Automaten in seinem eigenen Takt (etwa 1 % verlorene Bilder, vor allem bei Überblendungen).</li>
+<li><strong>Bildrate</strong>: Die Arcade-Fassung läuft mit 55 Bildern pro Sekunde, das Neo Geo mit 59; das Spiel läuft wie am Automaten in seinem eigenen Takt (etwa 0,2 % verlorene Bilder, nur bei schwarzen oder stehenden Bildschirmen; keine im Spiel).</li>
 </ul>
-<h3>Aktueller Stand</h3>
+<!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Projekt am 10. Dezember 2026 gestartet. <strong>Das vollständige Spiel läuft auf dem Neo Geo</strong>: Titelbildschirm, Karte, alle 7 Level, Spielende. Jedes Level wurde in automatischen Partien in MAME geprüft, ohne Absturz.</li>
 <li>Das Bild: Der 384 Pixel breite Bildschirm des Automaten wird in den 320 Pixeln des Neo Geo zentriert; die Anzeige von Punkten und Zeit wird vollständig über dem Spiel neu aufgebaut.</li>
+<li>Für Fernseher und echte Hardware gemacht: Alles liegt im sichtbaren Bereich eines Röhrenbildschirms, und die Farben ändern sich nur während der vertikalen Austastlücke, wie es echte Hardware verlangt.</li>
 <li>Der Ton: die 14 Musikstücke, die 67 Soundeffekte und die Stimmen der Arcade-Fassung, vom Automaten aufgenommen und vom YM2610 abgespielt.</li>
 <li>Zu zweit abwechselnd wie am Automaten (jeder mit seinem eigenen Controller).</li>
 <li>Steuerung: A oder C zum Schießen, B oder D zum Springen.</li>
@@ -43,13 +50,12 @@ captures:
 </ul>
 <h3>Noch zu tun</h3>
 <ul>
-<li>Tests auf echter Hardware und auf MiSTer</li>
-<li>Ein Werkzeug zum Erstellen der ROM im Browser, wie bei meinen anderen Portierungen</li>
+<li>Tests auf echter Hardware und auf MiSTer: Rückmeldungen sind willkommen</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
 <li>Die Screenshots stammen aus MAME von der Portierung (Version vom Abend des 10. Dezember): Titelbildschirm, Demo-Modus, ein Abschnitt aus jedem der 7 Level, dann der OPTIONS-Bildschirm.</li>
 <li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>Legend of Hero Tonma</em> © Irem.</li>
-<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Werkzeug wird die ROM aus deinem eigenen MAME-Romset (<code>loht.zip</code>) neu erstellen.</li>
+<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Das Werkzeug oben erstellt die ROMs aus deinem eigenen MAME-Romset (<code>loht.zip</code>, Weltversion) und dem BIOS <code>neogeo.zip</code> neu; das Programm wird übersetzt, die Grafik aus deinen Dateien umgewandelt und der Ton in deinem MAME aufgenommen, alles im Browser.</li>
 <li>Eine Frage, eine Anmerkung? Schreib sie mir in die Kommentare.</li>
 </ul>

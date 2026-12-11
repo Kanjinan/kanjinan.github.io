@@ -1,5 +1,6 @@
 Constructeurs des portages dans le navigateur - sources et licences
-(Ghouls'n Ghosts NEO, U.N. Squadron NEO, The Punisher NEO, In The Hunt NEO)
+(Ghouls'n Ghosts NEO, U.N. Squadron NEO, The Punisher NEO, In The Hunt NEO,
+Legend of Hero Tonma NEO)
 In-browser builders of the ports - sources and licences
 ===========================================================================
 
@@ -15,15 +16,18 @@ sous licence GNU GPL version 2 ou ulterieure (MAME-COPYING.txt).
   - Compilation : build_gng.sh (MSYS2 UCRT64 + Emscripten ; SOURCES=cps1.cpp)
 ../m92/mame-m92.js / mame-m92.wasm : meme MAME 0.289, memes modifications,
   pilote Irem M92 seul (build_m92.sh : SOURCES=src/mame/irem/m92.cpp).
+../m72/mame-m72.js / mame-m72.wasm : meme MAME 0.289, memes modifications,
+  pilote Irem M72 seul (build_m72.sh : SOURCES=src/mame/irem/m72.cpp).
 resample.mjs : pocketfft (commit 33ae5dc, celui de numpy 2.5.4), licence BSD
   a 3 clauses (pocketfft-LICENSE.md) ; adaptateur : resample.cpp.
 cps1-sound.js : contient une traduction en JavaScript de adpcmtool.py de
   ngdevkit (Damien Ciabrini), licence GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
-Le reste (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, ith-*.js, pyset.js, donnees)
+Le reste (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, ith-*.js, loht-*.js, pyset.js,
+donnees)
 est mon travail.
 Aucune donnee des jeux originaux n'est fournie : tout vient du romset MAME du
 joueur (ghouls.zip, unsquad.zip, punisher.zip + qsound.zip, inthunt.zip +
-neogeo.zip).
+neogeo.zip, loht.zip + neogeo.zip).
 
 [EN]
 mame-cps1.js / mame-cps1.wasm: MAME 0.289 (https://www.mamedev.org), CPS1
@@ -36,11 +40,13 @@ under the GNU GPL version 2 or later (MAME-COPYING.txt).
   - Build: build_gng.sh (MSYS2 UCRT64 + Emscripten; SOURCES=cps1.cpp)
 ../m92/mame-m92.js / mame-m92.wasm: same MAME 0.289, same changes, Irem M92
   driver only (build_m92.sh: SOURCES=src/mame/irem/m92.cpp).
+../m72/mame-m72.js / mame-m72.wasm: same MAME 0.289, same changes, Irem M72
+  driver only (build_m72.sh: SOURCES=src/mame/irem/m72.cpp).
 resample.mjs: pocketfft (commit 33ae5dc, the one in numpy 2.5.4), 3-clause BSD
   licence (pocketfft-LICENSE.md); wrapper: resample.cpp.
 cps1-sound.js: includes a JavaScript translation of ngdevkit's adpcmtool.py
   (Damien Ciabrini), GNU LGPL 3 (ngdevkit-COPYING.LESSER.txt).
-Everything else (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, ith-*.js, pyset.js,
-data) is my own work. No data from the original games is included: everything comes from the
+Everything else (cps1-*.js, gng-*.js, unsq-*.js, pun-*.js, ith-*.js, loht-*.js,
+pyset.js, data) is my own work. No data from the original games is included: everything comes from the
 player's MAME romset (ghouls.zip, unsquad.zip, punisher.zip + qsound.zip,
-inthunt.zip + neogeo.zip).
+inthunt.zip + neogeo.zip, loht.zip + neogeo.zip).

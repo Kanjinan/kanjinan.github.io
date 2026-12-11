@@ -1,0 +1,23 @@
+---
+title: "Legend of Hero Tonma Neo 1.0 : le jeu complet, à construire dans le navigateur"
+layout: post
+date: 2026-12-11 09:30:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-11-v10"
+---
+<p><em>Legend of Hero Tonma Neo</em> est mon portage de fan du jeu d'action et de plates-formes d'Irem (1989, carte M72) sur Neo Geo. La version 1.0 est disponible : la ROM se construit directement dans le navigateur, sur la <a href="{{ '/jeux/legend-of-hero-tonma-neo-geo/' | relative_url }}">page du jeu</a>, à partir de votre romset MAME <code>loht.zip</code> et du BIOS <code>neogeo.zip</code>.</p>
+<h3>Le jeu</h3>
+<p>Le jeune Tonma part délivrer une princesse : il saute de plate-forme en plate-forme et lance des boules de feu sur une ribambelle de monstres, seul ou à deux, tour par tour comme sur la borne.</p>
+<h3>Un programme recompilé</h3>
+<p>Pour la première fois dans mes portages, le jeu n'est pas récrit : son programme, écrit pour le NEC V30 de la carte M72, est traduit instruction par instruction en code 68000. La logique du jeu, les ennemis, les niveaux et la difficulté sont donc exactement ceux de l'arcade. Seul ce qui touche au matériel est refait pour la Neo Geo : décors redessinés en colonnes de sprites, palettes, son et panneau des scores.</p>
+<h3>Dans la version 1.0</h3>
+<ul>
+<li>Le jeu complet : écran titre, carte, les 7 niveaux, CONTINUE et meilleurs scores</li>
+<li>Le son d'origine : 14 musiques, 67 bruitages et les voix, joués par le YM2610</li>
+<li>Deux joueurs tour par tour, chacun avec sa manette</li>
+<li>Un écran OPTIONS au démarrage et avec le bouton D à l'écran titre : vies, difficulté, niveau de départ, sons de démo, jeu gratuit ; réglages MVS dans le menu du BIOS et meilleurs scores sauvegardés sur MVS</li>
+<li>Une image pensée pour les téléviseurs : tout tient dans la zone visible d'un écran cathodique, avec le panneau des scores complet</li>
+</ul>
+<h3>Construire la ROM</h3>
+<p>Sur la page du jeu, choisissez <code>loht.zip</code> (version mondiale) et <code>neogeo.zip</code>, puis cliquez sur Construire. Tout se passe sur votre ordinateur, rien n'est envoyé sur Internet : le programme est traduit en 68000, les graphismes sont convertis depuis vos fichiers et les sons de l'arcade sont enregistrés dans une version de MAME qui tourne dans le navigateur. Comptez une à deux minutes selon l'ordinateur. Vous obtenez un fichier .neo (NeoSD, MiSTer) et une archive avec les autres formats (MAME, Darksoft, BackBit). Comme toujours, aucune donnée du jeu original n'est diffusée.</p>
+<p>Vos retours sur le vrai matériel et sur MiSTer sont les bienvenus dans les commentaires de la page du jeu !</p>

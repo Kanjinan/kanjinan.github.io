@@ -1,0 +1,23 @@
+---
+title: "Legend of Hero Tonma Neo 1.0: the complete game, built in your browser"
+layout: post
+date: 2026-12-11 09:30:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-11-v10"
+---
+<p><em>Legend of Hero Tonma Neo</em> is my fan port of Irem's action platformer (1989, M72 board) to the Neo Geo. Version 1.0 is out: the ROM is built right in your browser, on the <a href="{{ '/en/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">game page</a>, from your own MAME romset <code>loht.zip</code> and the <code>neogeo.zip</code> BIOS.</p>
+<h3>The game</h3>
+<p>Young Tonma sets out to rescue a princess: he jumps from platform to platform and throws fireballs at a horde of monsters, alone or with a friend, taking turns as on the cabinet.</p>
+<h3>A recompiled program</h3>
+<p>For the first time in my ports, the game is not rewritten: its program, written for the M72's NEC V30, is translated instruction by instruction into 68000 code. The game logic, enemies, levels and difficulty are therefore exactly those of the arcade. Only what deals with the hardware is redone for the Neo Geo: backgrounds redrawn as sprite columns, palettes, sound and the score panel.</p>
+<h3>In version 1.0</h3>
+<ul>
+<li>The complete game: title screen, map, all 7 levels, CONTINUE and high scores</li>
+<li>The original sound: 14 music tracks, 67 sound effects and the voices, played by the YM2610</li>
+<li>Two players taking turns, each with their own controller</li>
+<li>An OPTIONS screen at boot and with the D button on the title screen: lives, difficulty, starting level, demo sounds, free play; MVS settings in the BIOS menu and high scores saved on MVS</li>
+<li>A picture made for TVs: everything fits in the visible area of a CRT screen, with the full score panel</li>
+</ul>
+<h3>Building the ROM</h3>
+<p>On the game page, choose <code>loht.zip</code> (World version) and <code>neogeo.zip</code>, then click Build. Everything happens on your computer and nothing is sent over the Internet: the program is translated into 68000 code, the graphics are converted from your files and the arcade sounds are recorded in a version of MAME running in the browser. Allow one to two minutes depending on your computer. You get a .neo file (NeoSD, MiSTer) and an archive with the other formats (MAME, Darksoft, BackBit). As always, no original game data is distributed.</p>
+<p>Feedback from real hardware and MiSTer is welcome in the comments on the game page!</p>

@@ -25,6 +25,19 @@ layout: default
   <img class="jeu-cover" src="{{ page.cover | relative_url }}" alt="{{ page.titre }}">
   </header>
 
+  {% comment %}La section « Comment ça marche » d'une fiche (entre <!--marche--> et <!--/marche-->) est affichée
+  au-dessus des captures, le reste du texte plus bas.{% endcomment %}
+  {% assign morceaux = content | split: "<!--marche-->" %}
+  {% if morceaux.size > 1 %}
+    {% assign suite = morceaux[1] | split: "<!--/marche-->" %}
+    {% assign marche = suite[0] %}
+    {% assign texte = morceaux[0] | append: suite[1] %}
+  {% else %}
+    {% assign marche = "" %}
+    {% assign texte = content %}
+  {% endif %}
+  {% if marche != "" %}<div class="prose jeu-marche">{{ marche }}</div>{% endif %}
+
   {% if page.captures %}
   <h2>{{ t.screenshots }}</h2>
   <div class="gallery">
@@ -36,7 +49,7 @@ layout: default
 
   {% if page.commentaires %}{% include commentaires.html %}{% endif %}
 
-  <div class="prose">{{ content }}</div>
+  <div class="prose">{{ texte }}</div>
 
   {% if page.tags %}<p class="tags">{% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}</p>{% endif %}
 

@@ -27,7 +27,7 @@ captures:
 ---
 <p><strong>OutRun Neo : la course mythique de Sega sur Neo Geo (projet de fan, en développement)</strong></p>
 <p>Un portage de fan du jeu arcade <em>OutRun</em> (Sega, 1986) vers la Neo Geo (MVS/AES). Au volant d'une décapotable rouge, avec sa passagère, on traverse cinq étapes contre la montre. À chaque fin d'étape, la route se sépare en deux : quinze décors et cinq arrivées différentes. Et avant le départ, on choisit sa musique à la radio.</p>
-<h3>Comment ça marche</h3>
+<!--marche--><h3>Comment ça marche</h3>
 <p>La carte d'<em>OutRun</em> a deux 68000 : l'un fait tourner le jeu, l'autre calcule la route pour une puce dédiée. La Neo Geo n'en a qu'un, à 12 MHz.</p>
 <ul>
 <li><strong>Les deux programmes d'origine tournent tels quels</strong>, à tour de rôle sur le 68000 de la Neo Geo, comme dans mes portages de <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, de <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a> ou de <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">Willow</a> : la logique de course, le trafic, le chrono, la difficulté et le calcul de la route restent ceux de l'arcade. Seuls les accès au matériel Sega sont redirigés vers une couche de traduction.</li>
@@ -35,7 +35,7 @@ captures:
 <li><strong>Les sprites</strong> : la puce de Sega agrandit et réduit les sprites, la Neo Geo ne sait que les réduire. Les sprites affichés en grand (les palmiers, par exemple) sont donc stockés agrandis en ROM, et le shrink de la Neo Geo fait le reste, dans la limite de 96 sprites par ligne de la Neo Geo.</li>
 </ul>
 <p>Le prix à payer : chacun des deux programmes demande presque un 68000 entier. Pour l'instant, le jeu avance donc à 15 pas par seconde au lieu de 30, soit environ la moitié de la vitesse de l'arcade. Le gagner passera par du code natif à la place des parties les plus lourdes du calcul.</p>
-<h3>Prévu</h3>
+<!--/marche--><h3>Prévu</h3>
 <ul>
 <li>Le jeu arcade complet : les 5 étapes, les 15 décors, les embranchements et les 5 fins</li>
 <li>La musique d'origine au choix à la radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), les bruitages et les voix, enregistrés depuis l'arcade et joués en ADPCM par le YM2610</li>

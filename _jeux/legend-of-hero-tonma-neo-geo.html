@@ -4,7 +4,13 @@ titre: "Legend of Hero Tonma Neo"
 title: "Legend of Hero Tonma Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action / plates-formes"
-statut: En développement
+statut: Disponible (version 1.0)
+outil_version: "1.0"
+outil_romset: loht.zip
+outil_web_engine: /fichiers/legend-of-hero-tonma-neo-geo/web/loht-core.js
+outil_web_accept: ".zip"
+outil_web_romset: "loht.zip + neogeo.zip"
+outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
 commentaires: true
 ordre: 1
 resume: "Portage de fan de Legend of Hero Tonma (Irem, 1989) sur Neo Geo : le programme V30 d'origine est recompilé en code 68000."
@@ -23,19 +29,20 @@ captures:
   - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-10.png
   - /images/jeux/legend-of-hero-tonma-neo-geo/jeu-11.png
 ---
-<p><strong>Legend of Hero Tonma Neo : le petit héros d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
-<p>Mon prochain portage : le jeu arcade <em>Legend of Hero Tonma</em> (Irem, 1989) vers la Neo Geo (MVS/AES). Un jeu d'action et de plates-formes coloré : le jeune Tonma part délivrer une princesse, saute de plate-forme en plate-forme et lance des boules de feu sur une ribambelle de monstres, à un ou deux joueurs.</p>
-<h3>Comment ça marche</h3>
+<p><strong>Legend of Hero Tonma Neo : le petit héros d'Irem sur Neo Geo (projet de fan, version 1.0)</strong></p>
+<p>Un portage de fan du jeu arcade <em>Legend of Hero Tonma</em> (Irem, 1989) vers la Neo Geo (MVS/AES). Un jeu d'action et de plates-formes coloré : le jeune Tonma part délivrer une princesse, saute de plate-forme en plate-forme et lance des boules de feu sur une ribambelle de monstres, à un ou deux joueurs.</p>
+<!--marche--><h3>Comment ça marche</h3>
 <p>Le jeu tourne sur la carte M72 d'Irem, avec un processeur NEC V30 (de la famille du 8086). La Neo Geo a un 68000 : les deux ne parlent pas la même langue.</p>
 <ul>
-<li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, à la construction de la ROM. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
+<li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, au moment de construire la ROM : c'est l'outil de cette page qui s'en charge, sur votre ordinateur. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
 <li><strong>L'image</strong> : les deux plans de décor de la M72 sont redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus. Les décors de tous les niveaux tiennent en 2 Mo, sans perte de couleur.</li>
-<li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, comme sur la borne (environ 1 % de trames perdues, surtout pendant les fondus).</li>
+<li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, comme sur la borne (environ 0,2 % de trames perdues, seulement sur des écrans noirs ou fixes ; aucune en jeu).</li>
 </ul>
-<h3>État actuel</h3>
+<!--/marche--><h3>État actuel</h3>
 <ul>
 <li>Projet démarré le 10 décembre 2026. <strong>Le jeu complet tourne sur la Neo Geo</strong> : écran titre, carte, les 7 niveaux, fin de partie. Tous les niveaux ont été vérifiés en parties automatiques dans MAME, sans plantage.</li>
 <li>L'image : l'écran de 384 pixels de la borne est centré dans les 320 de la Neo Geo ; le panneau des scores et du temps est refait complet par-dessus le jeu.</li>
+<li>Pensé pour les téléviseurs et le vrai matériel : tout tient dans la zone visible d'un écran cathodique, et les couleurs ne changent que pendant le retour de trame, comme l'exige le vrai matériel.</li>
 <li>Le son : les 14 musiques, les 67 bruitages et les voix de l'arcade, enregistrés depuis la borne et joués par le YM2610.</li>
 <li>À deux joueurs, tour par tour comme sur la borne (chacun avec sa manette).</li>
 <li>Commandes : A ou C pour tirer, B ou D pour sauter.</li>
@@ -43,13 +50,12 @@ captures:
 </ul>
 <h3>Encore à faire</h3>
 <ul>
-<li>Des tests sur le vrai matériel et sur MiSTer</li>
-<li>Un outil de construction de la ROM dans le navigateur, comme pour mes autres portages</li>
+<li>Des tests sur le vrai matériel et sur MiSTer : vos retours sont les bienvenus</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Les captures sont prises dans MAME sur le portage (version du 10 décembre au soir) : écran titre, mode démo, un passage de chacun des 7 niveaux, puis l'écran OPTIONS.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Legend of Hero Tonma</em> © Irem.</li>
-<li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre romset MAME (<code>loht.zip</code>).</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessus reconstruit les ROM à partir de votre propre romset MAME (<code>loht.zip</code>, version mondiale) et du BIOS <code>neogeo.zip</code> ; le programme est traduit, les graphismes sont convertis depuis vos fichiers et le son est enregistré dans votre MAME, le tout dans le navigateur.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

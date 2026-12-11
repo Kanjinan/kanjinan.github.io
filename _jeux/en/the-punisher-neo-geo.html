@@ -28,10 +28,10 @@ captures:
 ---
 <p><strong>The Punisher Neo: Capcom's beat 'em up on the Neo Geo (fan project, in development)</strong></p>
 <p>A fan port of the arcade game <em>The Punisher</em>, Capcom's beat 'em up based on the Marvel comics (1993, CPS1 QSound), to the Neo Geo (MVS/AES). Frank Castle, the Punisher, and Nick Fury, alone or together, track down the Kingpin across New York: fists, knives, weapons picked up from the floor and grenades.</p>
-<h3>How it works</h3>
+<!--marche--><h3>How it works</h3>
 <p>It is not a remake or a re-creation: <strong>the original 68000 program runs as-is on the Neo Geo</strong>. The CPS1 board and the Neo Geo both use a Motorola 68000, so the game logic, enemies, timing and difficulty stay those of the arcade. Only the hardware accesses change: each instruction that touches the CPS1 video chips, inputs or sound is redirected to a translation layer that rebuilds the picture on Neo Geo hardware.</p>
 <p>This is the same technique as my <a href="{{ '/en/games/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> and <a href="{{ '/en/games/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> ports, with two extra challenges: the 68000 in <em>The Punisher</em> already runs at 12 MHz, like the Neo Geo's, so there is no headroom at all for the translation, and its 1.5 MB program spills into the area where the Neo Geo puts its RAM.</p>
-<h3>Planned</h3>
+<!--/marche--><h3>Planned</h3>
 <ul>
 <li>The complete arcade game, all stages and bosses, at 60 fps</li>
 <li>Simultaneous two-player mode (Punisher and Nick Fury)</li>

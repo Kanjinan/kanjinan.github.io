@@ -27,7 +27,7 @@ captures:
 ---
 <p><strong>OutRun Neo: Sega's legendary racer on the Neo Geo (fan project, in development)</strong></p>
 <p>A fan port of the arcade game <em>OutRun</em> (Sega, 1986) to the Neo Geo (MVS/AES). Behind the wheel of a red convertible, with your passenger beside you, you race against the clock through five stages. At the end of each stage the road forks in two: fifteen sceneries and five different goals. And before the start, you pick your music on the radio.</p>
-<h3>How it works</h3>
+<!--marche--><h3>How it works</h3>
 <p>The <em>OutRun</em> board has two 68000s: one runs the game, the other computes the road for a dedicated chip. The Neo Geo has only one, at 12 MHz.</p>
 <ul>
 <li><strong>Both original programs run unchanged</strong>, taking turns on the Neo Geo's 68000, as in my ports of <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a> and <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">Willow</a>: the racing logic, the traffic, the timer, the difficulty and the road computation are those of the arcade. Only the accesses to the Sega hardware are redirected to a translation layer.</li>
@@ -35,7 +35,7 @@ captures:
 <li><strong>Sprites</strong>: Sega's chip can scale sprites up and down, the Neo Geo can only shrink them. Sprites shown large (the palm trees, for example) are therefore stored enlarged in ROM, and the Neo Geo's shrink does the rest, within the Neo Geo's limit of 96 sprites per line.</li>
 </ul>
 <p>The cost: each of the two programs needs almost a whole 68000. For now the game therefore advances 15 steps per second instead of 30, about half the arcade speed. Winning that back will mean replacing the heaviest parts of the computation with native code.</p>
-<h3>Planned</h3>
+<!--/marche--><h3>Planned</h3>
 <ul>
 <li>The complete arcade game: the 5 stages, the 15 scenes, the forks and the 5 endings</li>
 <li>The original music picked on the radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), the sound effects and the voices, recorded from the arcade and played as ADPCM by the YM2610</li>

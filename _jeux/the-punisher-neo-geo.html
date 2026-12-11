@@ -28,10 +28,10 @@ captures:
 ---
 <p><strong>The Punisher Neo : le beat'em up de Capcom sur Neo Geo (projet de fan, en développement)</strong></p>
 <p>Un portage de fan du jeu arcade <em>The Punisher</em>, le beat'em up de Capcom tiré des comics Marvel (1993, CPS1 QSound), vers la Neo Geo (MVS/AES). Frank Castle, le Punisher, et Nick Fury, seuls ou à deux, remontent la piste du Caïd à travers New York : poings, couteaux, armes ramassées au sol et grenades.</p>
-<h3>Comment ça marche</h3>
+<!--marche--><h3>Comment ça marche</h3>
 <p>Ce n'est ni un remake ni une recréation : <strong>le programme 68000 d'origine tourne tel quel sur la Neo Geo</strong>. La carte CPS1 et la Neo Geo ont toutes deux un Motorola 68000 ; la logique du jeu, les ennemis, le rythme et la difficulté restent donc ceux de l'arcade. Seuls les accès au matériel changent : chaque instruction qui touche aux puces vidéo, aux commandes ou au son du CPS1 est redirigée vers une couche de traduction qui reconstruit l'image sur le matériel Neo Geo.</p>
 <p>C'est la même technique que pour mes portages de <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> et de <a href="{{ '/jeux/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a>. Avec deux défis de plus : le 68000 de <em>The Punisher</em> tourne déjà à 12 MHz, comme celui de la Neo Geo, donc sans aucune marge pour la traduction, et son programme de 1,5 Mo déborde sur la zone où la Neo Geo place sa RAM.</p>
-<h3>Prévu</h3>
+<!--/marche--><h3>Prévu</h3>
 <ul>
 <li>Le jeu arcade complet, tous les stages et tous les boss, à 60 images/s</li>
 <li>Le jeu à deux joueurs simultanés (Punisher et Nick Fury)</li>
