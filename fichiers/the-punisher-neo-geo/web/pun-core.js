@@ -17,7 +17,8 @@ function entry(code) {
   return Array.from(e, (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-/** patch_mame_xml.build_block (entree de la softlist MAME) */
+/** patch_mame_xml.build_block (entree de la softlist MAME). BackBit : P en p1 + p2 (banque $100000),
+ *  V1 (ADPCM-A) et V2 (ADPCM-B) separees comme dans MAME. */
 async function softlist(files, rw) {
   const meta = {};
   for (const [k, d] of Object.entries(files)) {
@@ -37,7 +38,7 @@ async function softlist(files, rw) {
 \t\t<part name="cart" interface="neo_cart">
 \t\t\t<dataarea name="maincpu" width="16" endianness="big" size="0x200000">
 \t\t\t\t${rom("p1.p1", 'loadflag="load16_word_swap" ')}
-\t\t\t</dataarea>
+${files.p2 ? `\t\t\t\t${rom("p2.p2", 'loadflag="load16_word_swap" ', `0x${files.p1.length.toString(16).toUpperCase().padStart(6, "0")}`)}\n` : ""}\t\t\t</dataarea>
 \t\t\t<dataarea name="fixed" size="${meta["s1.s1"][0]}">
 \t\t\t\t${rom("s1.s1")}
 \t\t\t</dataarea>
@@ -76,7 +77,12 @@ export function build(files, ctx) {
     async outputs(all, rw) {
       const out = Object.entries(all).map(([k, d]) => ({ path: `mame/${GAME}/${GAME}-${k}.${k}`, data: d }));
       out.push({ path: `mame/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(all, rw)) });
-      return { files: out, title: "MAME", label: (T) => T.mame_format };
+      // BackBit Platinum MVS : P ROM de plus de 1 Mo en p1 + p2 (export_carts.export_backbit)
+      const { p1, ...rest } = all;
+      const bb = p1.length > 0x100000 ? { p1: p1.subarray(0, 0x100000), p2: p1.subarray(0x100000), ...rest } : all;
+      for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
+      out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(bb, rw)) });
+      return { files: out, title: "MAME BackBit", label: (T) => T.mame_bb_format || T.mame_format };
     },
   };
   return buildPort(files, ctx, P);
