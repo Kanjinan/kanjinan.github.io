@@ -1,5 +1,5 @@
 // The Punisher NEO : constructeur dans le navigateur (moteur pour fichiers/web/ui.js).
-// Traduction de builder.py (outil Python 0.2) ; partie commune : fichiers/web/cps1/cps1-port.js.
+// Traduction de builder.py (outil Python 0.3 : V ROM unique) ; partie commune : fichiers/web/cps1/cps1-port.js.
 // MAME a besoin de la ROM du processeur QSound (dl-1425.bin, dans qsound.zip) : le
 // joueur choisit punisher.zip et qsound.zip, les deux sont reunis dans un seul zip.
 import { buildPort } from "../../web/cps1/cps1-port.js";
@@ -48,10 +48,10 @@ ${files.p2 ? `\t\t\t\t${rom("p2.p2", 'loadflag="load16_word_swap" ', `0x${files.
 \t\t\t<dataarea name="ymsnd:adpcma" size="${meta["v1.v1"][0]}">
 \t\t\t\t${rom("v1.v1")}
 \t\t\t</dataarea>
-\t\t\t<dataarea name="ymsnd:adpcmb" size="${meta["v2.v2"][0]}">
+${files.v2 ? `\t\t\t<dataarea name="ymsnd:adpcmb" size="${meta["v2.v2"][0]}">
 \t\t\t\t${rom("v2.v2")}
 \t\t\t</dataarea>
-\t\t\t<dataarea name="sprites" size="${sprite}">
+` : ""}\t\t\t<dataarea name="sprites" size="${sprite}">
 \t\t\t\t${rom("c1.c1", 'loadflag="load16_byte" ')}
 \t\t\t\t${rom("c2.c2", 'loadflag="load16_byte" ', "0x000001")}
 \t\t\t</dataarea>
@@ -62,7 +62,7 @@ ${files.p2 ? `\t\t\t\t${rom("p2.p2", 'loadflag="load16_word_swap" ', `0x${files.
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "pun-0.2.json", game: GAME, set: "punisher",
+    base: import.meta.url, manifest: "pun-0.3.json", game: GAME, set: "punisher",
     label: "The Punisher (MAME punisher, World) + qsound.zip", neoTitle: "The Punisher", neoName: "The Punisher.neo",
     zipTitle: "The Punisher NEO", description: "The Punisher (Neo Geo port)",
     ngh: (p1) => (p1[0x109] << 8) | p1[0x108],
@@ -82,7 +82,13 @@ export function build(files, ctx) {
       const bb = p1.length > 0x100000 ? { p1: p1.subarray(0, 0x100000), p2: p1.subarray(0x100000), ...rest } : all;
       for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
       out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(bb, rw)) });
-      return { files: out, title: "MAME BackBit", label: (T) => T.mame_bb_format || T.mame_format };
+      // Darksoft : seulement avec une V ROM unique (0.3 : ADPCM-A et ADPCM-B dans la V1)
+      if (all.v2) return { files: out, title: "MAME BackBit", label: (T) => T.mame_bb_format || T.mame_format };
+      const ds = `darksoft/${GAME}/`;
+      out.push({ path: ds + "prom", data: p1 }, { path: ds + "crom0", data: rw.interleaveWords(all.c1, all.c2) },
+        { path: ds + "srom", data: all.s1 }, { path: ds + "m1rom", data: all.m1 }, { path: ds + "vroma0", data: all.v1 },
+        { path: ds + "fpga", data: new TextEncoder().encode("10") });
+      return { files: out, title: "MAME Darksoft BackBit", label: (T) => T.other_formats };
     },
   };
   return buildPort(files, ctx, P);

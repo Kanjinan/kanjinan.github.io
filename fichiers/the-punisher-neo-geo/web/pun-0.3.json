@@ -1,5 +1,5 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "romset": {
   "pse_26.11e": "389a99d2",
   "pse_30.11f": "68fb06ac",
@@ -47,9 +47,8 @@
  "sha1": {
   "p1": "4172f467348653302884ce3cbd29c4c655a3efed",
   "s1": "c385f77b8e093276ee7f72bb7b4c1dde5128b2d5",
-  "m1": "ff8b91b01ea8de81705edac51cef9e7750f14818",
-  "v1": "d016acdfec0b5135a8d6d507bfb57a214b74bf6c",
-  "v2": "152c302ed49075ecd385857b29d6cc914c3a64fd",
+  "m1": "f41a28b32fd10e76477d7c0b337f0e3115fea3f2",
+  "v1": "dc875643d3b2c2b3595a35097e314e555626347b",
   "c1": "64b94e357646468433c89fba3004f89241cfefce",
   "c2": "52a05a83e710248367e12a15046848a5d7d66d44"
  }
