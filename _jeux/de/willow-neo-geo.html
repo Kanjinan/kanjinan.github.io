@@ -5,6 +5,11 @@ title: "Willow Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action-Plattformer"
 statut: In Entwicklung
+outil_version: "0.1"
+outil_romset: willow.zip
+outil_web_engine: /fichiers/willow-neo-geo/web/wlw-core.js
+outil_web_accept: ".zip"
+outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
 commentaires: true
 ordre: 3
 resume: "Fan-Portierung von Willow (Capcom, 1989, CPS1) auf das Neo Geo: das originale 68000-Programm, die CPS1-Hardware wird übersetzt."
@@ -45,13 +50,13 @@ captures:
 <li>Alle Stages laufen in MAME ohne Absturz, mit Willow wie mit Madmartigan; ein Menü beim Start erlaubt die Wahl der Start-Stage.</li>
 <li>Sound: Musik, Soundeffekte und Stimmen aus der Arcade-Fassung aufgenommen und vom YM2610 abgespielt, mit denselben Abläufen wie in der Arcade (Bosse, Stage-Ende, Continue, Demo-Modus) und dem Ausblenden der Musik; lange Stücke ohne exakte Schleife haben eine eigene Schleife bekommen.</li>
 <li>Bild auf 320 px zugeschnitten, mit Rand für Röhrenfernseher: HUD, Texte und Dialoge liegen im sichtbaren Bereich; Laden, Karte und Abspann sind auf 3/4 ihrer Breite gestaucht, damit sie vollständig zu sehen sind; WILLOW-Logo und Stage-Namen wurden passend neu gestaltet.</li>
-<li>Ruckler stark reduziert (der Bosskampf in Stage 1 läuft mit über 90 % der Arcade-Geschwindigkeit).</li>
-<li>Noch zu tun: die restlichen Ruckler in sehr vollen Szenen, der AES-Modus, Tests auf echter Hardware und auf MiSTer, danach das Build-Tool.</li>
+<li>Ruckler stark reduziert: Der Bosskampf in Stage 1 läuft mit über 90 % der Arcade-Geschwindigkeit, und die Umwandlung der Sprites wurde für die vollsten Bosskämpfe optimiert (der Boss von Stage 5 ruckelt nur noch in 19 % der Bilder statt in 32 %).</li>
+<li>Noch zu tun: die restlichen Ruckler in sehr vollen Szenen (Bosse der Stages 4 und 6 noch zu messen), der AES-Modus, Tests auf echter Hardware und auf MiSTer.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
 <li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion), danach folgen die amerikanischen und japanischen Arcade-Flyer.</li>
 <li>Fanprojekt, weder mit Capcom noch mit Lucasfilm verbunden oder von ihnen genehmigt. <em>Willow</em> © Lucasfilm Ltd.; Spiel © Capcom.</li>
-<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Tool wird die ROMs aus eurem eigenen MAME-ROM-Set (<code>willow.zip</code>, Weltversion) neu aufbauen.</li>
+<li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Das Tool oben (Testversion 0.1) baut die ROMs aus eurem eigenen MAME-ROM-Set (<code>willow.zip</code>, Weltversion) neu auf. Rückmeldungen sind willkommen.</li>
 <li>Fragen oder Anmerkungen? Schreibt sie in die Kommentare.</li>
 </ul>

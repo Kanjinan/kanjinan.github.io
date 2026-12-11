@@ -1,0 +1,24 @@
+---
+title: "Willow Neo 0.1 : le jeu complet, à construire dans le navigateur"
+layout: post
+date: 2026-12-11 10:00:00 +0000
+jeu: willow-neo-geo
+ref: "willowneo-2026-12-11-v01"
+---
+<p><em>Willow Neo</em> est mon portage de fan du jeu d'action et de plates-formes de Capcom (1989, CPS1) sur Neo Geo. Une première version de test, la 0.1, est disponible : la ROM se construit directement dans le navigateur, sur la <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">page du jeu</a>, à partir de votre romset MAME <code>willow.zip</code>.</p>
+<h3>Le jeu</h3>
+<p>Tiré du film de Lucasfilm, <em>Willow</em> fait incarner tour à tour Willow, l'apprenti magicien, et Madmartigan, le guerrier, pour protéger la petite Elora et vaincre la reine Bavmorda. L'or ramassé en chemin sert à acheter de nouvelles magies et de nouvelles épées dans les boutiques.</p>
+<h3>Le programme d'origine</h3>
+<p>Comme pour <em>Ghouls'n Ghosts</em>, <em>U.N. Squadron</em> et <em>The Punisher</em>, le programme 68000 de l'arcade tourne tel quel sur la Neo Geo : la logique du jeu, les ennemis et la difficulté sont ceux de la borne. Seuls les accès au matériel CPS1 (vidéo, commandes, son) sont redirigés vers une couche de traduction.</p>
+<h3>Dans la version 0.1</h3>
+<ul>
+<li>Le jeu complet : intro, écran titre, carte du royaume, les 6 stages et leurs boss, boutiques du sorcier, écran de continue, GAME OVER et fin avec le générique</li>
+<li>Le son d'origine : musiques, bruitages et voix enregistrés depuis l'arcade et joués par le YM2610, avec les mêmes enchaînements que sur la borne</li>
+<li>Une image pensée pour les téléviseurs : écran recadré à 320 px, HUD, textes et dialogues dans la zone visible d'un écran cathodique ; boutique, carte et générique resserrés pour apparaître en entier ; logo WILLOW et noms de stage redessinés</li>
+<li>Un menu au démarrage pour choisir le stage de départ</li>
+<li>Des ralentissements fortement réduits, en particulier pendant les combats de boss</li>
+</ul>
+<p>Encore à faire : quelques ralentissements dans les passages très chargés, le mode AES (console) et des tests sur vrai matériel et sur MiSTer.</p>
+<h3>Construire la ROM</h3>
+<p>Sur la page du jeu, choisissez <code>willow.zip</code> (version mondiale), puis cliquez sur Construire. Tout se passe sur votre ordinateur, rien n'est envoyé sur Internet : les graphismes sont convertis depuis vos fichiers et les sons de l'arcade sont enregistrés dans une version de MAME qui tourne dans le navigateur. Comptez une à trois minutes selon l'ordinateur. Vous obtenez un fichier .neo (NeoSD, MiSTer) et une archive avec les autres formats (MAME, Darksoft, BackBit). Comme toujours, aucune donnée du jeu original n'est diffusée.</p>
+<p>C'est une version de test : vos retours, sur MAME comme sur le vrai matériel ou MiSTer, sont les bienvenus dans les commentaires de la page du jeu !</p>

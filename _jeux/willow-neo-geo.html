@@ -5,6 +5,11 @@ title: "Willow Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action / plates-formes"
 statut: En développement
+outil_version: "0.1"
+outil_romset: willow.zip
+outil_web_engine: /fichiers/willow-neo-geo/web/wlw-core.js
+outil_web_accept: ".zip"
+outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
 commentaires: true
 ordre: 3
 resume: "Portage de fan de Willow (Capcom, 1989, CPS1) sur Neo Geo : le programme 68000 d'origine, avec le matériel CPS1 traduit."
@@ -45,13 +50,13 @@ captures:
 <li>Tous les stages tournent sans plantage dans MAME, Willow comme Madmartigan ; un menu au démarrage permet de choisir le stage de départ.</li>
 <li>Son : musiques, bruitages et voix enregistrés depuis l'arcade et joués par le YM2610, avec les mêmes enchaînements que l'arcade (boss, fin de stage, continue, mode démo) et les fondus de fin de musique ; les longues musiques sans boucle exacte ont reçu une boucle sur mesure.</li>
 <li>Écran recadré à 320 px avec une marge pour les écrans cathodiques : HUD, textes et dialogues tiennent dans la zone visible ; la boutique, la carte et le générique de fin sont resserrés aux 3/4 de leur largeur pour apparaître en entier ; logo WILLOW et noms de stage refaits pour tenir à l'écran.</li>
-<li>Ralentissements fortement réduits (combat contre le boss du stage 1 à plus de 90 % de la vitesse de l'arcade).</li>
-<li>Reste à faire : les ralentissements qui restent dans les passages très chargés, le mode AES, des tests sur vrai matériel et sur MiSTer, puis l'outil de construction.</li>
+<li>Ralentissements fortement réduits : le combat contre le boss du stage 1 tourne à plus de 90 % de la vitesse de l'arcade, et la conversion des sprites a été optimisée pour les boss les plus chargés (le boss du stage 5 ne ralentit plus que sur 19 % des images, contre 32 % avant).</li>
+<li>Reste à faire : les ralentissements qui restent dans les passages très chargés (boss des stages 4 et 6 encore à mesurer), le mode AES, des tests sur vrai matériel et sur MiSTer.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Les captures sont prises dans MAME sur le portage (version de développement) ; suivent les flyers arcade américain et japonais.</li>
 <li>Projet de fan, sans lien avec Capcom ni Lucasfilm, ni approuvé par eux. <em>Willow</em> © Lucasfilm Ltd. ; jeu © Capcom.</li>
-<li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira les ROM à partir de votre propre romset MAME (<code>willow.zip</code>, version mondiale).</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessus (version de test 0.1) reconstruit les ROM à partir de votre propre romset MAME (<code>willow.zip</code>, version mondiale). Vos retours sont les bienvenus.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

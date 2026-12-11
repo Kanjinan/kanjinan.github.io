@@ -5,6 +5,11 @@ title: "Willow Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action platformer"
 statut: In development
+outil_version: "0.1"
+outil_romset: willow.zip
+outil_web_engine: /fichiers/willow-neo-geo/web/wlw-core.js
+outil_web_accept: ".zip"
+outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
 commentaires: true
 ordre: 3
 resume: "Fan port of Willow (Capcom, 1989, CPS1) to the Neo Geo: the original 68000 program, with the CPS1 hardware translated."
@@ -45,13 +50,13 @@ captures:
 <li>Every stage runs without crashing in MAME, as Willow or Madmartigan; a menu at startup lets you pick the starting stage.</li>
 <li>Sound: music, sound effects and voices recorded from the arcade and played by the YM2610, following the arcade's cues (bosses, end of stage, continue, demo mode) with the music fade-outs; long tracks with no exact loop got a custom loop.</li>
 <li>Screen cropped to 320 px with a margin for CRT TVs: HUD, text and dialogue fit in the visible area; the shop, the map and the end credits are squeezed to 3/4 of their width so they show in full; the WILLOW logo and the stage names were redone to fit on screen.</li>
-<li>Slowdown greatly reduced (the stage 1 boss fight runs at over 90% of arcade speed).</li>
-<li>Still to do: the remaining slowdown in very busy scenes, AES mode, tests on real hardware and on MiSTer, then the build tool.</li>
+<li>Slowdown greatly reduced: the stage 1 boss fight runs at over 90% of arcade speed, and sprite conversion was optimised for the busiest bosses (the stage 5 boss now slows down on 19% of frames, down from 32%).</li>
+<li>Still to do: the remaining slowdown in very busy scenes (stage 4 and 6 bosses still to be measured), AES mode, tests on real hardware and on MiSTer.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
 <li>Screenshots are taken in MAME from the port (development version), followed by the US and Japanese arcade flyers.</li>
 <li>Fan project, not affiliated with or endorsed by Capcom or Lucasfilm. <em>Willow</em> © Lucasfilm Ltd.; game © Capcom.</li>
-<li>As with my other ports, no original game data will be distributed: a tool will rebuild the ROMs from your own MAME romset (<code>willow.zip</code>, world version).</li>
+<li>As with my other ports, no original game data is distributed: the tool above (test version 0.1) rebuilds the ROMs from your own MAME romset (<code>willow.zip</code>, world version). Feedback is welcome.</li>
 <li>Questions or feedback? Let me know in the comments.</li>
 </ul>
