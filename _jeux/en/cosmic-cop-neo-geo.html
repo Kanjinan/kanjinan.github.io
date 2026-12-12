@@ -27,26 +27,28 @@ captures:
 <li><strong>Graphics</strong>: the M84 has two tile background layers, which the Neo Geo lacks. The levels are rebuilt from the running game, then redrawn as columns of Neo Geo sprites, with the game's sprites on top.</li>
 <li><strong>Screen</strong>: the arcade displays 384 × 256 pixels, the Neo Geo 320 × 224. The whole flight area stays visible; only a strip on the right, where the enemies come in, is cut.</li>
 <li><strong>Frame rate</strong>: the arcade runs at 55 frames per second, the Neo Geo at 59; speeds are recalculated to keep the same pace in real time.</li>
+<li><strong>Sound</strong>: the music and sound effects are played by the original sound board in MAME, recorded command by command, then played back as ADPCM by the Neo Geo's YM2610, with the sound driver from Undercover Cops.</li>
 </ul>
 <!--/marche--><h3>Planned</h3>
 <ul>
-<li>The complete arcade game, with all its weapons</li>
-<li>The original music and sound effects, recorded from the arcade and played by the YM2610</li>
-<li>MVS settings in the BIOS menu and AES mode</li>
+<li>The colour cycles and animated lightning of the scenery</li>
+<li>Enemies and bosses that react to the player, and fewer dropped frames</li>
+<li>MVS settings in the BIOS menu and AES mode testing</li>
 <li>Tests on real hardware and on MiSTer, then an in-browser ROM building tool</li>
 </ul>
 <h3>Current status</h3>
 <ul>
-<li>Project started on 11 December 2026. Stages 1 (the city) and 2 (the factory) can be played in full on the Neo Geo, bosses and MISSION COMPLETE included; after stage 2, the game loops back to stage 1.</li>
-<li>The scenery scrolls at the arcade speed, which depends on the ship's position. In stage 2, the scrolling follows the slope, so it also moves vertically, and the walls push back or crush the ship.</li>
-<li>Enemies appear as in the original (549 in stage 2), along with the homing missiles; the brick walls crack, then give way when shot or when you force your way through; the stage 1 boss (weak point, then body) and the stage 2 boss on the water (its two pods).</li>
-<li>Any contact destroys the ship, as in the original: explosion, "PLAYER 1 READY", restart from the original checkpoints, three lives then GAME OVER.</li>
-<li>Current limitations: enemies and bosses follow the original's paths without reacting to the player, shots go through the scenery, the right side of the boss arena is cut off, and the transition between the two parts of stage 1 is a temporary fade; about 15% of frames dropped in the busiest sections.</li>
-<li>Still to do: the sound (silent for now), the HUD, the upgraded weapons, the colour cycles and lightning, credits and attract mode (the game starts on its own), then stages 3 onwards.</li>
+<li>Project started on 11 December 2026. All five stages can be played back to back on the Neo Geo (the city, the factory, the city by night, the cavern, the mothership), bosses and MISSION COMPLETE included; after stage 5, the game loops back to stage 1.</li>
+<li>All the arcade trimmings: logo, title screen, demos, BEST 10 PLAYERS; credits by coin or SELECT (free play with DIP 7 on the MVS); briefing before each zone with code name entry; zone records and high score table.</li>
+<li>The real HUD: score multiplied by speed, high score, lives, LASER gauge, time and boss counter.</li>
+<li>All the weapons: three shot levels, LASER (B button) and its gauge, bomb, missiles, heavy shell, ARMS armour and pick-up items.</li>
+<li>Sound: the music for all five stages and the boss, and the sound effects (shots, hits, explosions, enemies, walls, ship destruction).</li>
+<li>The scenery scrolls at the arcade speed, which depends on the ship's position, vertically too on slopes; the walls push back or crush the ship, and the brick walls give way when shot or when you force your way through. Enemies appear as in the original, along with the homing missiles; any contact destroys the ship, with restart from the original checkpoints.</li>
+<li>Current limitations: enemies and bosses follow the original's paths without reacting to the player, the right side of some boss arenas is cut off, the transition between the two parts of stage 1 is a temporary fade, no colour cycles yet; about 5 to 10% of frames dropped in the busiest sections.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Screenshots are taken in MAME from the port (development build from the first evening). The top line (section, position, speed, lives) is a debug display, not the game's HUD.</li>
+<li>Screenshots are taken in MAME from the port (development build from 12 December): title screen, briefing, stage 1, stage 2 and 3 demos, BEST 10 PLAYERS.</li>
 <li>Fan project, not affiliated with or endorsed by Irem. <em>Cosmic Cop</em> © Irem.</li>
 <li>As with my other ports, no original game data will be distributed: a tool will rebuild the ROM from your own MAME romset (<code>cosmccop.zip</code>).</li>
 <li>A question, a remark? Tell me in the comments.</li>

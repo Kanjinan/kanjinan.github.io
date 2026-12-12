@@ -27,26 +27,28 @@ captures:
 <li><strong>L'image</strong> : la M84 a deux plans de décor en tuiles, que la Neo Geo n'a pas. Les niveaux sont reconstitués depuis le jeu en marche, puis redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus.</li>
 <li><strong>L'écran</strong> : l'arcade affiche 384 × 256 pixels, la Neo Geo 320 × 224. Toute la zone de vol reste visible ; seule une bande à droite, où arrivent les ennemis, est coupée.</li>
 <li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; les vitesses sont recalculées pour garder le même rythme en temps réel.</li>
+<li><strong>Le son</strong> : la musique et les bruitages sont joués par la carte son d'origine dans MAME, enregistrés commande par commande, puis rejoués en ADPCM par le YM2610 de la Neo Geo, avec le pilote son d'Undercover Cops.</li>
 </ul>
 <!--/marche--><h3>Prévu</h3>
 <ul>
-<li>Le jeu arcade complet, avec toutes ses armes</li>
-<li>La musique et les bruitages d'origine, enregistrés depuis l'arcade et joués par le YM2610</li>
-<li>Les réglages MVS dans le menu du BIOS et le mode AES</li>
+<li>Les cycles de couleurs et les éclairs animés du décor</li>
+<li>Des ennemis et des boss qui réagissent au joueur, et moins d'images perdues</li>
+<li>Les réglages MVS dans le menu du BIOS et des tests du mode AES</li>
 <li>Des tests sur le vrai matériel et sur MiSTer, puis un outil de construction de la ROM dans le navigateur</li>
 </ul>
 <h3>État actuel</h3>
 <ul>
-<li>Projet démarré le 11 décembre 2026. Les stages 1 (la ville) et 2 (l'usine) se jouent en entier sur la Neo Geo, boss et MISSION COMPLETE compris ; après le stage 2, le jeu revient au stage 1.</li>
-<li>Le décor défile à la vitesse de l'arcade, qui dépend de la position du vaisseau. Au stage 2, le défilement suit la pente, donc aussi à la verticale, et les parois repoussent ou écrasent le vaisseau.</li>
-<li>Les ennemis apparaissent comme dans l'original (549 au stage 2), avec les missiles à tête chercheuse ; les murs de briques se fissurent puis cèdent au tir ou quand on force le passage ; boss du stage 1 (point faible, puis corps) et boss du stage 2 sur l'eau (ses deux nacelles).</li>
-<li>Un contact détruit le vaisseau, comme dans l'original : explosion, « PLAYER 1 READY », reprise aux points de reprise d'origine, trois vies puis GAME OVER.</li>
-<li>Limites actuelles : les ennemis et les boss suivent les trajectoires de l'original sans réagir au joueur, les tirs traversent le décor, la droite de l'arène du boss est coupée, le passage entre les deux parties du stage 1 est un fondu provisoire ; environ 15 % d'images perdues dans les passages les plus chargés.</li>
-<li>Reste à faire : le son (muet pour l'instant), le HUD, les armes améliorées, les cycles de couleurs et les éclairs, les crédits et l'attraction (la partie démarre seule), puis les stages 3 et suivants.</li>
+<li>Projet démarré le 11 décembre 2026. Les cinq stages se jouent à la suite sur la Neo Geo (la ville, l'usine, la ville de nuit, la caverne, le vaisseau-mère), boss et MISSION COMPLETE compris ; après le stage 5, le jeu reprend au stage 1.</li>
+<li>Tout l'habillage de l'arcade : logo, écran titre, démonstrations, BEST 10 PLAYERS ; crédits par pièce ou SELECT (free play avec le DIP 7 de la MVS) ; briefing avant chaque zone avec saisie du nom de code ; records des zones et tableau des meilleurs scores.</li>
+<li>Le vrai HUD : score multiplié par la vitesse, record, vies, jauge du LASER, temps et compteur du boss.</li>
+<li>Toutes les armes : trois niveaux de tir, LASER (bouton B) et sa jauge, bombe, missiles, projectile lourd, armure ARMS et objets à ramasser.</li>
+<li>Le son : les musiques des cinq stages et du boss, et les bruitages (tirs, impacts, explosions, ennemis, murs, mort du vaisseau).</li>
+<li>Le décor défile à la vitesse de l'arcade, qui dépend de la position du vaisseau, y compris à la verticale dans les pentes ; les parois repoussent ou écrasent le vaisseau, les murs de briques cèdent au tir ou quand on force le passage. Les ennemis apparaissent comme dans l'original, avec les missiles à tête chercheuse ; un contact détruit le vaisseau, avec reprise aux points de reprise d'origine.</li>
+<li>Limites actuelles : les ennemis et les boss suivent les trajectoires de l'original sans réagir au joueur, la droite de certaines arènes de boss est coupée, le passage entre les deux parties du stage 1 est un fondu provisoire, pas encore de cycles de couleurs ; environ 5 à 10 % d'images perdues dans les passages les plus chargés.</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les captures sont prises dans MAME sur le portage (version de développement du premier soir). La ligne du haut (section, position, vitesse, vies) est un affichage de mise au point, pas le HUD du jeu.</li>
+<li>Les captures sont prises dans MAME sur le portage (version de développement du 12 décembre) : écran titre, briefing, stage 1, démonstrations des stages 2 et 3, BEST 10 PLAYERS.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Cosmic Cop</em> © Irem.</li>
 <li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre romset MAME (<code>cosmccop.zip</code>).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>

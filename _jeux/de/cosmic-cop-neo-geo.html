@@ -27,26 +27,28 @@ captures:
 <li><strong>Grafik</strong>: Die M84 hat zwei Hintergrundebenen aus Kacheln, die das Neo Geo nicht hat. Die Level werden aus dem laufenden Spiel rekonstruiert und dann als Spalten von Neo-Geo-Sprites neu gezeichnet, darüber die Sprites des Spiels.</li>
 <li><strong>Bildschirm</strong>: Die Arcade-Fassung zeigt 384 × 256 Pixel, das Neo Geo 320 × 224. Der gesamte Flugbereich bleibt sichtbar; nur ein Streifen rechts, wo die Gegner hereinkommen, wird abgeschnitten.</li>
 <li><strong>Bildrate</strong>: Die Arcade-Fassung läuft mit 55 Bildern pro Sekunde, das Neo Geo mit 59; die Geschwindigkeiten werden umgerechnet, damit das Tempo in Echtzeit gleich bleibt.</li>
+<li><strong>Ton</strong>: Musik und Soundeffekte werden in MAME von der originalen Soundplatine abgespielt, Befehl für Befehl aufgenommen und dann vom YM2610 des Neo Geo als ADPCM wiedergegeben, mit dem Soundtreiber von Undercover Cops.</li>
 </ul>
 <!--/marche--><h3>Geplant</h3>
 <ul>
-<li>Das vollständige Arcade-Spiel mit allen Waffen</li>
-<li>Die originale Musik und die Soundeffekte, von der Arcade-Fassung aufgenommen und vom YM2610 abgespielt</li>
-<li>MVS-Einstellungen im BIOS-Menü und AES-Modus</li>
+<li>Die Farbzyklen und animierten Blitze der Kulisse</li>
+<li>Gegner und Bosse, die auf den Spieler reagieren, und weniger verlorene Bilder</li>
+<li>MVS-Einstellungen im BIOS-Menü und Tests des AES-Modus</li>
 <li>Tests auf echter Hardware und auf MiSTer, danach ein Werkzeug zum Erstellen der ROM im Browser</li>
 </ul>
 <h3>Aktueller Stand</h3>
 <ul>
-<li>Projekt am 11. Dezember 2026 gestartet. Die Stages 1 (die Stadt) und 2 (die Fabrik) sind auf dem Neo Geo vollständig spielbar, Bosse und MISSION COMPLETE inklusive; nach Stage 2 geht es wieder mit Stage 1 weiter.</li>
-<li>Die Landschaft scrollt mit der Geschwindigkeit der Arcade-Fassung, die von der Position des Schiffs abhängt. In Stage 2 folgt das Scrolling dem Gefälle, also auch vertikal, und die Wände schieben das Schiff weg oder zerquetschen es.</li>
-<li>Die Gegner erscheinen wie im Original (549 in Stage 2), mit den zielsuchenden Raketen; die Ziegelmauern bekommen Risse und geben dann unter Beschuss nach oder wenn man sich den Weg erzwingt; Boss von Stage 1 (Schwachpunkt, dann Körper) und Boss von Stage 2 auf dem Wasser (seine beiden Gondeln).</li>
-<li>Jede Berührung zerstört das Schiff, wie im Original: Explosion, „PLAYER 1 READY“, Wiedereinstieg an den originalen Rücksetzpunkten, drei Leben, dann GAME OVER.</li>
-<li>Aktuelle Einschränkungen: Gegner und Bosse folgen den Flugbahnen des Originals, ohne auf den Spieler zu reagieren, die Schüsse fliegen durch die Kulisse, die rechte Seite der Boss-Arena ist abgeschnitten, und der Übergang zwischen den beiden Teilen von Stage 1 ist eine provisorische Überblendung; in den vollsten Passagen gehen etwa 15 % der Bilder verloren.</li>
-<li>Noch zu tun: der Ton (bisher stumm), das HUD, die verbesserten Waffen, die Farbzyklen und die Blitze, Credits und Attract-Modus (die Partie startet von selbst), dann die Stages 3 und folgende.</li>
+<li>Projekt am 11. Dezember 2026 gestartet. Alle fünf Stages sind auf dem Neo Geo nacheinander spielbar (die Stadt, die Fabrik, die Stadt bei Nacht, die Höhle, das Mutterschiff), Bosse und MISSION COMPLETE inklusive; nach Stage 5 geht es wieder mit Stage 1 weiter.</li>
+<li>Das ganze Drumherum der Arcade-Fassung: Logo, Titelbild, Demos, BEST 10 PLAYERS; Credits per Münze oder SELECT (Free Play mit DIP 7 der MVS); Briefing vor jeder Zone mit Eingabe des Codenamens; Zonenrekorde und Highscore-Tabelle.</li>
+<li>Das echte HUD: Punktzahl multipliziert mit der Geschwindigkeit, Rekord, Leben, LASER-Anzeige, Zeit und Boss-Zähler.</li>
+<li>Alle Waffen: drei Schussstufen, LASER (Taste B) mit seiner Anzeige, Bombe, Raketen, schweres Geschoss, ARMS-Panzerung und Gegenstände zum Einsammeln.</li>
+<li>Der Ton: die Musik der fünf Stages und des Bosses sowie die Soundeffekte (Schüsse, Treffer, Explosionen, Gegner, Mauern, Zerstörung des Schiffs).</li>
+<li>Die Landschaft scrollt mit der Geschwindigkeit der Arcade-Fassung, die von der Position des Schiffs abhängt, an Gefällen auch vertikal; die Wände schieben das Schiff weg oder zerquetschen es, die Ziegelmauern geben unter Beschuss nach oder wenn man sich den Weg erzwingt. Die Gegner erscheinen wie im Original, mit den zielsuchenden Raketen; jede Berührung zerstört das Schiff, mit Wiedereinstieg an den originalen Rücksetzpunkten.</li>
+<li>Aktuelle Einschränkungen: Gegner und Bosse folgen den Flugbahnen des Originals, ohne auf den Spieler zu reagieren, die rechte Seite mancher Boss-Arenen ist abgeschnitten, der Übergang zwischen den beiden Teilen von Stage 1 ist eine provisorische Überblendung, noch keine Farbzyklen; in den vollsten Passagen gehen etwa 5 bis 10 % der Bilder verloren.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom ersten Abend). Die obere Zeile (Abschnitt, Position, Geschwindigkeit, Leben) ist eine Debug-Anzeige, nicht das HUD des Spiels.</li>
+<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom 12. Dezember): Titelbild, Briefing, Stage 1, Demos von Stage 2 und 3, BEST 10 PLAYERS.</li>
 <li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>Cosmic Cop</em> © Irem.</li>
 <li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Werkzeug wird die ROM aus deinem eigenen MAME-Romset (<code>cosmccop.zip</code>) neu erstellen.</li>
 <li>Eine Frage, eine Anmerkung? Schreib sie mir in die Kommentare.</li>

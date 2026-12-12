@@ -27,26 +27,28 @@ captures:
 <li><strong>Imagen</strong>: la M84 tiene dos planos de fondo de tiles, que la Neo Geo no tiene. Los niveles se reconstruyen a partir del juego en marcha y se redibujan como columnas de sprites de Neo Geo, con los sprites del juego encima.</li>
 <li><strong>Pantalla</strong>: el arcade muestra 384 × 256 píxeles y la Neo Geo 320 × 224. Toda la zona de vuelo sigue visible; solo se corta una franja a la derecha, por donde llegan los enemigos.</li>
 <li><strong>Velocidad</strong>: el arcade funciona a 55 imágenes por segundo y la Neo Geo a 59; las velocidades se recalculan para mantener el mismo ritmo en tiempo real.</li>
+<li><strong>Sonido</strong>: la música y los efectos los toca la placa de sonido original en MAME, se graban orden por orden y después los reproduce en ADPCM el YM2610 de la Neo Geo, con el driver de sonido de Undercover Cops.</li>
 </ul>
 <!--/marche--><h3>Previsto</h3>
 <ul>
-<li>El juego arcade completo, con todas sus armas</li>
-<li>La música y los efectos de sonido originales, grabados del arcade y reproducidos por el YM2610</li>
-<li>Los ajustes MVS en el menú de la BIOS y el modo AES</li>
+<li>Los ciclos de color y los relámpagos animados del escenario</li>
+<li>Enemigos y jefes que reaccionen al jugador, y menos imágenes perdidas</li>
+<li>Los ajustes MVS en el menú de la BIOS y pruebas del modo AES</li>
 <li>Pruebas en hardware real y en MiSTer, y después una herramienta para construir la ROM en el navegador</li>
 </ul>
 <h3>Estado actual</h3>
 <ul>
-<li>Proyecto iniciado el 11 de diciembre de 2026. Las fases 1 (la ciudad) y 2 (la fábrica) se juegan enteras en la Neo Geo, jefes y MISSION COMPLETE incluidos; tras la fase 2, el juego vuelve a la fase 1.</li>
-<li>El escenario se desplaza a la velocidad del arcade, que depende de la posición de la nave. En la fase 2, el desplazamiento sigue la pendiente, así que también en vertical, y las paredes empujan o aplastan la nave.</li>
-<li>Los enemigos aparecen como en el original (549 en la fase 2), con los misiles teledirigidos; los muros de ladrillo se agrietan y luego ceden a los disparos o cuando se fuerza el paso; jefe de la fase 1 (punto débil y después cuerpo) y jefe de la fase 2 sobre el agua (sus dos góndolas).</li>
-<li>Cualquier contacto destruye la nave, como en el original: explosión, «PLAYER 1 READY», reanudación en los mismos puntos de reanudación que el original, tres vidas y luego GAME OVER.</li>
-<li>Limitaciones actuales: los enemigos y los jefes siguen las trayectorias del original sin reaccionar al jugador, los disparos atraviesan el escenario, la parte derecha de la arena del jefe está cortada, el paso entre las dos partes de la fase 1 es un fundido provisional; alrededor de un 15 % de imágenes perdidas en los pasajes más cargados.</li>
-<li>Queda por hacer: el sonido (mudo por ahora), el HUD, las armas mejoradas, los ciclos de color y los relámpagos, los créditos y el modo attract (la partida empieza sola), y después las fases 3 y siguientes.</li>
+<li>Proyecto iniciado el 11 de diciembre de 2026. Las cinco fases se juegan seguidas en la Neo Geo (la ciudad, la fábrica, la ciudad de noche, la caverna, la nave nodriza), jefes y MISSION COMPLETE incluidos; tras la fase 5, el juego vuelve a la fase 1.</li>
+<li>Toda la presentación del arcade: logo, pantalla de título, demostraciones, BEST 10 PLAYERS; créditos con moneda o SELECT (free play con el DIP 7 de la MVS); briefing antes de cada zona con introducción del nombre en clave; récords de las zonas y tabla de mejores puntuaciones.</li>
+<li>El HUD de verdad: puntuación multiplicada por la velocidad, récord, vidas, indicador del LASER, tiempo y contador del jefe.</li>
+<li>Todas las armas: tres niveles de disparo, LASER (botón B) con su indicador, bomba, misiles, proyectil pesado, armadura ARMS y objetos para recoger.</li>
+<li>El sonido: las músicas de las cinco fases y del jefe, y los efectos (disparos, impactos, explosiones, enemigos, muros, destrucción de la nave).</li>
+<li>El escenario se desplaza a la velocidad del arcade, que depende de la posición de la nave, también en vertical en las pendientes; las paredes empujan o aplastan la nave, y los muros de ladrillo ceden a los disparos o cuando se fuerza el paso. Los enemigos aparecen como en el original, con los misiles teledirigidos; cualquier contacto destruye la nave, con reanudación en los puntos de reanudación originales.</li>
+<li>Limitaciones actuales: los enemigos y los jefes siguen las trayectorias del original sin reaccionar al jugador, la parte derecha de algunas arenas de jefe está cortada, el paso entre las dos partes de la fase 1 es un fundido provisional, todavía sin ciclos de color; alrededor de un 5 a 10 % de imágenes perdidas en los pasajes más cargados.</li>
 </ul>
 <h3>Notas</h3>
 <ul>
-<li>Las capturas están tomadas en MAME del port (versión de desarrollo de la primera noche). La línea superior (sección, posición, velocidad, vidas) es una indicación de depuración, no el HUD del juego.</li>
+<li>Las capturas están tomadas en MAME del port (versión de desarrollo del 12 de diciembre): pantalla de título, briefing, fase 1, demostraciones de las fases 2 y 3, BEST 10 PLAYERS.</li>
 <li>Proyecto de fan, sin relación con Irem ni aprobado por Irem. <em>Cosmic Cop</em> © Irem.</li>
 <li>Como en mis otros ports, no se distribuirá ningún dato del juego original: una herramienta reconstruirá la ROM a partir de tu propio romset de MAME (<code>cosmccop.zip</code>).</li>
 <li>¿Una pregunta, un comentario? Déjamelo en los comentarios.</li>
