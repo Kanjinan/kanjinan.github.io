@@ -66,22 +66,41 @@ function recordAll(P, plan, romZip, lua, progress, nWorkers) {
   const env = P.jobEnv || ((src, secs) => ({ [P.env + "_CMD"]: String(parseInt(src.slice(-2), 16)),
     [P.env + "_FRAMES"]: String(Math.trunc(secs * CPS_FPS)) }));
   let done = 0;
+  // Un enregistrement qui echoue (memoire du navigateur, MAME...) est relance sur un worker neuf, avec
+  // un MAME de moins en parallele ; abandon apres MAX_TRIES essais du meme enregistrement.
+  const MAX_TRIES = 3;
   return new Promise((resolve, reject) => {
-    const workers = [];
-    const stop = (err) => { workers.forEach((w) => w.terminate()); reject(err); };
+    const workers = new Set();
+    let limit = Math.min(nWorkers, total), over = false;
+    const stop = (err) => { over = true; workers.forEach((w) => w.terminate()); reject(err); };
     const next = (w) => {
       const job = todo.shift();
-      if (!job) { w.terminate(); if (done === total) resolve(vroms); return; }
-      w.postMessage({ type: "job", ...job, env: env(job.src, job.secs) });
+      w.job = job;
+      if (!job) { w.terminate(); workers.delete(w); if (done === total) resolve(vroms); return; }
+      w.postMessage({ type: "job", src: job.src, secs: job.secs, segments: job.segments, env: env(job.src, job.secs) });
     };
-    for (let i = 0; i < Math.min(nWorkers, total); i++) {
+    const failed = (w, msg) => {
+      if (over) return;
+      w.terminate();
+      workers.delete(w);
+      const job = w.job;
+      if (job) {
+        job.tries = (job.tries || 0) + 1;
+        console.warn(`enregistrement ${job.src}, essai ${job.tries} : ${msg}`);
+        if (job.tries >= MAX_TRIES) return stop(new Error(msg));
+        todo.unshift(job);
+      } else if (!workers.size) return stop(new Error(msg));   // echec au demarrage de tous les workers
+      limit = Math.max(1, limit - 1);
+      if (workers.size < limit || !workers.size) spawn();
+    };
+    const spawn = () => {
       const w = new Worker(cps1("cps1-worker.js"), { type: "module" });
-      workers.push(w);
-      w.onerror = (e) => stop(new Error(e.message || "worker"));
+      workers.add(w);
+      w.onerror = (e) => failed(w, e.message || "worker");
       w.onmessage = (e) => {
         const r = e.data;
         if (r.type === "ready") return next(w);
-        if (r.type === "error") return stop(new Error(r.error));
+        if (r.type === "error") return failed(w, r.error);
         for (const o of r.out) vroms[plan.sizes && o.kind !== "a" ? "v2" : "v1"].set(o.data, o.start);
         progress(++done, total);
         next(w);
@@ -89,7 +108,8 @@ function recordAll(P, plan, romZip, lua, progress, nWorkers) {
       w.postMessage({ type: "init", mameJs: (P.mameJs || cps1("mame-cps1.js")).href, mameWasm: (P.mameWasm || cps1("mame-cps1.wasm")).href,
         romZip, lua, set: P.set, encoder: P.encoder, extraArgs: P.extraArgs,
         opts: { cmdFrame: P.cmdFrame || 120, gain: plan.gain || 1 } });
-    }
+    };
+    for (let i = 0; i < limit; i++) spawn();
   });
 }
 

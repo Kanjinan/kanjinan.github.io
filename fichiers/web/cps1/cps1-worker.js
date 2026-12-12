@@ -3,7 +3,25 @@
 // Le module d'encodage (encodeJob) est propre a l'outil : cps1-sound.js par defaut.
 import ResampleModule from "./resample.mjs";
 
-let mameFactory, mameWasm, romZip, lua, fft, set, opts, enc, extraArgs;
+let mameFactory, mameWasm, romZip, lua, fft, set, opts, enc, extraArgs, mem;
+
+// Emscripten lance des objets qui ne sont pas des Error (exception C++ de MAME : CppException,
+// erreur du systeme de fichiers : ErrnoError) ; String() en ferait "[object Object]".
+function describe(e) {
+  if (e instanceof Error) return (e.name && e.name !== "Error" ? e.name + ": " : "") + e.message;
+  if (e && e.excPtr !== undefined) {
+    let type = "?";
+    try {   // ExceptionInfo (excPtr - 24) -> std::type_info -> nom decore (ex. St9bad_alloc)
+      const u32 = new Uint32Array(mem.buffer), u8 = new Uint8Array(mem.buffer);
+      let p = u32[(u32[(e.excPtr - 20) >> 2] + 4) >> 2], t = "";
+      while (u8[p] && t.length < 120) t += String.fromCharCode(u8[p++]);
+      if (t) type = t;
+    } catch {}
+    return `C++ exception ${type}`;
+  }
+  if (e && e.name === "ErrnoError") return `FS errno ${e.errno}`;
+  try { return JSON.stringify(e); } catch { return String(e); }
+}
 
 async function init(d) {
   const [src, wasm] = await Promise.all([
@@ -35,8 +53,9 @@ function resample(x, n) {
 /** builder.py record() : mame <set> -video none -nothrottle -samplerate 48000 -wavwrite ... */
 async function record(src, env) {
   const log = [];
-  const M = await mameFactory({
-    instantiateWasm: (imports, ok) => { WebAssembly.instantiate(mameWasm, imports).then((inst) => ok(inst, mameWasm)); return {}; },
+  let M;
+  try { M = await mameFactory({
+    instantiateWasm: (imports, ok) => { WebAssembly.instantiate(mameWasm, imports).then((inst) => { mem = Object.values(inst.exports).find((v) => v instanceof WebAssembly.Memory); ok(inst, mameWasm); }); return {}; },
     print: (t) => log.push(t),
     printErr: (t) => log.push(t),
     preRun: [(m) => {
@@ -45,14 +64,15 @@ async function record(src, env) {
       m.FS.writeFile(`/roms/${set}.zip`, romZip);
       m.FS.writeFile("/render_sound.lua", lua);
     }],
-  });
+  }); } catch (e) { throw new Error(`MAME init (${src}) : ${describe(e)}`); }
   let code = 0;
   try {
     code = M.callMain([set, "-noreadconfig", "-rompath", "/roms", "-video", "none", "-sound", "none",
       "-nothrottle", "-skip_gameinfo", "-keyboardprovider", "none", "-mouseprovider", "none", "-joystickprovider", "none", "-lightgunprovider", "none", "-samplerate", "48000", "-wavwrite", "/rec.wav",
       "-autoboot_script", "/render_sound.lua", ...extraArgs]);
   } catch (e) {
-    if (e && e.name === "ExitStatus") code = e.status; else throw e;
+    if (e && e.name === "ExitStatus") code = e.status;
+    else throw new Error(`MAME (${src}) : ${describe(e)} | ${log.slice(-8).join(" | ")}`);
   }
   let wav;
   try { wav = M.FS.readFile("/rec.wav"); } catch { wav = null; }
@@ -70,6 +90,6 @@ self.onmessage = async (e) => {
     const out = enc.encodeJob(wav, d.segments, resample, opts);
     self.postMessage({ type: "done", src: d.src, out, ms: [t1 - t0, performance.now() - t1] }, out.map((o) => o.data.buffer));
   } catch (err) {
-    self.postMessage({ type: "error", src: d.src, error: String(err && err.message || err) });
+    self.postMessage({ type: "error", src: d.src, error: describe(err) });
   }
 };
