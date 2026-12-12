@@ -1,0 +1,8 @@
+{% comment %}Encadré « Suivre les nouvelles versions » (flux RSS de la langue, pseudo Discord).{% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+<aside class="suivre">
+  <strong>📣 {{ t.follow_title }}</strong>
+  <span>{{ t.follow_text }}</span>
+  <a class="button" href="{{ t.feed | relative_url }}">RSS</a>
+  {% if site.discord_user %}<span class="meta">{{ t.follow_discord }} <strong>{{ site.discord_user }}</strong></span>{% endif %}
+</aside>

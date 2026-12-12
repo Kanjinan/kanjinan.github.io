@@ -17,13 +17,11 @@ fr:
   url_about: /a-propos/
   feed: /feed/fr.xml
   rss: Flux RSS du devlog
-  itch_link: Mes jeux sur itch.io
   total_visits: visites au total
   views: vues
   downloads: "téléchargements"
   to_top: "Haut de page"
   read_time: min de lecture
-  itch_post: Billet d'origine sur itch.io
   all_posts: "← Tous les billets"
   all_games: "← Tous les jeux"
   platform: Plateforme
@@ -33,7 +31,6 @@ fr:
   post_one: billet de devlog
   post_many: billets de devlog
   last_on: dernier le
-  download_itch: Télécharger sur itch.io
   screenshots: Captures d'écran
   screenshot: Capture
   of: de
@@ -94,8 +91,63 @@ fr:
       step_gfx: "Conversion des graphismes et du programme…"
       step_rec: "Enregistrement des sons dans MAME et encodage : %s / %s…"
       v1_diff: "Son légèrement différent de la version de référence : jouable quand même."
+      copy_report: 📋 Copier le rapport d'erreur
+      copied: 'Rapport copié : collez-le dans les commentaires en bas de la page. Merci !'
+      copy_fail: 'Copie impossible : sélectionnez le texte ci-dessous et copiez-le.'
   comments_title: Retours des testeurs
   comments_intro: "Bugs, ralentissements, différences avec l'arcade : indiquez votre matériel (console AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) et l'endroit du jeu. Il faut un compte GitHub (gratuit) pour commenter. Les messages en français comme en anglais sont les bienvenus."
+  filter_label: Filtrer les jeux
+  filter_all: Tous
+  filter_available: Disponibles
+  filter_dev: En développement
+  filter_all_platforms: Toutes plateformes
+  filter_none: Aucun jeu ne correspond à ces filtres.
+  badge_available: Disponible
+  badge_test: Version de test
+  badge_dev: En développement
+  badge_new: Nouveau
+  versions_title: Historique des versions
+  versions_current: actuelle
+  follow_title: Suivre les nouvelles versions
+  follow_text: Abonnez-vous au flux RSS du devlog pour être prévenu de chaque nouvelle version.
+  follow_discord: 'Ou sur Discord :'
+  compat:
+    title: Compatibilité
+    systems:
+    - key: neosd
+      name: NeoSD (.neo)
+    - key: mister
+      name: MiSTer (.neo)
+    - key: darksoft
+      name: Darksoft
+    - key: backbit
+      name: BackBit Platinum MVS
+    - key: mame
+      name: MAME
+    - key: aes
+      name: Console AES (mode console)
+    ok: ✅ Fonctionne
+    test: 🟡 À confirmer
+    'no': ❌ Non disponible
+    note: '« À confirmer » : le fichier est fourni, mais je n''ai pas encore de retour sur ce matériel. S''il fonctionne (ou pas) chez vous, dites-le dans les commentaires !'
+  faq_title: Questions fréquentes
+  faq_rs:
+    q: Quel romset faut-il, et de quelle version de MAME ?
+    a: '<p>Il faut le romset MAME du jeu d''origine (<code>%s</code>). Les fichiers sont reconnus par leur nom ou par leur CRC : un romset « split », « merged » ou « non-merged » convient, quelle que soit votre version de MAME, du moment que les fichiers attendus sont dedans. Vous pouvez aussi sélectionner les fichiers décompressés, ou leur dossier.</p>'
+  faq_cd:
+    q: Quel CD faut-il ?
+    a: '<p>Il faut le dump Redump du CD d''origine : le fichier <code>.cue</code> et tous ses <code>.bin</code>. Sélectionnez-les ensemble, ou leur dossier.</p>'
+  faq:
+  - q: '« absent » ou « CRC …, attendu … » : que faire ?'
+    a: '<p><strong>absent</strong> : un fichier attendu n''est pas dans votre sélection. Vérifiez que vous avez choisi tous les fichiers demandés (par exemple le BIOS <code>neogeo.zip</code> quand il est indiqué).</p><p><strong>CRC différent</strong> : votre fichier n''est pas la bonne version (autre région, autre dump ou fichier abîmé). Il faut exactement la version indiquée sur cette page ; le nom du fichier, lui, n''a pas d''importance.</p>'
+  - q: Où mettre les fichiers sur mon système ?
+    a: '<ul><li><strong>NeoSD</strong> : copiez le fichier <code>.neo</code> sur la carte SD de la cartouche.</li><li><strong>MiSTer</strong> : copiez le <code>.neo</code> dans <code>games/NeoGeo/</code> sur la carte SD, puis chargez-le depuis le menu du core Neo Geo.</li><li><strong>Darksoft</strong> : décompressez le zip et copiez le dossier du jeu sur la carte SD, avec vos autres jeux.</li><li><strong>BackBit Platinum MVS</strong> : décompressez le zip et copiez le dossier du jeu sur la carte SD.</li><li><strong>MAME</strong> : décompressez le zip dans votre dossier <code>roms</code>. Si le dossier du jeu contient un fichier <code>neogeo.xml</code>, copiez son bloc <code>&lt;software&gt;</code> à la fin du fichier <code>hash/neogeo.xml</code> de MAME (juste avant <code>&lt;/softwarelist&gt;</code>), puis lancez <code>mame neogeo</code> suivi du nom du dossier. Sinon, le dossier remplace le romset d''origine du même nom : gardez une copie de l''original.</li></ul>'
+  - q: La construction échoue ou reste bloquée
+    a: '<p>Utilisez un navigateur récent sur ordinateur (Chrome, Edge ou Firefox) : sur téléphone ou tablette, la mémoire manque souvent. Fermez les autres onglets et réessayez : l''enregistrement des sons lance plusieurs MAME en même temps et demande environ 1 Go de mémoire libre. Si l''erreur revient, cliquez sur <strong>Copier le rapport d''erreur</strong> et collez-le dans les commentaires en bas de cette page.</p>'
+  - q: Mes fichiers sont-ils envoyés quelque part ?
+    a: '<p>Non : tout se passe dans votre navigateur, rien n''est envoyé sur Internet. Les ROM produites sont pour votre usage personnel : merci de ne pas les distribuer.</p>'
+  - q: 'Une nouvelle version est sortie : que faire ?'
+    a: '<p>Rechargez cette page (Ctrl+F5) et reconstruisez le jeu avec votre romset : il n''y a rien à garder de l''ancienne version.</p>'
 en:
   lang_name: English
   language: Language
@@ -115,13 +167,11 @@ en:
   url_about: /en/about/
   feed: /feed/en.xml
   rss: Devlog RSS feed
-  itch_link: My games on itch.io
   total_visits: total visits
   views: views
   downloads: "downloads"
   to_top: "Back to top"
   read_time: min read
-  itch_post: Original post on itch.io
   all_posts: "← All posts"
   all_games: "← All games"
   platform: Platform
@@ -131,7 +181,6 @@ en:
   post_one: devlog post
   post_many: devlog posts
   last_on: latest on
-  download_itch: Download on itch.io
   screenshots: Screenshots
   screenshot: Screenshot
   of: of
@@ -192,8 +241,63 @@ en:
       step_gfx: "Converting the graphics and the program…"
       step_rec: "Recording the sounds in MAME and encoding: %s / %s…"
       v1_diff: "Sound slightly differs from the reference version: still playable."
+      copy_report: 📋 Copy the error report
+      copied: 'Report copied: paste it in the comments at the bottom of the page. Thank you!'
+      copy_fail: 'Could not copy: select the text below and copy it.'
   comments_title: Tester feedback
   comments_intro: "Bugs, slowdowns, differences from the arcade: please mention your hardware (AES/MVS console, NeoSD, Darksoft, BackBit, MiSTer, MAME) and where it happens in the game. A (free) GitHub account is needed to comment. Messages in English or French are welcome."
+  filter_label: Filter games
+  filter_all: All
+  filter_available: Available
+  filter_dev: In development
+  filter_all_platforms: All platforms
+  filter_none: No game matches these filters.
+  badge_available: Available
+  badge_test: Test version
+  badge_dev: In development
+  badge_new: New
+  versions_title: Version history
+  versions_current: current
+  follow_title: Follow new releases
+  follow_text: Subscribe to the devlog's RSS feed to hear about every new version.
+  follow_discord: 'Or on Discord:'
+  compat:
+    title: Compatibility
+    systems:
+    - key: neosd
+      name: NeoSD (.neo)
+    - key: mister
+      name: MiSTer (.neo)
+    - key: darksoft
+      name: Darksoft
+    - key: backbit
+      name: BackBit Platinum MVS
+    - key: mame
+      name: MAME
+    - key: aes
+      name: AES console (home mode)
+    ok: ✅ Works
+    test: 🟡 To be confirmed
+    'no': ❌ Not available
+    note: '"To be confirmed": the file is provided, but I have no feedback on this hardware yet. If it works for you (or not), please say so in the comments!'
+  faq_title: Frequently asked questions
+  faq_rs:
+    q: Which romset do I need, and from which MAME version?
+    a: '<p>You need the MAME romset of the original game (<code>%s</code>). Files are recognised by their name or their CRC: a split, merged or non-merged romset works, whatever your MAME version, as long as the expected files are inside. You can also select the unzipped files, or their folder.</p>'
+  faq_cd:
+    q: Which CD do I need?
+    a: '<p>You need the Redump dump of the original CD: the <code>.cue</code> file and all its <code>.bin</code> files. Select them together, or their folder.</p>'
+  faq:
+  - q: '"missing" or "CRC …, expected …": what should I do?'
+    a: '<p><strong>missing</strong>: an expected file is not in your selection. Check that you chose every file asked for (for example the <code>neogeo.zip</code> BIOS when it is mentioned).</p><p><strong>Different CRC</strong>: your file is not the right version (another region, another dump or a damaged file). You need exactly the version given on this page; the file name does not matter.</p>'
+  - q: Where do I put the files on my system?
+    a: '<ul><li><strong>NeoSD</strong>: copy the <code>.neo</code> file to the cartridge''s SD card.</li><li><strong>MiSTer</strong>: copy the <code>.neo</code> to <code>games/NeoGeo/</code> on the SD card, then load it from the Neo Geo core''s menu.</li><li><strong>Darksoft</strong>: unzip and copy the game''s folder to the SD card, next to your other games.</li><li><strong>BackBit Platinum MVS</strong>: unzip and copy the game''s folder to the SD card.</li><li><strong>MAME</strong>: unzip into your <code>roms</code> folder. If the game''s folder contains a <code>neogeo.xml</code> file, copy its <code>&lt;software&gt;</code> block to the end of MAME''s <code>hash/neogeo.xml</code> (just before <code>&lt;/softwarelist&gt;</code>), then run <code>mame neogeo</code> followed by the folder''s name. Otherwise, the folder replaces the original romset of the same name: keep a copy of the original.</li></ul>'
+  - q: The build fails or gets stuck
+    a: '<p>Use a recent browser on a computer (Chrome, Edge or Firefox): phones and tablets often run out of memory. Close other tabs and try again: recording the sounds runs several copies of MAME at once and needs about 1 GB of free memory. If the error comes back, click <strong>Copy the error report</strong> and paste it in the comments at the bottom of this page.</p>'
+  - q: Are my files sent anywhere?
+    a: '<p>No: everything happens in your browser, nothing is sent over the Internet. The ROMs you build are for your personal use: please do not distribute them.</p>'
+  - q: 'A new version is out: what should I do?'
+    a: '<p>Reload this page (Ctrl+F5) and build the game again from your romset: there is nothing to keep from the old version.</p>'
 de:
   lang_name: Deutsch
   language: Sprache
@@ -213,13 +317,11 @@ de:
   url_about: /de/ueber-mich/
   feed: /feed/de.xml
   rss: RSS-Feed des Devlogs
-  itch_link: Meine Spiele auf itch.io
   total_visits: Besuche insgesamt
   views: Aufrufe
   downloads: "Downloads"
   to_top: "Nach oben"
   read_time: Min. Lesezeit
-  itch_post: Originalbeitrag auf itch.io
   all_posts: "← Alle Beiträge"
   all_games: "← Alle Spiele"
   platform: Plattform
@@ -229,7 +331,6 @@ de:
   post_one: Devlog-Beitrag
   post_many: Devlog-Beiträge
   last_on: zuletzt am
-  download_itch: Auf itch.io herunterladen
   screenshots: Screenshots
   screenshot: Screenshot
   of: von
@@ -290,8 +391,63 @@ de:
       step_gfx: "Grafik und Programm werden umgewandelt…"
       step_rec: "Sounds werden in MAME aufgenommen und kodiert: %s / %s…"
       v1_diff: "Sound weicht leicht von der Referenzversion ab: trotzdem spielbar."
+      copy_report: 📋 Fehlerbericht kopieren
+      copied: 'Bericht kopiert: Füge ihn unten auf der Seite in die Kommentare ein. Danke!'
+      copy_fail: 'Kopieren nicht möglich: Markiere den Text unten und kopiere ihn.'
   comments_title: Feedback der Tester
   comments_intro: "Bugs, Ruckler, Unterschiede zum Arcade-Original: Bitte nenne deine Hardware (AES/MVS-Konsole, NeoSD, Darksoft, BackBit, MiSTer, MAME) und die Stelle im Spiel. Zum Kommentieren brauchst du ein (kostenloses) GitHub-Konto. Nachrichten auf Deutsch, Englisch oder Französisch sind willkommen."
+  filter_label: Spiele filtern
+  filter_all: Alle
+  filter_available: Verfügbar
+  filter_dev: In Entwicklung
+  filter_all_platforms: Alle Plattformen
+  filter_none: Kein Spiel passt zu diesen Filtern.
+  badge_available: Verfügbar
+  badge_test: Testversion
+  badge_dev: In Entwicklung
+  badge_new: Neu
+  versions_title: Versionsverlauf
+  versions_current: aktuell
+  follow_title: Neue Versionen verfolgen
+  follow_text: Abonniere den RSS-Feed des Devlogs, um von jeder neuen Version zu erfahren.
+  follow_discord: 'Oder auf Discord:'
+  compat:
+    title: Kompatibilität
+    systems:
+    - key: neosd
+      name: NeoSD (.neo)
+    - key: mister
+      name: MiSTer (.neo)
+    - key: darksoft
+      name: Darksoft
+    - key: backbit
+      name: BackBit Platinum MVS
+    - key: mame
+      name: MAME
+    - key: aes
+      name: AES-Konsole (Heimmodus)
+    ok: ✅ Funktioniert
+    test: 🟡 Noch zu bestätigen
+    'no': ❌ Nicht verfügbar
+    note: '„Noch zu bestätigen“: Die Datei wird erzeugt, aber ich habe noch keine Rückmeldung zu dieser Hardware. Wenn es bei dir funktioniert (oder nicht), schreib es in die Kommentare!'
+  faq_title: Häufige Fragen
+  faq_rs:
+    q: Welches Romset brauche ich, und von welcher MAME-Version?
+    a: '<p>Du brauchst das MAME-Romset des Originalspiels (<code>%s</code>). Die Dateien werden an ihrem Namen oder ihrer CRC erkannt: Ein Split-, Merged- oder Non-merged-Romset funktioniert, egal welche MAME-Version, solange die erwarteten Dateien darin sind. Du kannst auch die entpackten Dateien oder ihren Ordner auswählen.</p>'
+  faq_cd:
+    q: Welche CD brauche ich?
+    a: '<p>Du brauchst den Redump-Dump der Original-CD: die <code>.cue</code>-Datei und alle zugehörigen <code>.bin</code>-Dateien. Wähle sie zusammen aus, oder ihren Ordner.</p>'
+  faq:
+  - q: '„fehlt“ oder „CRC …, erwartet …“: Was tun?'
+    a: '<p><strong>fehlt</strong>: Eine erwartete Datei ist nicht in deiner Auswahl. Prüfe, ob du alle verlangten Dateien gewählt hast (zum Beispiel das BIOS <code>neogeo.zip</code>, wenn es angegeben ist).</p><p><strong>Andere CRC</strong>: Deine Datei ist nicht die richtige Version (andere Region, anderer Dump oder beschädigte Datei). Es muss genau die auf dieser Seite angegebene Version sein; der Dateiname spielt keine Rolle.</p>'
+  - q: Wohin kommen die Dateien auf meinem System?
+    a: '<ul><li><strong>NeoSD</strong>: Kopiere die <code>.neo</code>-Datei auf die SD-Karte des Moduls.</li><li><strong>MiSTer</strong>: Kopiere die <code>.neo</code> nach <code>games/NeoGeo/</code> auf der SD-Karte und lade sie im Menü des Neo-Geo-Cores.</li><li><strong>Darksoft</strong>: Entpacke das Zip und kopiere den Ordner des Spiels zu deinen anderen Spielen auf die SD-Karte.</li><li><strong>BackBit Platinum MVS</strong>: Entpacke das Zip und kopiere den Ordner des Spiels auf die SD-Karte.</li><li><strong>MAME</strong>: Entpacke das Zip in deinen <code>roms</code>-Ordner. Enthält der Ordner des Spiels eine Datei <code>neogeo.xml</code>, kopiere ihren <code>&lt;software&gt;</code>-Block ans Ende von MAMEs <code>hash/neogeo.xml</code> (direkt vor <code>&lt;/softwarelist&gt;</code>) und starte dann <code>mame neogeo</code> gefolgt vom Namen des Ordners. Andernfalls ersetzt der Ordner das Original-Romset gleichen Namens: Bewahre eine Kopie des Originals auf.</li></ul>'
+  - q: Das Erstellen schlägt fehl oder bleibt hängen
+    a: '<p>Verwende einen aktuellen Browser auf einem Computer (Chrome, Edge oder Firefox): Auf Handys und Tablets reicht der Speicher oft nicht. Schließe andere Tabs und versuche es erneut: Die Tonaufnahme startet mehrere MAME gleichzeitig und braucht etwa 1 GB freien Speicher. Kommt der Fehler wieder, klicke auf <strong>Fehlerbericht kopieren</strong> und füge ihn unten auf dieser Seite in die Kommentare ein.</p>'
+  - q: Werden meine Dateien irgendwohin geschickt?
+    a: '<p>Nein: Alles passiert in deinem Browser, nichts wird ins Internet gesendet. Die erzeugten ROMs sind für deinen persönlichen Gebrauch: Bitte verbreite sie nicht.</p>'
+  - q: 'Eine neue Version ist da: Was tun?'
+    a: '<p>Lade diese Seite neu (Strg+F5) und erstelle das Spiel erneut aus deinem Romset: Von der alten Version musst du nichts behalten.</p>'
 es:
   lang_name: Español
   language: Idioma
@@ -311,13 +467,11 @@ es:
   url_about: /es/acerca-de/
   feed: /feed/es.xml
   rss: Feed RSS del devlog
-  itch_link: Mis juegos en itch.io
   total_visits: visitas en total
   views: vistas
   downloads: "descargas"
   to_top: "Volver arriba"
   read_time: min de lectura
-  itch_post: Entrada original en itch.io
   all_posts: "← Todas las entradas"
   all_games: "← Todos los juegos"
   platform: Plataforma
@@ -327,7 +481,6 @@ es:
   post_one: entrada del devlog
   post_many: entradas del devlog
   last_on: la última el
-  download_itch: Descargar en itch.io
   screenshots: Capturas de pantalla
   screenshot: Captura
   of: de
@@ -388,8 +541,63 @@ es:
       step_gfx: "Convirtiendo los gráficos y el programa…"
       step_rec: "Grabando los sonidos en MAME y codificando: %s / %s…"
       v1_diff: "El sonido difiere ligeramente de la versión de referencia: se puede jugar igualmente."
+      copy_report: 📋 Copiar el informe de error
+      copied: 'Informe copiado: pégalo en los comentarios al final de la página. ¡Gracias!'
+      copy_fail: 'No se pudo copiar: selecciona el texto de abajo y cópialo.'
   comments_title: Comentarios de los testers
   comments_intro: "Bugs, ralentizaciones, diferencias con el arcade: indica tu hardware (consola AES/MVS, NeoSD, Darksoft, BackBit, MiSTer, MAME) y el lugar del juego. Necesitas una cuenta de GitHub (gratuita) para comentar. Los mensajes en español, inglés o francés son bienvenidos."
+  filter_label: Filtrar los juegos
+  filter_all: Todos
+  filter_available: Disponibles
+  filter_dev: En desarrollo
+  filter_all_platforms: Todas las plataformas
+  filter_none: Ningún juego corresponde a estos filtros.
+  badge_available: Disponible
+  badge_test: Versión de prueba
+  badge_dev: En desarrollo
+  badge_new: Nuevo
+  versions_title: Historial de versiones
+  versions_current: actual
+  follow_title: Seguir las nuevas versiones
+  follow_text: Suscríbete al feed RSS del devlog para enterarte de cada nueva versión.
+  follow_discord: 'O en Discord:'
+  compat:
+    title: Compatibilidad
+    systems:
+    - key: neosd
+      name: NeoSD (.neo)
+    - key: mister
+      name: MiSTer (.neo)
+    - key: darksoft
+      name: Darksoft
+    - key: backbit
+      name: BackBit Platinum MVS
+    - key: mame
+      name: MAME
+    - key: aes
+      name: Consola AES (modo consola)
+    ok: ✅ Funciona
+    test: 🟡 Por confirmar
+    'no': ❌ No disponible
+    note: '«Por confirmar»: el archivo se genera, pero aún no tengo comentarios sobre este hardware. Si te funciona (o no), ¡dilo en los comentarios!'
+  faq_title: Preguntas frecuentes
+  faq_rs:
+    q: ¿Qué romset necesito, y de qué versión de MAME?
+    a: '<p>Necesitas el romset MAME del juego original (<code>%s</code>). Los archivos se reconocen por su nombre o por su CRC: sirve un romset «split», «merged» o «non-merged», sea cual sea tu versión de MAME, siempre que contenga los archivos esperados. También puedes seleccionar los archivos descomprimidos, o su carpeta.</p>'
+  faq_cd:
+    q: ¿Qué CD necesito?
+    a: '<p>Necesitas el volcado Redump del CD original: el archivo <code>.cue</code> y todos sus <code>.bin</code>. Selecciónalos juntos, o su carpeta.</p>'
+  faq:
+  - q: '«falta» o «CRC …, se esperaba …»: ¿qué hago?'
+    a: '<p><strong>falta</strong>: falta en tu selección un archivo esperado. Comprueba que has elegido todos los archivos pedidos (por ejemplo la BIOS <code>neogeo.zip</code> cuando se indica).</p><p><strong>CRC distinto</strong>: tu archivo no es la versión correcta (otra región, otro volcado o un archivo dañado). Hace falta exactamente la versión indicada en esta página; el nombre del archivo da igual.</p>'
+  - q: ¿Dónde pongo los archivos en mi sistema?
+    a: '<ul><li><strong>NeoSD</strong>: copia el archivo <code>.neo</code> en la tarjeta SD del cartucho.</li><li><strong>MiSTer</strong>: copia el <code>.neo</code> en <code>games/NeoGeo/</code> de la tarjeta SD y cárgalo desde el menú del core Neo Geo.</li><li><strong>Darksoft</strong>: descomprime el zip y copia la carpeta del juego en la tarjeta SD, junto a tus otros juegos.</li><li><strong>BackBit Platinum MVS</strong>: descomprime el zip y copia la carpeta del juego en la tarjeta SD.</li><li><strong>MAME</strong>: descomprime el zip en tu carpeta <code>roms</code>. Si la carpeta del juego contiene un archivo <code>neogeo.xml</code>, copia su bloque <code>&lt;software&gt;</code> al final del <code>hash/neogeo.xml</code> de MAME (justo antes de <code>&lt;/softwarelist&gt;</code>) y lanza <code>mame neogeo</code> seguido del nombre de la carpeta. Si no, la carpeta sustituye al romset original del mismo nombre: guarda una copia del original.</li></ul>'
+  - q: La construcción falla o se queda bloqueada
+    a: '<p>Usa un navegador reciente en un ordenador (Chrome, Edge o Firefox): en móviles y tabletas suele faltar memoria. Cierra las demás pestañas y vuelve a intentarlo: la grabación de los sonidos lanza varios MAME a la vez y necesita alrededor de 1 GB de memoria libre. Si el error vuelve, haz clic en <strong>Copiar el informe de error</strong> y pégalo en los comentarios al final de esta página.</p>'
+  - q: ¿Se envían mis archivos a algún sitio?
+    a: '<p>No: todo ocurre en tu navegador, no se envía nada por Internet. Las ROM generadas son para tu uso personal: por favor, no las distribuyas.</p>'
+  - q: 'Ha salido una nueva versión: ¿qué hago?'
+    a: '<p>Recarga esta página (Ctrl+F5) y vuelve a construir el juego con tu romset: no hay nada que conservar de la versión anterior.</p>'
 ja:
   lang_name: 日本語
   language: 言語
@@ -409,13 +617,11 @@ ja:
   url_about: /jp/about/
   feed: /feed/jp.xml
   rss: 開発日誌のRSSフィード
-  itch_link: itch.ioのゲーム一覧
   total_visits: 累計訪問数
   views: 閲覧
   downloads: "ダウンロード"
   to_top: "ページの先頭へ"
   read_time: 分で読めます
-  itch_post: itch.ioの元記事
   all_posts: "← 記事一覧へ"
   all_games: "← ゲーム一覧へ"
   platform: 機種
@@ -425,7 +631,6 @@ ja:
   post_one: 件の開発日誌
   post_many: 件の開発日誌
   last_on: 最新：
-  download_itch: itch.ioでダウンロード
   screenshots: スクリーンショット
   screenshot: スクリーンショット
   of: ／
@@ -486,5 +691,60 @@ ja:
       step_gfx: "グラフィックとプログラムを変換しています…"
       step_rec: "MAMEでサウンドを録音してエンコードしています：%s / %s…"
       v1_diff: "サウンドが基準バージョンとわずかに異なりますが、プレイには問題ありません。"
+      copy_report: 📋 エラーレポートをコピー
+      copied: レポートをコピーしました。ページ下のコメント欄に貼り付けてください。ありがとうございます！
+      copy_fail: コピーできませんでした。下のテキストを選択してコピーしてください。
   comments_title: テスターからのフィードバック
   comments_intro: "バグ、処理落ち、アーケード版との違いなど：お使いの機材（AES/MVS本体、NeoSD、Darksoft、BackBit、MiSTer、MAME）と、ゲーム内の場所を書いてください。コメントには（無料の）GitHubアカウントが必要です。日本語・英語・フランス語のメッセージを歓迎します。"
+  filter_label: ゲームを絞り込む
+  filter_all: すべて
+  filter_available: 公開中
+  filter_dev: 開発中
+  filter_all_platforms: すべての機種
+  filter_none: 条件に合うゲームはありません。
+  badge_available: 公開中
+  badge_test: テスト版
+  badge_dev: 開発中
+  badge_new: NEW
+  versions_title: バージョン履歴
+  versions_current: 最新
+  follow_title: 新バージョンをチェック
+  follow_text: 開発ブログのRSSフィードを購読すると、新しいバージョンが出るたびにお知らせが届きます。
+  follow_discord: Discordでも：
+  compat:
+    title: 対応状況
+    systems:
+    - key: neosd
+      name: NeoSD (.neo)
+    - key: mister
+      name: MiSTer (.neo)
+    - key: darksoft
+      name: Darksoft
+    - key: backbit
+      name: BackBit Platinum MVS
+    - key: mame
+      name: MAME
+    - key: aes
+      name: AES本体（家庭用モード）
+    ok: ✅ 動作確認済み
+    test: 🟡 未確認
+    'no': ❌ 非対応
+    note: 「未確認」：ファイルは作成されますが、この機材での報告はまだありません。動いた（動かなかった）ら、コメントで教えてください！
+  faq_title: よくある質問
+  faq_rs:
+    q: どのromsetが必要？MAMEのバージョンは？
+    a: <p>オリジナル版のMAME用romset（<code>%s</code>）が必要です。ファイルは名前またはCRCで識別されるので、必要なファイルが入っていれば split／merged／non-merged のどれでも、MAMEのバージョンを問わず使えます。展開済みのファイルやそのフォルダを選んでもかまいません。</p>
+  faq_cd:
+    q: どのCDが必要？
+    a: <p>オリジナルCDのRedumpダンプ（<code>.cue</code>ファイルとすべての<code>.bin</code>ファイル）が必要です。まとめて選ぶか、フォルダごと選んでください。</p>
+  faq:
+  - q: 「見つかりません」や「CRC …（正しくは …）」と出たら？
+    a: <p><strong>見つかりません</strong>：必要なファイルが選択に含まれていません。指定されたファイルをすべて選んだか確認してください（指定がある場合はBIOSの<code>neogeo.zip</code>も）。</p><p><strong>CRCが違う</strong>：ファイルのバージョンが違います（別の地域版、別のダンプ、または壊れたファイル）。このページに書かれたバージョンそのものが必要です。ファイル名は関係ありません。</p>
+  - q: 作ったファイルはどこに置けばいい？
+    a: <ul><li><strong>NeoSD</strong>：<code>.neo</code>ファイルをカートリッジのSDカードにコピーします。</li><li><strong>MiSTer</strong>：<code>.neo</code>をSDカードの<code>games/NeoGeo/</code>にコピーし、ネオジオコアのメニューから読み込みます。</li><li><strong>Darksoft</strong>：zipを展開し、ゲームのフォルダをほかのゲームと同じようにSDカードにコピーします。</li><li><strong>BackBit Platinum MVS</strong>：zipを展開し、ゲームのフォルダをSDカードにコピーします。</li><li><strong>MAME</strong>：zipを<code>roms</code>フォルダに展開します。ゲームのフォルダに<code>neogeo.xml</code>がある場合は、その<code>&lt;software&gt;</code>ブロックをMAMEの<code>hash/neogeo.xml</code>の末尾（<code>&lt;/softwarelist&gt;</code>の直前）にコピーし、<code>mame neogeo</code>に続けてフォルダ名を指定して起動します。ない場合は、同じ名前のオリジナルromsetを置き換えるフォルダなので、オリジナルのコピーを残しておいてください。</li></ul>
+  - q: 作成に失敗する・止まってしまう
+    a: <p>パソコンの最新ブラウザ（Chrome、Edge、Firefox）を使ってください。スマートフォンやタブレットではメモリが足りないことがよくあります。ほかのタブを閉じてもう一度試してください。効果音の録音ではMAMEを同時に複数動かすため、空きメモリが約1GB必要です。それでもエラーが出る場合は<strong>エラーレポートをコピー</strong>をクリックし、このページ下のコメント欄に貼り付けてください。</p>
+  - q: ファイルはどこかに送信される？
+    a: <p>いいえ。すべてブラウザ内で処理され、インターネットには何も送信されません。作成したROMは個人で楽しむためのものです。配布はご遠慮ください。</p>
+  - q: 新しいバージョンが出たら？
+    a: <p>このページを再読み込み（Ctrl+F5）して、お手持ちのromsetからもう一度作成してください。古いバージョンから引き継ぐものはありません。</p>

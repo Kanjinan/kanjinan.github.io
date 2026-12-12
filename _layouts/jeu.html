@@ -17,10 +17,8 @@ layout: default
   <p class="stats-row">
     <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span> {{ t.views }}</span>
     {% if page.outil_version %}<span class="vues" data-gc-path="outil-web-{{ page.slug }}|outil-{{ page.slug }}" hidden>⬇ <span class="n"></span> {{ t.downloads }}</span>{% endif %}
-    {% if page.itch %}<span class="vues" data-gc-path="telechargement-{{ page.slug }}" hidden>⬇ <span class="n"></span> {{ t.download_clicks }}</span>{% endif %}
     {% if billets.size > 0 %}<span>📝 {{ billets.size }} {% if billets.size > 1 %}{{ t.post_many }}{% else %}{{ t.post_one }}{% endif %} · {{ t.last_on }} {{ billets.first.date | date: t.date_format }}</span>{% endif %}
   </p>
-  {% if page.itch %}<p><a class="button" href="{{ page.itch }}" data-goatcounter-click="telechargement-{{ page.slug }}" data-goatcounter-title="Téléchargement {{ page.titre }}">{{ t.download_itch }}</a></p>{% endif %}
   </div>
   <img class="jeu-cover" src="{{ page.cover | relative_url }}" alt="{{ page.titre }}">
   </header>
@@ -45,7 +43,11 @@ layout: default
   </div>
   {% endif %}
 
+  {% include compat.html %}
+
   {% if page.outil or page.outil_web or page.outil_web_engine %}{% include outil.html %}{% endif %}
+
+  {% include suivre.html %}
 
   {% if page.commentaires %}{% include commentaires.html %}{% endif %}
 

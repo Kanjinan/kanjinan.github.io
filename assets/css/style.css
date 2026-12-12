@@ -211,3 +211,32 @@ dialog.lightbox.seule .lb-prev, dialog.lightbox.seule .lb-next { display: none; 
 .to-top { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-text); font-size: 1.4rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .to-top[hidden] { display: none; }
 .to-top:hover { filter: brightness(1.1); }
+
+/* Cartes : badges et filtres (grille-jeux.html) */
+.card[hidden] { display: none; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
+.badge { font-size: .72rem; font-weight: 700; line-height: 1.6; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.badge.ok { background: #1f883d; color: #fff; border-color: transparent; }
+.badge.test { background: #9a6700; color: #fff; border-color: transparent; }
+.badge.new { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 20px; }
+.filtres button { font: inherit; font-size: .9rem; font-weight: 600; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.filtres button:hover { border-color: var(--accent); }
+.filtres button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.filtres-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+
+/* Fiche : compatibilité, FAQ et historique du constructeur, encadré « suivre », rapport d'erreur */
+.compat { max-width: 760px; }
+.compat-table th { text-align: left; font-weight: 600; font-size: .95rem; text-transform: none; letter-spacing: 0; color: var(--text); }
+.compat-table td { white-space: nowrap; }
+.faq { margin-top: 24px; }
+.faq details, details.historique { border-top: 1px solid var(--line); padding: 8px 0; }
+.faq summary, details.historique summary { cursor: pointer; font-weight: 600; }
+.faq details > :not(summary) { margin: 8px 0 4px; }
+.faq ul { padding-left: 20px; }
+details.historique { margin-top: 16px; }
+details.historique ul { padding-left: 20px; }
+details.historique li { margin: 10px 0; }
+.suivre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 32px 0; padding: 14px 18px; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.suivre .button { padding: 4px 16px; }
+.wb-report textarea { width: 100%; margin-top: 8px; font: .8rem/1.4 monospace; }

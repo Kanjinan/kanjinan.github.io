@@ -26,7 +26,7 @@ async function softlist(P, files) {
       `crc="${rw.hex8(rw.crc32(d))}" sha1="${await rw.sha1(d)}" />`;
   };
   const area = (attrs, roms) => [`${T.repeat(3)}<dataarea ${attrs}>`, ...roms, `${T.repeat(3)}</dataarea>`];
-  const pSize = files.p1.length + files.p2.length;
+  const pSize = files.p1.length + (files.p2 ? files.p2.length : 0);   // MAME : P1 seule ; BackBit : p1 + p2
   return [
     '<softwarelist name="neogeo" description="SNK Neo-Geo cartridges">',
     `${T}<software name="${GAME}">`,
@@ -37,7 +37,7 @@ async function softlist(P, files) {
     `${T.repeat(2)}<sharedfeat name="compatibility" value="MVS,AES" />`,
     `${T.repeat(2)}<part name="cart" interface="neo_cart">`,
     ...area(`name="maincpu" width="16" endianness="big" size="0x${h6(pSize)}"`,
-      [await rom("p1", 0, "load16_word_swap"), await rom("p2", files.p1.length, "load16_word_swap")]),
+      [await rom("p1", 0, "load16_word_swap"), ...(files.p2 ? [await rom("p2", files.p1.length, "load16_word_swap")] : [])]),
     ...area('name="fixed" size="0x040000"', [await rom("s1", 0)]),
     ...area('name="audiocpu" size="0x020000"', [await rom("m1", 0)]),
     ...area(`name="ymsnd:adpcma" size="0x${h6(files.v1.length)}"`, [await rom("v1", 0)]),
@@ -183,6 +183,8 @@ export async function buildPort(files, ctx, P) {
   for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
   if (bb.p2) out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(P, bb)) });
   for (const k of ["p1", "s1", "m1", "v1", "c1", "c2"]) out.push({ path: `mame/${GAME}/${GAME}-${k}.${k}`, data: all[k] });
+  // entree de la liste logicielle neogeo de MAME (a ajouter dans hash/neogeo.xml, cf. FAQ de la fiche)
+  out.push({ path: `mame/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(P, all)) });
   return [
     { name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
     ...rw.zipsBySystem(out, `${P.zipTitle} ${man.version}`),

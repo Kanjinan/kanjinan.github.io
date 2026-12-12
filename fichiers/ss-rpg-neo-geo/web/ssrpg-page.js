@@ -1,6 +1,7 @@
 // Constructeur dans le navigateur : interface de la fiche du jeu.
 // Tout se passe sur l'ordinateur du joueur ; rien n'est envoye sur Internet.
 import * as core from "./ssrpg-core.js";
+import { addReport } from "../../web/report.js";
 
 const box = document.getElementById("webbuild");
 const T = JSON.parse(box.dataset.t);                  // textes traduits (_data/i18n.yml)
@@ -59,6 +60,7 @@ go.addEventListener("click", () => {
   build().catch((err) => {
     say(T.error + " " + (err.userMsg || String(err.message || err)), "err");
     console.error(err);
+    addReport(box, T, chosen, err);
   }).finally(() => { go.disabled = input.disabled = false; bar.hidden = true; });
 });
 

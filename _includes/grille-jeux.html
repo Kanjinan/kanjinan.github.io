@@ -1,14 +1,34 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
+{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible (ou version
+de test avant la 1.0), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
+{% if include.filtres %}
+<div class="filtres" role="group" aria-label="{{ t.filter_label }}">
+  <button type="button" data-f="etat" data-v="all" aria-pressed="true">{{ t.filter_all }}</button>
+  <button type="button" data-f="etat" data-v="dispo" aria-pressed="false">{{ t.filter_available }}</button>
+  <button type="button" data-f="etat" data-v="dev" aria-pressed="false">{{ t.filter_dev }}</button>
+  <span class="filtres-sep" aria-hidden="true"></span>
+  <button type="button" data-f="plat" data-v="all" aria-pressed="true">{{ t.filter_all_platforms }}</button>
+  <button type="button" data-f="plat" data-v="neogeo" aria-pressed="false">Neo Geo</button>
+  <button type="button" data-f="plat" data-v="md" aria-pressed="false">Mega Drive</button>
+</div>
+<p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
+{% endif %}
 <div class="grid">
   {% for j in liste %}
   {% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
   {% assign versions = site.jeux | where: "slug", j.slug | map: "url" | join: "|" %}
-  <div class="card">
+  {% assign hist = site.data.versions[j.slug] %}
+  {% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
+  {% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
+  {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
+  <div class="card" data-etat="{% if j.outil_version %}dispo{% else %}dev{% endif %}" data-plat="{{ plat }}" data-maj="{{ maj }}">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">
       <span class="card-platform">{{ j.plateforme }}</span>
       <a class="card-link" href="{{ j.url | relative_url }}"><strong>{{ j.titre }}</strong></a>
+      <span class="badges">{% if j.outil_version %}{% if j.outil_version < "1" %}<span class="badge test">{{ t.badge_test }} · v{{ j.outil_version }}</span>{% else %}<span class="badge ok">{{ t.badge_available }} · v{{ j.outil_version }}</span>{% endif %}{% else %}<span class="badge dev">{{ t.badge_dev }}</span>{% endif %}<span class="badge new" hidden>{{ t.badge_new }}</span></span>
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
@@ -19,3 +39,29 @@
   </div>
   {% endfor %}
 </div>
+<script>
+(function () {
+  // Badge « Nouveau » : dernière version ou dernier billet de moins de 14 jours
+  var lim = Date.now() - 14 * 864e5;
+  document.querySelectorAll('.card[data-maj]').forEach(function (c) {
+    var d = Date.parse(c.dataset.maj);
+    if (d && d >= lim) c.querySelector('.badge.new').hidden = false;
+  });
+  var bar = document.querySelector('.filtres');
+  if (!bar) return;
+  var choix = { etat: 'all', plat: 'all' };
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-f]');
+    if (!b) return;
+    choix[b.dataset.f] = b.dataset.v;
+    bar.querySelectorAll('button[data-f="' + b.dataset.f + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var n = 0;
+    document.querySelectorAll('.grid .card').forEach(function (c) {
+      var ok = (choix.etat === 'all' || c.dataset.etat === choix.etat) && (choix.plat === 'all' || c.dataset.plat === choix.plat);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    document.querySelector('.filtres-vide').hidden = n > 0;
+  });
+})();
+</script>

@@ -1,0 +1,59 @@
+# Compatibilité des portages par système (tableau affiché sur la fiche, _includes/compat.html).
+# ok = fonctionne (testé) ; test = fichier fourni, pas encore de retour ; no = non disponible.
+# aes = mode console AES (le mode MVS est toujours géré).
+daimakaimura-neo-geo:
+  neosd: ok
+  mister: test
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: ok
+in-the-hunt-neo-geo:
+  neosd: test
+  mister: test
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: test
+legend-of-hero-tonma-neo-geo:
+  neosd: test
+  mister: test
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: test
+metal-slug-enhanced:
+  neosd: ok
+  mister: ok
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: ok
+the-punisher-neo-geo:
+  neosd: test
+  mister: ok
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: "no"
+un-squadron-neo-geo:
+  neosd: test
+  mister: ok
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: ok
+willow-neo-geo:
+  neosd: test
+  mister: test
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: "no"
+ss-rpg-neo-geo:
+  neosd: ok
+  mister: ok
+  darksoft: "no"
+  backbit: "no"
+  mame: "no"
+  aes: test

@@ -3,7 +3,7 @@
   <h2>🛠️ {{ t.tool_title }}</h2>
   <p>{% if page.outil_p1 %}{{ page.outil_p1 }}{% else %}{{ t.tool_p1 | replace: "%s", page.outil_romset }}{% endif %}</p>
 {% if page.outil_web or page.outil_web_engine %}
-  <div id="webbuild" class="webbuild" data-manifest="{{ page.outil_web_manifest }}"{% if page.outil_web_engine %} data-engine="{{ page.outil_web_engine | relative_url }}"{% endif %} data-slug="{{ page.slug }}" data-t="{{ t.wb.js | jsonify | escape }}">
+  <div id="webbuild" class="webbuild" data-manifest="{{ page.outil_web_manifest }}"{% if page.outil_web_engine %} data-engine="{{ page.outil_web_engine | relative_url }}"{% endif %} data-slug="{{ page.slug }}" data-version="{{ page.outil_version }}" data-titre="{{ page.titre | escape }}" data-t="{{ t.wb.js | jsonify | escape }}">
     <h3>⚡ {{ t.wb.title }}</h3>
     {% if page.outil_web_engine %}{% assign wb_romset = page.outil_web_romset | default: page.outil_romset %}<p>{{ t.wb.p_romset | replace: "%s", wb_romset }}</p>
     <label class="wb-drop"><input type="file" multiple accept="{{ page.outil_web_accept | default: '.zip' }}"><span>📂 {{ t.wb.drop_romset | replace: "%s", wb_romset }}</span><span class="wb-files meta"></span></label>
@@ -15,6 +15,15 @@
     <p class="wb-result"></p>
     {% if page.outil_web_sources %}<p class="meta"><a href="{{ page.outil_web_sources | relative_url }}">{{ t.wb.sources }}</a></p>{% endif %}
   </div>
+  <div class="faq">
+    <h3>❓ {{ t.faq_title }}</h3>
+    {% assign rs = page.outil_web_romset | default: page.outil_romset %}
+    {% if page.outil_web_engine %}{% assign f1 = t.faq_rs %}{% else %}{% assign f1 = t.faq_cd %}{% endif %}
+    <details><summary>{{ f1.q }}</summary>{{ f1.a | replace: "%s", rs }}</details>
+    {% for f in t.faq %}<details><summary>{{ f.q }}</summary>{{ f.a }}</details>
+    {% endfor %}
+  </div>
+  {% include versions.html %}
   <script type="module" src="{% if page.outil_web_engine %}{{ '/fichiers/web/ui.js' | relative_url }}{% else %}{{ page.outil_web | relative_url }}{% endif %}"></script>
 {% endif %}
 {% if page.outil %}

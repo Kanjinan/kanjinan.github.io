@@ -2,6 +2,8 @@
 // Le moteur du jeu (data-engine) exporte build(files, ctx) -> [{name, blob, label}].
 // Tout se passe sur l'ordinateur du joueur ; rien n'est envoye sur Internet.
 
+import { addReport } from "./report.js";
+
 const box = document.getElementById("webbuild");
 const T = JSON.parse(box.dataset.t);
 const $ = (s) => box.querySelector(s);
@@ -78,6 +80,7 @@ go.addEventListener("click", async () => {
   } catch (err) {
     say(T.error + " " + (err instanceof UserError ? err.message : String(err.message || err)), "err");
     console.error(err);
+    addReport(box, T, chosen, err);
   } finally {
     go.disabled = input.disabled = false;
     bar.hidden = true;

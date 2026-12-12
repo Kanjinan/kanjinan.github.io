@@ -1,7 +1,6 @@
 title: NicoKlem
 description: Homebrews et portages de fan pour Neo Geo et Mega Drive, avec le journal de développement.
 lang: fr
-itch: https://nicoklem.itch.io
 # Le dépôt s'appelle "kanjinan.github.io" : baseurl reste vide.
 baseurl: ""
 url: "https://kanjinan.github.io"

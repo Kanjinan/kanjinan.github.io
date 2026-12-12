@@ -1,0 +1,13 @@
+{% comment %}Historique des versions d'un portage (données : _data/versions.yml), replié.{% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+{% assign vs = site.data.versions[page.slug] %}
+{% if vs %}
+<details class="historique">
+  <summary>📜 {{ t.versions_title }} ({{ vs.size }})</summary>
+  <ul>
+  {% for x in vs %}
+    <li><strong>v{{ x.v }}</strong>{% if x.date != "" %} <span class="meta">· {{ x.date | date: t.date_format }}</span>{% endif %}{% if forloop.first %} <span class="badge ok">{{ t.versions_current }}</span>{% endif %}<br>{{ x[page.lang] | default: x.en }}</li>
+  {% endfor %}
+  </ul>
+</details>
+{% endif %}
