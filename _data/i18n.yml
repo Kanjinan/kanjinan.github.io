@@ -138,6 +138,9 @@ fr:
   faq_cd:
     q: Quel CD faut-il ?
     a: '<p>Il faut le dump Redump du CD d''origine : le fichier <code>.cue</code> et tous ses <code>.bin</code>. Sélectionnez-les ensemble, ou leur dossier.</p>'
+  faq_old:
+    q: 'Mon romset vient d''une ancienne version de MAME : ça marche ?'
+    a: '<p>En général, oui : seuls les fichiers dont la construction a besoin sont vérifiés. Les versions récentes de MAME ont parfois ajouté aux romsets des fichiers de puces PAL (par exemple pour <em>In The Hunt</em> depuis MAME 0.253). S''ils manquent, le constructeur les remplace par des fichiers vides, car ils ne servent pas ici, et l''indique par une simple ligne d''information.</p><p>Si un fichier est signalé « absent » ou avec un autre CRC, c''est qu''un fichier utile a été corrigé ou renommé depuis votre version : prenez alors un romset d''une version récente de MAME.</p>'
   faq:
   - q: '« absent » ou « CRC …, attendu … » : que faire ?'
     a: '<p><strong>absent</strong> : un fichier attendu n''est pas dans votre sélection. Vérifiez que vous avez choisi tous les fichiers demandés (par exemple le BIOS <code>neogeo.zip</code> quand il est indiqué).</p><p><strong>CRC différent</strong> : votre fichier n''est pas la bonne version (autre région, autre dump ou fichier abîmé). Il faut exactement la version indiquée sur cette page ; le nom du fichier, lui, n''a pas d''importance.</p>'
@@ -289,6 +292,9 @@ en:
   faq_cd:
     q: Which CD do I need?
     a: '<p>You need the Redump dump of the original CD: the <code>.cue</code> file and all its <code>.bin</code> files. Select them together, or their folder.</p>'
+  faq_old:
+    q: 'My romset comes from an old MAME version: will it work?'
+    a: '<p>Usually, yes: only the files the build needs are checked. Recent MAME versions have sometimes added PAL chip files to romsets (for example <em>In The Hunt</em> since MAME 0.253). If they are missing, the builder replaces them with blank files, since they are not used here, and just shows an information line.</p><p>If a file is reported as "missing" or with a different CRC, a needed file has been fixed or renamed since your version: use a romset from a recent MAME version.</p>'
   faq:
   - q: '"missing" or "CRC …, expected …": what should I do?'
     a: '<p><strong>missing</strong>: an expected file is not in your selection. Check that you chose every file asked for (for example the <code>neogeo.zip</code> BIOS when it is mentioned).</p><p><strong>Different CRC</strong>: your file is not the right version (another region, another dump or a damaged file). You need exactly the version given on this page; the file name does not matter.</p>'
@@ -440,6 +446,9 @@ de:
   faq_cd:
     q: Welche CD brauche ich?
     a: '<p>Du brauchst den Redump-Dump der Original-CD: die <code>.cue</code>-Datei und alle zugehörigen <code>.bin</code>-Dateien. Wähle sie zusammen aus, oder ihren Ordner.</p>'
+  faq_old:
+    q: 'Mein Romset stammt von einer alten MAME-Version: Funktioniert das?'
+    a: '<p>Meistens ja: Geprüft werden nur die Dateien, die für den Bau gebraucht werden. Neuere MAME-Versionen haben den Romsets manchmal Dateien von PAL-Chips hinzugefügt (zum Beispiel bei <em>In The Hunt</em> seit MAME 0.253). Fehlen sie, ersetzt der Builder sie durch leere Dateien, da sie hier nicht gebraucht werden, und zeigt nur eine Hinweiszeile an.</p><p>Wird eine Datei als „fehlt“ oder mit anderer CRC gemeldet, wurde eine benötigte Datei seit deiner Version korrigiert oder umbenannt: Nimm dann ein Romset einer aktuellen MAME-Version.</p>'
   faq:
   - q: '„fehlt“ oder „CRC …, erwartet …“: Was tun?'
     a: '<p><strong>fehlt</strong>: Eine erwartete Datei ist nicht in deiner Auswahl. Prüfe, ob du alle verlangten Dateien gewählt hast (zum Beispiel das BIOS <code>neogeo.zip</code>, wenn es angegeben ist).</p><p><strong>Andere CRC</strong>: Deine Datei ist nicht die richtige Version (andere Region, anderer Dump oder beschädigte Datei). Es muss genau die auf dieser Seite angegebene Version sein; der Dateiname spielt keine Rolle.</p>'
@@ -591,6 +600,9 @@ es:
   faq_cd:
     q: ¿Qué CD necesito?
     a: '<p>Necesitas el volcado Redump del CD original: el archivo <code>.cue</code> y todos sus <code>.bin</code>. Selecciónalos juntos, o su carpeta.</p>'
+  faq_old:
+    q: 'Mi romset es de una versión antigua de MAME: ¿funciona?'
+    a: '<p>En general, sí: solo se comprueban los archivos que necesita la construcción. Las versiones recientes de MAME a veces han añadido a los romsets archivos de chips PAL (por ejemplo en <em>In The Hunt</em> desde MAME 0.253). Si faltan, el constructor los sustituye por archivos vacíos, porque aquí no se usan, y solo muestra una línea informativa.</p><p>Si un archivo aparece como «falta» o con otro CRC, es que un archivo necesario se ha corregido o renombrado desde tu versión: usa entonces un romset de una versión reciente de MAME.</p>'
   faq:
   - q: '«falta» o «CRC …, se esperaba …»: ¿qué hago?'
     a: '<p><strong>falta</strong>: falta en tu selección un archivo esperado. Comprueba que has elegido todos los archivos pedidos (por ejemplo la BIOS <code>neogeo.zip</code> cuando se indica).</p><p><strong>CRC distinto</strong>: tu archivo no es la versión correcta (otra región, otro volcado o un archivo dañado). Hace falta exactamente la versión indicada en esta página; el nombre del archivo da igual.</p>'
@@ -742,6 +754,9 @@ ja:
   faq_cd:
     q: どのCDが必要？
     a: <p>オリジナルCDのRedumpダンプ（<code>.cue</code>ファイルとすべての<code>.bin</code>ファイル）が必要です。まとめて選ぶか、フォルダごと選んでください。</p>
+  faq_old:
+    q: '古いバージョンのMAMEのromsetでも使える？'
+    a: '<p>たいていは使えます。チェックされるのは作成に必要なファイルだけです。新しいMAMEでは、romsetにPALチップのファイルが追加されたことがあります（たとえば<em>In The Hunt</em>はMAME 0.253から）。これらが無い場合、ここでは使わないので空のファイルで代用し、お知らせの行を表示するだけです。</p><p>ファイルが「見つかりません」やCRC違いと表示される場合は、必要なファイルがその後修正・改名されています。新しいMAMEのromsetを使ってください。</p>'
   faq:
   - q: 「見つかりません」や「CRC …（正しくは …）」と出たら？
     a: <p><strong>見つかりません</strong>：必要なファイルが選択に含まれていません。指定されたファイルをすべて選んだか確認してください（指定がある場合はBIOSの<code>neogeo.zip</code>も）。</p><p><strong>CRCが違う</strong>：ファイルのバージョンが違います（別の地域版、別のダンプ、または壊れたファイル）。このページに書かれたバージョンそのものが必要です。ファイル名は関係ありません。</p>

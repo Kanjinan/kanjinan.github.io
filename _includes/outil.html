@@ -20,6 +20,7 @@
     {% assign rs = page.outil_web_romset | default: page.outil_romset %}
     {% if page.outil_web_engine %}{% assign f1 = t.faq_rs %}{% else %}{% assign f1 = t.faq_cd %}{% endif %}
     <details><summary>{{ f1.q }}</summary>{{ f1.a | replace: "%s", rs }}</details>
+    {% if page.outil_web_engine %}<details><summary>{{ t.faq_old.q }}</summary>{{ t.faq_old.a }}</details>{% endif %}
     {% for f in t.faq %}<details><summary>{{ f.q }}</summary>{{ f.a }}</details>
     {% endfor %}
   </div>
