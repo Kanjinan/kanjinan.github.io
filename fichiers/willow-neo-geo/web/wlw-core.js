@@ -9,7 +9,7 @@ export const accept = ".zip";
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "wlw-0.1.json", game: "willowneo", set: "willow", env: "SND",
+    base: import.meta.url, manifest: "wlw-1.0.json", game: "willowneo", set: "willow", env: "SND",
     label: "Willow (MAME willow, World)", neoTitle: "Willow", neoName: "Willow.neo",
     zipTitle: "Willow NEO", description: "Willow (Neo Geo port)", ngh: 0x0780, loadProgram,
     encoder: new URL("./wlw-sound.js", import.meta.url).href,

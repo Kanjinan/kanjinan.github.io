@@ -1,5 +1,5 @@
 {
- "version": "0.1",
+ "version": "1.0",
  "romset": {
   "wle_30.11f": "15372aa2",
   "wle_35.11h": "2e64623b",
@@ -1030,7 +1030,7 @@
   ]
  ],
  "sha1": {
-  "p1": "13c614b4291c2cc82abcfc137c0fa321d57bcbf8",
+  "p1": "a2a0030fb4986d12b08a77ece04ebfc25c2c6624",
   "c1": "4bad17c13808b3402c68eda9d188a32a659e28e4",
   "c2": "b5628d0cf52083e9aceed2918fa6a8a7befee90a",
   "s1": "50179c822fd5dd4c14ac32930f807c066fc4aaae",
