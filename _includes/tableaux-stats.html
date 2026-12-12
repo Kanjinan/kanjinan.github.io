@@ -11,7 +11,7 @@
 <h2>{{ include.l_top_games }}</h2>
 <div class="table-wrap">
 <table data-sort class="t-jeux">
-  <thead><tr><th>{{ include.l_game }}</th><th>{{ t.platform }}</th><th class="num">{{ t.views }}</th><th class="num">{{ t.download_clicks }}</th><th class="num">{{ include.l_posts_short }}</th></tr></thead>
+  <thead><tr><th>{{ include.l_game }}</th><th>{{ t.platform }}</th><th class="num">{{ t.views }}</th><th class="num">{{ t.downloads | capitalize }}</th><th class="num">{{ include.l_posts_short }}</th></tr></thead>
   <tbody>
   {% for j in jeux_l %}
     {% assign billets_jeu = posts_l | where: "jeu", j.slug %}
@@ -20,7 +20,7 @@
       <td><a href="{{ j.url | relative_url }}">{{ j.titre }}</a></td>
       <td>{{ j.plateforme }}</td>
       <td class="num" data-label="{{ t.views }}" data-gc-path="{{ versions }}">…</td>
-      <td class="num" data-label="{{ t.download_clicks }}">{% if j.itch %}<span data-gc-path="telechargement-{{ j.slug }}">…</span>{% else %}–{% endif %}</td>
+      <td class="num" data-label="{{ t.downloads | capitalize }}">{% if j.outil_version %}<span data-gc-path="outil-web-{{ j.slug }}|outil-{{ j.slug }}">…</span>{% else %}–{% endif %}</td>
       <td class="num" data-label="{{ include.l_posts_short }}">{{ billets_jeu.size }}</td>
     </tr>
   {% endfor %}

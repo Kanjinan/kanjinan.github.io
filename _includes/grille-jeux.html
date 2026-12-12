@@ -12,7 +12,7 @@
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
-        {% include like.html slug=j.slug %}
+        {% if j.outil_version %}<span class="vues" data-gc-path="outil-web-{{ j.slug }}|outil-{{ j.slug }}" hidden title="{{ t.downloads }}">⬇ <span class="n"></span></span>{% endif %}
         {% if billets_jeu.size > 0 %}<span>📝 {{ t.devlog_of }} {{ billets_jeu.first.date | date: t.date_format }}</span>{% endif %}
       </span>
     </div>
