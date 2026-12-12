@@ -3,21 +3,21 @@
 # aes = mode console AES (le mode MVS est toujours géré).
 daimakaimura-neo-geo:
   neosd: ok
-  mister: test
+  mister: ok
   darksoft: test
   backbit: test
   mame: ok
   aes: ok
 in-the-hunt-neo-geo:
   neosd: test
-  mister: test
+  mister: ok
   darksoft: test
   backbit: test
   mame: ok
   aes: test
 legend-of-hero-tonma-neo-geo:
   neosd: test
-  mister: test
+  mister: ok
   darksoft: test
   backbit: test
   mame: ok
@@ -45,7 +45,7 @@ un-squadron-neo-geo:
   aes: ok
 willow-neo-geo:
   neosd: test
-  mister: test
+  mister: ok
   darksoft: test
   backbit: test
   mame: ok
