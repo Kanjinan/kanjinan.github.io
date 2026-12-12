@@ -1,7 +1,6 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
-{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible (ou version
-de test avant la 1.0), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible, sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 <div class="filtres" role="group" aria-label="{{ t.filter_label }}">
@@ -28,7 +27,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
     <div class="card-body">
       <span class="card-platform">{{ j.plateforme }}</span>
       <a class="card-link" href="{{ j.url | relative_url }}"><strong>{{ j.titre }}</strong></a>
-      <span class="badges">{% if j.outil_version %}{% if j.outil_version < "1" %}<span class="badge test">{{ t.badge_test }} · v{{ j.outil_version }}</span>{% else %}<span class="badge ok">{{ t.badge_available }} · v{{ j.outil_version }}</span>{% endif %}{% else %}<span class="badge dev">{{ t.badge_dev }}</span>{% endif %}<span class="badge new" hidden>{{ t.badge_new }}</span></span>
+      <span class="badges">{% if j.outil_version %}<span class="badge ok">{{ t.badge_available }} · v{{ j.outil_version }}</span>{% else %}<span class="badge dev">{{ t.badge_dev }}</span>{% endif %}<span class="badge new" hidden>{{ t.badge_new }}</span></span>
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
