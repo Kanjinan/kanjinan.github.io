@@ -82,6 +82,13 @@ metal-slug-enhanced:
     es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español)."
     ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。"
 the-punisher-neo-geo:
+  - v: "0.4"
+    date: "2026-12-12"
+    fr: "Choix du personnage (Punisher ou Nick Fury) sur l'écran PRESS START, même en jouant seul ; à deux, le second joueur prend l'autre."
+    en: "Character choice (Punisher or Nick Fury) on the PRESS START screen, even in single-player; with two players, the second one takes the other."
+    de: "Wahl der Figur (Punisher oder Nick Fury) auf dem PRESS-START-Bildschirm, auch im Einzelspiel; zu zweit nimmt der zweite Spieler die andere."
+    es: "Elección del personaje (Punisher o Nick Fury) en la pantalla PRESS START, incluso jugando solo; a dos jugadores, el segundo toma el otro."
+    ja: "1人プレイでもPRESS START画面でキャラクター（パニッシャー／ニック・フューリー）を選択可能に。2人プレイでは2人目がもう一方を使用。"
   - v: "0.3"
     date: "2026-12-11"
     fr: "Tout le son dans une seule ROM de 16 Mo : versions Darksoft et BackBit."

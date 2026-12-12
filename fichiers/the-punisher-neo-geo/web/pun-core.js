@@ -62,7 +62,7 @@ ${files.v2 ? `\t\t\t<dataarea name="ymsnd:adpcmb" size="${meta["v2.v2"][0]}">
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "pun-0.3.json", game: GAME, set: "punisher",
+    base: import.meta.url, manifest: "pun-0.4.json", game: GAME, set: "punisher",
     label: "The Punisher (MAME punisher, World) + qsound.zip", neoTitle: "The Punisher", neoName: "The Punisher.neo",
     zipTitle: "The Punisher NEO", description: "The Punisher (Neo Geo port)",
     ngh: (p1) => (p1[0x109] << 8) | p1[0x108],
