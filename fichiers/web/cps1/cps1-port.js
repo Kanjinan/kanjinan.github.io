@@ -137,9 +137,20 @@ export async function buildPort(files, ctx, P) {
     for (const [n, c] of bad) ctx.say(c ? fmt(T.rs_crc, n, c, wanted[n]) : fmt(T.rs_missing, n), "err");
     ctx.fail(fmt(T.rs_bad, P.label));
   }
+  // Fichiers que MAME 0.289 exige mais dont la construction ne se sert pas (PAL/PLD ajoutes
+  // aux romsets apres coup, ex. inthunt en 0.253) : absents d'un romset plus ancien, ils
+  // bloqueraient MAME ("NOT FOUND"). On les remplace par des zeros : MAME ne signale alors
+  // qu'un mauvais CRC (simple avertissement) et ces puces ne jouent aucun role dans le son.
+  const mameRoms = (await (await fetch(new URL("../mame-roms.json", import.meta.url))).json())[P.set] || {};
+  const have = new Set(entries.map((e) => e.name.toLowerCase()));
+  const haveCrc = new Set(entries.map((e) => e.crc));
+  const fill = Object.entries(mameRoms).filter(([n, [, crc]]) => !have.has(n.toLowerCase()) && !haveCrc.has(crc) && !(n in wanted));
   const zips = files.filter((f) => /\.zip$/i.test(f.name));
-  const romZip = zips.length === 1 ? new Uint8Array(await zips[0].arrayBuffer())
-    : new Uint8Array(await rw.makeZip(await Promise.all(entries.map(async (e) => ({ path: e.name, data: await e.read() })))).arrayBuffer());
+  const romZip = zips.length === 1 && !fill.length ? new Uint8Array(await zips[0].arrayBuffer())
+    : new Uint8Array(await rw.makeZip([
+      ...(await Promise.all(entries.map(async (e) => ({ path: e.name, data: await e.read() })))),
+      ...fill.map(([n, [size]]) => ({ path: n, data: new Uint8Array(size) }))]).arrayBuffer());
+  if (fill.length) ctx.say(fmt(T.rs_fill, fill.length, fill.map(([n]) => n).join(", ")));
   const prg = P.loadProgram(roms);
   if ((await rw.sha1(prg)) !== man.prg_sha1) ctx.fail(fmt(T.rs_bad, P.label));
 
