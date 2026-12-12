@@ -170,7 +170,7 @@ export async function buildPort(files, ctx, P) {
   if (P.outputs) {
     const o = await P.outputs(all, rw);
     return [{ name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
-      { name: `${P.zipTitle} ${man.version} - ${o.title}.zip`, blob: rw.makeZip(o.files), label: o.label(T) }];
+      ...rw.zipsBySystem(o.files, `${P.zipTitle} ${man.version}`)];
   }
   const out = [];
   const ds = `darksoft/${GAME}/`;
@@ -185,6 +185,6 @@ export async function buildPort(files, ctx, P) {
   for (const k of ["p1", "s1", "m1", "v1", "c1", "c2"]) out.push({ path: `mame/${GAME}/${GAME}-${k}.${k}`, data: all[k] });
   return [
     { name: P.neoName, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
-    { name: `${P.zipTitle} ${man.version} - MAME Darksoft BackBit.zip`, blob: rw.makeZip(out), label: T.other_formats },
+    ...rw.zipsBySystem(out, `${P.zipTitle} ${man.version}`),
   ];
 }

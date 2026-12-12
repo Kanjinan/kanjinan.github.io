@@ -83,12 +83,12 @@ export function build(files, ctx) {
       for (const [k, d] of Object.entries(bb)) out.push({ path: `backbit/${GAME}/${GAME}-${k}.${k}`, data: d });
       out.push({ path: `backbit/${GAME}/neogeo.xml`, data: new TextEncoder().encode(await softlist(bb, rw)) });
       // Darksoft : seulement avec une V ROM unique (0.3 : ADPCM-A et ADPCM-B dans la V1)
-      if (all.v2) return { files: out, title: "MAME BackBit", label: (T) => T.mame_bb_format || T.mame_format };
+      if (all.v2) return { files: out };
       const ds = `darksoft/${GAME}/`;
       out.push({ path: ds + "prom", data: p1 }, { path: ds + "crom0", data: rw.interleaveWords(all.c1, all.c2) },
         { path: ds + "srom", data: all.s1 }, { path: ds + "m1rom", data: all.m1 }, { path: ds + "vroma0", data: all.v1 },
         { path: ds + "fpga", data: new TextEncoder().encode("10") });
-      return { files: out, title: "MAME Darksoft BackBit", label: (T) => T.other_formats };
+      return { files: out };
     },
   };
   return buildPort(files, ctx, P);

@@ -136,6 +136,17 @@ export function makeZip(files) {
   return new Blob([...parts, ...central, end.buffer], { type: "application/zip" });
 }
 
+/** Un zip par systeme : files dont le chemin commence par darksoft/, backbit/, mame/ (dossier retire du
+ *  zip : il reste <jeu>/...). base : debut du nom des zips. -> [{name, blob, label}] dans l'ordre d'affichage */
+export function zipsBySystem(files, base) {
+  const out = [];
+  for (const [dir, label] of [["darksoft", "Darksoft"], ["backbit", "BackBit"], ["mame", "MAME"]]) {
+    const own = files.filter((f) => f.path.startsWith(dir + "/")).map((f) => ({ path: f.path.slice(dir.length + 1), data: f.data }));
+    if (own.length) out.push({ name: `${base} - ${label}.zip`, blob: makeZip(own), label: `${label} (.zip)` });
+  }
+  return out;
+}
+
 export function interleaveBytes(a, b) {
   const out = new Uint8Array(a.length * 2);
   for (let i = 0; i < a.length; i++) { out[2 * i] = a[i]; out[2 * i + 1] = b[i]; }

@@ -90,6 +90,6 @@ export async function build(files, ctx) {
   ctx.progress(3, 3);
   return [
     { name: `${NEO_NAME}.neo`, blob: new Blob(neo, { type: "application/octet-stream" }), label: "NeoSD / MiSTer (.neo)" },
-    { name: `Metal Slug Enhanced ${man.version} - MAME Darksoft BackBit.zip`, blob: rw.makeZip(out), label: T.other_formats },
+    ...rw.zipsBySystem(out, `Metal Slug Enhanced ${man.version}`),
   ];
 }

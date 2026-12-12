@@ -63,7 +63,6 @@ go.addEventListener("click", async () => {
     bar.removeAttribute("value");
     const ctx = { T, fmt, say, fail, progress: (v, max) => { bar.max = max; bar.value = v; } };
     const results = await engine.build(chosen, ctx);
-    let first = null;
     for (const r of results) {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(r.blob);
@@ -72,10 +71,8 @@ go.addEventListener("click", async () => {
       a.textContent = "⬇ " + (r.label || r.name);
       a.title = r.name;
       $(".wb-result").append(a, " ");
-      first ||= a;
     }
     say(fmt(T.done, Math.max(1, Math.round((performance.now() - t0) / 1000))), "ok");
-    first.click();
     if (window.goatcounter && window.goatcounter.count)
       window.goatcounter.count({ path: "outil-web-" + box.dataset.slug, title: "Outil web " + box.dataset.slug, event: true });
   } catch (err) {

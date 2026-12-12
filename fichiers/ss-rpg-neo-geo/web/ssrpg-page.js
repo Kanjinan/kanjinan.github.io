@@ -138,7 +138,6 @@ async function build() {
   a.textContent = "⬇ " + man.neo_name;
   $(".wb-result").append(a);
   say(fmt(T.done, Math.round((performance.now() - t0) / 1000)), "ok");
-  a.click();
   if (window.goatcounter && window.goatcounter.count)
     window.goatcounter.count({ path: "outil-web-" + box.dataset.slug, title: "Outil web " + man.version, event: true });
 }
