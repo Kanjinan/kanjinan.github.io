@@ -131,7 +131,10 @@ export async function buildPort(files, ctx, P) {
   // [1] romset
   ctx.say(fmt(T.step_rs, P.set));
   const entries = await rw.gatherRoms(files);
+  // Puces PAL/PLD connues de MAME (3e valeur = 1) : jamais exigees, voir plus bas.
+  const mameRoms = (await (await fetch(new URL("../mame-roms.json", import.meta.url))).json())[P.set] || {};
   const wanted = { ...man.romset, ...(man.romset_mame || {}), ...(P.extraRoms || {}) };
+  for (const n of Object.keys(wanted)) if (mameRoms[n.toLowerCase()]?.[2]) delete wanted[n];
   const { roms, bad } = await rw.loadRoms(entries, wanted);
   if (bad.length) {
     for (const [n, c] of bad) ctx.say(c ? fmt(T.rs_crc, n, c, wanted[n]) : fmt(T.rs_missing, n), "err");
@@ -141,10 +144,16 @@ export async function buildPort(files, ctx, P) {
   // aux romsets apres coup, ex. inthunt en 0.253) : absents d'un romset plus ancien, ils
   // bloqueraient MAME ("NOT FOUND"). On les remplace par des zeros : MAME ne signale alors
   // qu'un mauvais CRC (simple avertissement) et ces puces ne jouent aucun role dans le son.
-  const mameRoms = (await (await fetch(new URL("../mame-roms.json", import.meta.url))).json())[P.set] || {};
   const have = new Set(entries.map((e) => e.name.toLowerCase()));
   const haveCrc = new Set(entries.map((e) => e.crc));
-  const fill = Object.entries(mameRoms).filter(([n, [, crc]]) => !have.has(n.toLowerCase()) && !haveCrc.has(crc) && !(n in wanted));
+  // Seules les puces PAL/PLD (3e valeur = 1) sont remplacees ; toute autre ROM manquante (son...)
+  // est signalee absente, car MAME s'en sert vraiment.
+  const absent = Object.entries(mameRoms).filter(([n, [, crc]]) => !have.has(n.toLowerCase()) && !haveCrc.has(crc) && !(n in wanted));
+  const fill = absent.filter(([, [, , pal]]) => pal);
+  if (fill.length < absent.length) {
+    for (const [n, [, , pal]] of absent) if (!pal) ctx.say(fmt(T.rs_missing, n), "err");
+    ctx.fail(fmt(T.rs_bad, P.label));
+  }
   const zips = files.filter((f) => /\.zip$/i.test(f.name));
   const romZip = zips.length === 1 && !fill.length ? new Uint8Array(await zips[0].arrayBuffer())
     : new Uint8Array(await rw.makeZip([
