@@ -111,6 +111,13 @@ the-punisher-neo-geo:
     es: "Primera versión de prueba: todas las fases, con sonido."
     ja: "最初のテスト版：全ステージ、サウンド付き。"
 un-squadron-neo-geo:
+  - v: "1.0"
+    date: "2026-12-12"
+    fr: "Première version : le jeu de la 0.2 n'est plus une version de test."
+    en: "First release: the 0.2 game is no longer a test release."
+    de: "Erste Version: das Spiel der 0.2 ist keine Testversion mehr."
+    es: "Primera versión: el juego de la 0.2 ya no es una versión de prueba."
+    ja: "最初の公開版：0.2の内容をテスト版から正式版に。"
   - v: "0.2"
     date: "2026-11-26"
     fr: "Fin du jeu et dialogues des pilotes en français ; écran des bonus recadré pour les téléviseurs."

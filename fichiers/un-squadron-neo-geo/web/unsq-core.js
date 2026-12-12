@@ -8,7 +8,7 @@ export const accept = ".zip";
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "unsq-0.2.json", game: "unsquadneo", set: "unsquad", env: "SND",
+    base: import.meta.url, manifest: "unsq-1.0.json", game: "unsquadneo", set: "unsquad", env: "SND",
     label: "U.N. Squadron (MAME unsquad, USA)", neoTitle: "U.N. Squadron", neoName: "UN Squadron.neo",
     zipTitle: "UN Squadron NEO", description: "U.N. Squadron (Neo Geo port)", ngh: 0x0780, loadProgram,
     async parts(roms, prg, man) {
