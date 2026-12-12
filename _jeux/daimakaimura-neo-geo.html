@@ -31,17 +31,22 @@ captures:
 </ul>
 <!--/marche--><h3>État actuel</h3>
 <ul>
-<li>Les six stages sont jouables.</li>
-<li>Le jeu tourne à 60 images/s.</li>
+<li>Les six stages sont jouables, jusqu'à la fin du jeu (KNIGHT ARTHUR, THE END).</li>
+<li>Le son est complet : 20 musiques et 95 bruitages enregistrés depuis l'arcade.</li>
+<li>Le jeu vise 60 images/s. Depuis la version 1.2, il tient sa vitesse normale sur environ 68 % des images pendant l'orage du stage 1 et 77 % dans la seconde moitié du stage 2, les passages les plus lourds.</li>
 <li>Le HUD est réorganisé pour l'écran de 320 px de la Neo Geo.</li>
-<li>Le menu de réglages du BIOS MVS gère les vies, la difficulté, les continues et le stage de départ.</li>
+<li>Un écran OPTIONS au lancement : langue (français ou anglais), difficulté (1 à 8), vies, boutons inversables, tir automatique, stage de départ et test du son. Le menu de réglages du BIOS MVS gère aussi les vies, la difficulté, les continues et le stage de départ.</li>
+<li>Le mode AES : 5 crédits par joueur ; START du joueur 1 ou du joueur 2 pour jouer seul, les deux pour une partie à deux en alternance ; SELECT met en pause.</li>
 <li>Priorité du premier plan comme sur l'arcade : barbelés, hautes herbes et poteaux à lames passent devant Arthur et les ennemis.</li>
-<li>L'intégration du son et les transitions de scène sont encore en cours de finition.</li>
+<li>Testé sur MiSTer, sur console AES avec NeoSD et NeoSD Pro, et dans MAME.</li>
 </ul>
 <h3>Limites connues</h3>
 <ul>
-<li>L'image est recadrée de 384 à 320 px de large.</li>
+<li>L'image est recadrée de 384 à 320 px de large ; elle paraît donc un peu plus large que l'original.</li>
 <li>Dans les scènes très chargées, la couche de premier plan rend ses sprites aux personnages pendant quelques secondes, et des éléments du premier plan peuvent alors passer derrière eux.</li>
-<li>La séquence d'orage du stage 1 ralentit encore aux moments les plus chargés, et les hautes herbes n'y passent plus devant Arthur.</li>
+<li>La séquence d'orage du stage 1 ralentit encore aux moments les plus chargés (c'est le jeu d'origine lui-même qui la rend si lourde), et les hautes herbes n'y passent plus devant Arthur.</li>
+<li>Les changements de scène sont environ deux fois plus lents que sur l'arcade.</li>
+<li>Les noms du générique et le cadre TIME ne sont pas traduits en français.</li>
+<li>Un testeur a vu environ 2,5 secondes de bandes jaunes après START GAME, sur une AES japonaise avec NeoSD Pro ; je ne l'ai pas encore reproduit.</li>
 </ul>
 <p><strong>N'hésitez pas à me signaler les problèmes ou bugs que vous rencontrez.</strong></p>

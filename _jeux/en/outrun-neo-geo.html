@@ -34,20 +34,20 @@ captures:
 <li><strong>The road</strong>: what the second program prepares for the road chip is read back and drawn line by line by a raster engine already proven on the Neo Geo, a chain of sprites re-cut on every screen line. A second chain draws the other road when the carriageway splits.</li>
 <li><strong>Sprites</strong>: Sega's chip can scale sprites up and down, the Neo Geo can only shrink them. Sprites shown large (the palm trees, for example) are therefore stored enlarged in ROM, and the Neo Geo's shrink does the rest, within the Neo Geo's limit of 96 sprites per line.</li>
 </ul>
-<p>The cost: each of the two programs needs almost a whole 68000. For now the game therefore advances 15 steps per second instead of 30, about half the arcade speed. Winning that back will mean replacing the heaviest parts of the computation with native code.</p>
+<p>The cost: each of the two programs needs almost a whole 68000. Today the game runs at a little under half the arcade speed (about 45%), refreshing the picture only every other frame. Part of the computation (road, sprites) has already moved to native code; gaining more speed is the priority.</p>
 <!--/marche--><h3>Planned</h3>
 <ul>
-<li>The complete arcade game: the 5 stages, the 15 scenes, the forks and the 5 endings</li>
-<li>The original music picked on the radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), the sound effects and the voices, recorded from the arcade and played as ADPCM by the YM2610</li>
+<li>The complete arcade game, all the way to the 5 goals</li>
 <li>MVS settings in the BIOS menu and AES mode</li>
-<li>Tests on real hardware and on MiSTer</li>
+<li>Tests on real hardware, then the in-browser ROM building tool</li>
 </ul>
 <h3>Current status</h3>
 <ul>
-<li>The game runs on the Neo Geo: title screen, demo mode, high-score table, coin, music choice on the radio, start, race, course map, game over and name entry. A full game runs without a crash in MAME.</li>
+<li>The game runs on the Neo Geo: title screen, demo mode, high-score table, coin, music choice on the radio, start, race, course map, game over and name entry. Games going through stages 1 to 4, forks included, run without a crash in MAME.</li>
 <li>Graphics: the game's sprites (cars, crowd, signs, palm trees), the 15 backgrounds, the road with its hills and bends, and the second road of the forks and split carriageways.</li>
-<li>Sound: the radio music, the sound effects and the voices, recorded from the arcade and played as ADPCM; the engine is played in FM and its pitch follows the revs.</li>
-<li>Still to do: speed (about half the arcade's today), the later stages and the finishes (only the first stage has been tested so far), a few display glitches (a strip of sea under the horizon, the farthest rows of the crowd), the other cars' noises, AES mode, tests on real hardware and MiSTer, then the builder tool.</li>
+<li>Sound: the radio music (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), the sound effects and the voices, recorded from the arcade and played as ADPCM; the engine is played in FM and its pitch follows the revs. The music no longer cuts out when the game slows down.</li>
+<li>Tested on MiSTer: picture and video memory fixed for real hardware, stable ground shadows on a CRT, HUD tightened into the visible area.</li>
+<li>Still to do: speed (about 45% of the arcade's today, the priority), the last stage's finish (never played yet), a few display glitches (at the start, part of the crowd and the distant palm trees are missing; small white lines in the sky on MiSTer), the other cars' noises and tuning the engine sound, AES mode, tests on real hardware, then the builder tool.</li>
 </ul>
 <h3>Notes</h3>
 <ul>

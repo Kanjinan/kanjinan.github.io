@@ -35,7 +35,7 @@ captures:
 <p>Das Spiel läuft auf Irems M72-Platine mit einem NEC-V30-Prozessor (aus der 8086-Familie). Das Neo Geo hat einen 68000: Die beiden sprechen nicht dieselbe Sprache.</p>
 <ul>
 <li><strong>Das Originalprogramm wird neu übersetzt</strong>: Ein Übersetzer wandelt jeden V30-Befehl des Spiels beim Erstellen der ROM ein für alle Mal in 68000-Code um: Das erledigt das Werkzeug auf dieser Seite, auf deinem Computer. Spiellogik, Gegner, Level und Schwierigkeit bleiben also die der Arcade-Fassung. Das ist für mich ein neuer Ansatz: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, auf einer Irem-Platine mit einem Prozessor derselben Familie, wurde in C neu geschrieben.</li>
-<li><strong>Grafik</strong>: Die beiden Hintergrundebenen der M72 werden als Spalten von Neo-Geo-Sprites neu gezeichnet, darüber die Sprites des Spiels. Die Hintergründe aller Level passen ohne Farbverlust in 2 MB.</li>
+<li><strong>Grafik</strong>: Die beiden Hintergrundebenen der M72 werden als Spalten von Neo-Geo-Sprites neu gezeichnet, darüber die Sprites des Spiels. Alle Grafiken des Spiels (Hintergründe und Sprites) passen ohne Farbverlust in 2 MB.</li>
 <li><strong>Bildrate</strong>: Die Arcade-Fassung läuft mit 55 Bildern pro Sekunde, das Neo Geo mit 59; das Spiel läuft wie am Automaten in seinem eigenen Takt (etwa 0,2 % verlorene Bilder, nur bei schwarzen oder stehenden Bildschirmen; keine im Spiel).</li>
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
@@ -43,14 +43,15 @@ captures:
 <li>Projekt am 10. Dezember 2026 gestartet. <strong>Das vollständige Spiel läuft auf dem Neo Geo</strong>: Titelbildschirm, Karte, alle 7 Level, Spielende. Jedes Level wurde in automatischen Partien in MAME geprüft, ohne Absturz.</li>
 <li>Das Bild: Der 384 Pixel breite Bildschirm des Automaten wird in den 320 Pixeln des Neo Geo zentriert; die Anzeige von Punkten und Zeit wird vollständig über dem Spiel neu aufgebaut.</li>
 <li>Für Fernseher und echte Hardware gemacht: Alles liegt im sichtbaren Bereich eines Röhrenbildschirms, und die Farben ändern sich nur während der vertikalen Austastlücke, wie es echte Hardware verlangt.</li>
-<li>Der Ton: die 14 Musikstücke, die 67 Soundeffekte und die Stimmen der Arcade-Fassung, vom Automaten aufgenommen und vom YM2610 abgespielt.</li>
+<li>Der Ton: die 14 Musikstücke und die 67 Soundeffekte der Arcade-Fassung, vom Automaten aufgenommen und vom YM2610 abgespielt, dazu ihre 5 Stimmen, direkt aus dem ROM gelesen.</li>
 <li>Zu zweit abwechselnd wie am Automaten (jeder mit seinem eigenen Controller).</li>
-<li>Steuerung: A oder C zum Schießen, B oder D zum Springen.</li>
-<li>Wie bei meinen anderen Portierungen: Logo beim Start, OPTIONS-Bildschirm (Taste D auf dem Titelbildschirm: Leben, Schwierigkeit, Start-Level, Demo-Ton, Free Play), MVS-Einstellungen im BIOS-Menü und auf dem MVS gespeicherte Highscores.</li>
+<li>Steuerung: A oder C zum Schießen, B oder D zum Springen; auf dem AES wirft SELECT eine Münze ein.</li>
+<li>Wie bei meinen anderen Portierungen: Logo beim Start, dann der OPTIONS-Bildschirm (Leben, Schwierigkeit, Start-Level, Demo-Ton, Free Play), der nach 10 Sekunden ohne Eingabe ins Spiel übergeht; MVS-Einstellungen im BIOS-Menü; Highscores auf dem MVS gespeichert (nicht auf dem AES).</li>
+<li>Getestet auf MiSTer und auf einem Röhrenbildschirm: Die Fehler, die nur auf echter Hardware auftreten (Farben, Szenenwechsel), sind behoben.</li>
 </ul>
 <h3>Noch zu tun</h3>
 <ul>
-<li>Tests auf echter Hardware: Rückmeldungen sind willkommen</li>
+<li>Tests auf MVS und AES: Rückmeldungen sind willkommen</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>

@@ -35,7 +35,7 @@ captures:
 <p>Le jeu tourne sur la carte M72 d'Irem, avec un processeur NEC V30 (de la famille du 8086). La Neo Geo a un 68000 : les deux ne parlent pas la même langue.</p>
 <ul>
 <li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, au moment de construire la ROM : c'est l'outil de cette page qui s'en charge, sur votre ordinateur. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
-<li><strong>L'image</strong> : les deux plans de décor de la M72 sont redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus. Les décors de tous les niveaux tiennent en 2 Mo, sans perte de couleur.</li>
+<li><strong>L'image</strong> : les deux plans de décor de la M72 sont redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus. Tous les graphismes du jeu (décors et sprites) tiennent en 2 Mo, sans perte de couleur.</li>
 <li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, comme sur la borne (environ 0,2 % de trames perdues, seulement sur des écrans noirs ou fixes ; aucune en jeu).</li>
 </ul>
 <!--/marche--><h3>État actuel</h3>
@@ -43,14 +43,15 @@ captures:
 <li>Projet démarré le 10 décembre 2026. <strong>Le jeu complet tourne sur la Neo Geo</strong> : écran titre, carte, les 7 niveaux, fin de partie. Tous les niveaux ont été vérifiés en parties automatiques dans MAME, sans plantage.</li>
 <li>L'image : l'écran de 384 pixels de la borne est centré dans les 320 de la Neo Geo ; le panneau des scores et du temps est refait complet par-dessus le jeu.</li>
 <li>Pensé pour les téléviseurs et le vrai matériel : tout tient dans la zone visible d'un écran cathodique, et les couleurs ne changent que pendant le retour de trame, comme l'exige le vrai matériel.</li>
-<li>Le son : les 14 musiques, les 67 bruitages et les voix de l'arcade, enregistrés depuis la borne et joués par le YM2610.</li>
+<li>Le son : les 14 musiques et les 67 bruitages de l'arcade, enregistrés depuis la borne et joués par le YM2610, et ses 5 voix, lues directement depuis la ROM.</li>
 <li>À deux joueurs, tour par tour comme sur la borne (chacun avec sa manette).</li>
-<li>Commandes : A ou C pour tirer, B ou D pour sauter.</li>
-<li>Comme mes autres portages : logo au démarrage, écran OPTIONS (bouton D à l'écran titre : vies, difficulté, niveau de départ, sons de démo, jeu gratuit), réglages MVS dans le menu du BIOS et meilleurs scores sauvegardés sur MVS.</li>
+<li>Commandes : A ou C pour tirer, B ou D pour sauter ; sur AES, SELECT met une pièce.</li>
+<li>Comme mes autres portages : logo au démarrage, puis l'écran OPTIONS (vies, difficulté, niveau de départ, sons de démo, jeu gratuit), qui laisse place au jeu après 10 secondes sans action ; réglages MVS dans le menu du BIOS ; meilleurs scores sauvegardés sur MVS (pas sur AES).</li>
+<li>Testé sur MiSTer et sur un écran cathodique : les défauts propres au vrai matériel (couleurs, changements de scène) sont corrigés.</li>
 </ul>
 <h3>Encore à faire</h3>
 <ul>
-<li>Des tests sur le vrai matériel : vos retours sont les bienvenus</li>
+<li>Des retours sur MVS et AES : vos retours sont les bienvenus</li>
 </ul>
 <h3>Notes</h3>
 <ul>

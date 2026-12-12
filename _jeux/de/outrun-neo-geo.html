@@ -34,20 +34,20 @@ captures:
 <li><strong>Die Straße</strong>: Was das zweite Programm für den Straßenchip vorbereitet, wird ausgelesen und von einer auf dem Neo Geo bereits bewährten Raster-Engine Zeile für Zeile gezeichnet, einer Sprite-Kette, die in jeder Bildzeile neu zugeschnitten wird. Eine zweite Kette zeichnet die andere Straße, wenn sich die Fahrbahn teilt.</li>
 <li><strong>Sprites</strong>: Segas Chip kann Sprites vergrößern und verkleinern, das Neo Geo nur verkleinern. Groß angezeigte Sprites (zum Beispiel die Palmen) liegen daher vergrößert im ROM, den Rest erledigt das Shrinking des Neo Geo, innerhalb seiner Grenze von 96 Sprites pro Zeile.</li>
 </ul>
-<p>Der Preis: Jedes der beiden Programme braucht fast einen ganzen 68000. Das Spiel macht deshalb vorerst 15 Schritte pro Sekunde statt 30, also etwa die halbe Geschwindigkeit des Automaten. Um das aufzuholen, werden die aufwendigsten Teile der Berechnung durch nativen Code ersetzt.</p>
+<p>Der Preis: Jedes der beiden Programme braucht fast einen ganzen 68000. Heute läuft das Spiel mit etwas weniger als der halben Geschwindigkeit des Automaten (etwa 45 %) und erneuert das Bild nur bei jedem zweiten Durchgang. Ein Teil der Berechnung (Straße, Sprites) läuft bereits als nativer Code; noch mehr Geschwindigkeit herauszuholen hat Priorität.</p>
 <!--/marche--><h3>Geplant</h3>
 <ul>
-<li>Das komplette Arcade-Spiel: die 5 Etappen, die 15 Landschaften, die Abzweigungen und die 5 Enden</li>
-<li>Die Originalmusik zur Wahl im Radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), die Soundeffekte und die Stimmen, vom Automaten aufgenommen und vom YM2610 als ADPCM abgespielt</li>
+<li>Das komplette Arcade-Spiel, bis zu den 5 Zielen</li>
 <li>MVS-Einstellungen im BIOS-Menü und AES-Modus</li>
-<li>Tests auf echter Hardware und auf MiSTer</li>
+<li>Tests auf echter Hardware, dann das Werkzeug zum Erstellen der ROM im Browser</li>
 </ul>
 <h3>Aktueller Stand</h3>
 <ul>
-<li>Das Spiel läuft auf dem Neo Geo: Titelbild, Demo-Modus, Bestenliste, Münzeinwurf, Musikwahl im Radio, Start, Rennen, Streckenkarte, Spielende und Namenseingabe. Eine komplette Partie läuft in MAME ohne Absturz.</li>
+<li>Das Spiel läuft auf dem Neo Geo: Titelbild, Demo-Modus, Bestenliste, Münzeinwurf, Musikwahl im Radio, Start, Rennen, Streckenkarte, Spielende und Namenseingabe. Partien durch die Etappen 1 bis 4, Abzweigungen inklusive, laufen in MAME ohne Absturz.</li>
 <li>Grafik: die Sprites des Spiels (Autos, Zuschauer, Schilder, Palmen), die 15 Hintergründe, die Straße mit Hügeln und Kurven sowie die zweite Straße der Abzweigungen und getrennten Fahrbahnen.</li>
-<li>Ton: die Radiomusik, die Soundeffekte und die Stimmen, vom Automaten aufgenommen und als ADPCM abgespielt; der Motor wird in FM gespielt, seine Tonhöhe folgt der Drehzahl.</li>
-<li>Noch zu tun: die Geschwindigkeit (heute etwa die Hälfte des Automaten), die weiteren Etappen und die Ziele (bisher wurde nur die erste Etappe getestet), einige Darstellungsfehler (ein Streifen Meer unter dem Horizont, die hintersten Zuschauerreihen), die Geräusche der anderen Autos, der AES-Modus, Tests auf echter Hardware und MiSTer, dann das Build-Werkzeug.</li>
+<li>Ton: die Radiomusik (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), die Soundeffekte und die Stimmen, vom Automaten aufgenommen und als ADPCM abgespielt; der Motor wird in FM gespielt, seine Tonhöhe folgt der Drehzahl. Die Musik bricht nicht mehr ab, wenn das Spiel langsamer wird.</li>
+<li>Getestet auf MiSTer: Bild und Videospeicher für echte Hardware korrigiert, stabile Bodenschatten auf einem Röhrenbildschirm, HUD enger in den sichtbaren Bereich gerückt.</li>
+<li>Noch zu tun: die Geschwindigkeit (heute etwa 45 % des Automaten, die Priorität), das Ziel der letzten Etappe (noch nie gespielt), einige Darstellungsfehler (beim Start fehlen ein Teil der Zuschauer und entfernte Palmen; kleine weiße Striche im Himmel auf MiSTer), die Geräusche der anderen Autos und der noch abzustimmende Motorsound, der AES-Modus, Tests auf echter Hardware, dann das Build-Werkzeug.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>

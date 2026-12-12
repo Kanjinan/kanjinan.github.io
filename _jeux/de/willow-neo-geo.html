@@ -35,23 +35,15 @@ captures:
 <!--marche--><h3>So funktioniert es</h3>
 <p>Das ist weder ein Remake noch eine Nachbildung: <strong>Das originale 68000-Programm läuft unverändert auf dem Neo Geo</strong>. Die CPS1-Platine und das Neo Geo haben beide einen Motorola 68000; Spiellogik, Gegner, Tempo und Schwierigkeit bleiben also die der Arcade-Fassung. Nur die Hardwarezugriffe ändern sich: Jeder Befehl, der die Videochips, die Steuerung oder den Sound des CPS1 anspricht, wird an eine Übersetzungsschicht umgeleitet, die das Bild auf der Neo-Geo-Hardware neu aufbaut.</p>
 <p>Es ist dieselbe Technik wie bei meinen Portierungen von <a href="{{ '/de/spiele/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/de/spiele/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> und <a href="{{ '/de/spiele/the-punisher-neo-geo/' | relative_url }}">The Punisher</a>. <em>Willow</em> ist <em>U.N. Squadron</em> sehr ähnlich: dieselbe Platinengeneration, dieselbe Soundschaltung und ein 68000 mit 10 MHz, der der Übersetzung auf dem 12-MHz-68000 des Neo Geo Spielraum lässt.</p>
-<!--/marche--><h3>Geplant</h3>
-<ul>
-<li>Das komplette Arcade-Spiel, alle 6 Stages und alle Bosse, mit 60 Bildern/s</li>
-<li>Willow und Madmartigan im Wechsel, mit Zaubern, Schwertern und Läden</li>
-<li>Die originale Musik, Soundeffekte und Stimmen, aus der Arcade-Fassung aufgenommen und vom YM2610 als ADPCM abgespielt</li>
-<li>Der 384-px-Bildschirm des CPS1 auf 320 px zugeschnitten, mit neu angeordnetem HUD</li>
-<li>MVS-Einstellungen im BIOS-Menü, AES-Modus (Credits über START und Pause) und ein Optionsbildschirm beim Start</li>
-<li>Tests auf echter Hardware</li>
-</ul>
-<h3>Aktueller Stand</h3>
+<!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Das Spiel läuft auf dem Neo Geo von Anfang bis Ende: Intro, Titelbild, Karte des Königreichs, alle 6 Stages mit ihren Bossen, die Läden des Zauberers, Continue-Bildschirm, GAME OVER und das Ende mit dem Abspann.</li>
-<li>Alle Stages laufen in MAME ohne Absturz, mit Willow wie mit Madmartigan; ein Menü beim Start erlaubt die Wahl der Start-Stage.</li>
+<li>Alle Stages laufen in MAME ohne Absturz, mit Willow wie mit Madmartigan.</li>
+<li>Ein Optionsbildschirm beim Start: Schwierigkeit (8 Stufen), Leben, Vitalität, Continue, Free Play und Start-Stage. NK-Logo beim Start; auf dem AES standardmäßig Free Play und SELECT zum Münzeinwurf.</li>
 <li>Sound: Musik, Soundeffekte und Stimmen aus der Arcade-Fassung aufgenommen und vom YM2610 abgespielt, mit denselben Abläufen wie in der Arcade (Bosse, Stage-Ende, Continue, Demo-Modus) und dem Ausblenden der Musik; lange Stücke ohne exakte Schleife haben eine eigene Schleife bekommen.</li>
 <li>Bild auf 320 px zugeschnitten, mit Rand für Röhrenfernseher: HUD, Texte und Dialoge liegen im sichtbaren Bereich; Laden, Karte und Abspann sind auf 3/4 ihrer Breite gestaucht, damit sie vollständig zu sehen sind; WILLOW-Logo und Stage-Namen wurden passend neu gestaltet.</li>
-<li>Ruckler stark reduziert: Der Bosskampf in Stage 1 läuft mit über 90 % der Arcade-Geschwindigkeit, und die Umwandlung der Sprites wurde für die vollsten Bosskämpfe optimiert (der Boss von Stage 5 ruckelt nur noch in 19 % der Bilder statt in 32 %).</li>
-<li>Noch zu tun: die restlichen Ruckler in sehr vollen Szenen (Bosse der Stages 4 und 6 noch zu messen), der AES-Modus, Tests auf echter Hardware.</li>
+<li>Ruckler stark reduziert: Der Bosskampf in Stage 1 läuft mit über 90 % der Arcade-Geschwindigkeit, und die Umwandlung der Sprites wurde für die vollsten Bosskämpfe optimiert (der Boss von Stage 5 ruckelt nur noch in 19 % der Bilder statt in 32 %, der von Stage 3 in 17 % statt 22 %); die Demo von Stage 2, der Wald zu Pferd, steigt von 65 % auf 77 % der Arcade-Geschwindigkeit.</li>
+<li>Noch zu tun: die restlichen Ruckler (Boss von Stage 5, Verfolgungsjagd in Stage 2 in etwa 20 % der Bilder; Bosse der Stages 4 und 6 noch zu messen), die Pause auf dem AES, die Einstellungen im MVS-BIOS-Menü, eine exakte Schleife für zwei Musikstücke, Rückmeldungen von echter Hardware.</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>

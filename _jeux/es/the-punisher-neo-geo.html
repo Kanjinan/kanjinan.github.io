@@ -31,16 +31,7 @@ captures:
 <!--marche--><h3>Cómo funciona</h3>
 <p>No es un remake ni una recreación: <strong>el programa 68000 original se ejecuta tal cual en la Neo Geo</strong>. La placa CPS1 y la Neo Geo usan ambas un Motorola 68000, así que la lógica del juego, los enemigos, el ritmo y la dificultad siguen siendo los del arcade. Solo cambian los accesos al hardware: cada instrucción que toca los chips de vídeo, los controles o el sonido del CPS1 se redirige a una capa de traducción que reconstruye la imagen en el hardware de Neo Geo.</p>
 <p>Es la misma técnica que en mis ports de <a href="{{ '/es/juegos/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> y <a href="{{ '/es/juegos/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a>, con dos retos más: el 68000 de <em>The Punisher</em> ya funciona a 12 MHz, como el de la Neo Geo, así que no queda ningún margen para la traducción, y su programa de 1,5 MB invade la zona donde la Neo Geo tiene su RAM.</p>
-<!--/marche--><h3>Previsto</h3>
-<ul>
-<li>El juego arcade completo, todas las fases y jefes, a 60 imágenes/s</li>
-<li>El modo de dos jugadores simultáneos (Punisher y Nick Fury)</li>
-<li>La música y los efectos de sonido originales (QSound), grabados del arcade y reproducidos en ADPCM por el YM2610</li>
-<li>La pantalla de 384 píxeles del CPS1 recortada a 320 píxeles, con el HUD reorganizado</li>
-<li>Ajustes MVS en el menú de la BIOS, modo AES (créditos con START y pausa) y una pantalla de opciones al arrancar</li>
-<li>Pruebas en hardware real</li>
-</ul>
-<h3>Estado actual</h3>
+<!--/marche--><h3>Estado actual</h3>
 <ul>
 <li>El juego completo funciona en la Neo Geo, con uno o dos jugadores: aviso, intro, pantalla de título, Top 50, selección de personaje, todas las fases, pantalla de continuar, GAME OVER y final.</li>
 <li>Todas las fases funcionan sin cuelgues (12 000 imágenes por fase en MAME, granadas incluidas); arranque confirmado en MiSTer (modo MVS).</li>
@@ -48,12 +39,13 @@ captures:
 <li>Sonido: música y efectos grabados del arcade, reproducidos por el YM2610, con estéreo y efectos en bucle.</li>
 <li>Pantalla recortada a 320 píxeles: todo el HUD cabe en la zona visible de una pantalla CRT, reorganizado según el número de jugadores; textos demasiado anchos recolocados; pantalla de continuar y cuenta atrás correctas.</li>
 <li>Se respeta la comprobación antimodificación del juego: a partir de la fase 2, los enemigos ya no mueren solos.</li>
-<li>Prioridades de visualización del CPS1 reproducidas (palmeras, el autobús de la fase 1 delante de los personajes); destello rojo de las granadas mucho más fluido; corregido un bloqueo en el combate contra Scully.</li>
+<li>Prioridades de visualización del CPS1 reproducidas (palmeras, el autobús de la fase 1 delante de los personajes); destello rojo de las granadas mucho más fluido; corregida la causa probable de un bloqueo en el combate contra Scully.</li>
 <li>Ralentizaciones en juego reducidas en alrededor de un tercio; intro idéntica al original imagen a imagen.</li>
 <li>Versión 0.2: peleas multitudinarias más fluidas; con la pantalla muy cargada (más de 96 sprites en una línea, el límite de la Neo Geo), ahora desaparecen primero los enemigos del fondo, ya no el jugador ni el decorado en primer plano; taburetes y barra del bar (fase 3) delante de los personajes; sonido del modo demo activado por defecto; corregido el Top 50 que se desplazaba.</li>
 <li>Versión 0.3: todo el sonido cabe ahora en una sola ROM de sonido de 16 MB (música a 12 500 Hz en lugar de 14 000); por eso la herramienta también ofrece versiones para Darksoft y BackBit.</li>
-<li>Por ahora solo MVS: en modo AES (consola), un mensaje pide cambiar el sistema a MVS.</li>
-<li>Pendiente: algunas ralentizaciones en las escenas muy cargadas, ciertos efectos de prioridad, el cartel GO hacia la izquierda, el texto de los créditos finales, el modo AES y las opciones, pruebas en hardware real.</li>
+<li>En la próxima versión: la elección del personaje (Punisher o Nick Fury) en la pantalla PRESS START, incluso jugando solo; a dos jugadores, el segundo toma el otro personaje.</li>
+<li>Solo MVS: en modo AES (consola), un mensaje pide cambiar el sistema a MVS. El modo AES no es posible por ahora, porque el port necesita la RAM de guardado del MVS.</li>
+<li>Pendiente: las ralentizaciones (alrededor del 14 % de las imágenes con retraso en partidas automáticas, el jefe Guardroid muy lento), el texto durante el combate contra Guardroid, el cartel GO hacia la izquierda, algunos textos descolocados fuera del modo de partida gratis (pantalla de continuar, selección de personaje), los créditos finales por recentrar, ciertos efectos de prioridad, la comprobación de los objetos que sueltan los enemigos, comentarios en hardware real.</li>
 </ul>
 <h3>Notas</h3>
 <ul>

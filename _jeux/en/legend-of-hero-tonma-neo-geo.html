@@ -35,7 +35,7 @@ captures:
 <p>The game runs on Irem's M72 board, with an NEC V30 processor (from the 8086 family). The Neo Geo has a 68000: the two do not speak the same language.</p>
 <ul>
 <li><strong>The original program is recompiled</strong>: a translator turns each V30 instruction of the game into 68000 code, once and for all, when the ROM is built: the tool on this page does it, on your computer. The game logic, enemies, levels and difficulty therefore stay those of the arcade. This is a new approach for me: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, on an Irem board with a processor from the same family, was rewritten in C.</li>
-<li><strong>Graphics</strong>: the M72's two background layers are redrawn as columns of Neo Geo sprites, with the game's sprites on top. The backgrounds of every level fit in 2 MB, with no colour loss.</li>
+<li><strong>Graphics</strong>: the M72's two background layers are redrawn as columns of Neo Geo sprites, with the game's sprites on top. All the game's graphics (backgrounds and sprites) fit in 2 MB, with no colour loss.</li>
 <li><strong>Frame rate</strong>: the arcade runs at 55 frames per second, the Neo Geo at 59; the game moves at its own pace, as on the cabinet (about 0.2% of frames dropped, only on black or still screens; none during play).</li>
 </ul>
 <!--/marche--><h3>Current status</h3>
@@ -43,14 +43,15 @@ captures:
 <li>Project started on 10 December 2026. <strong>The complete game runs on the Neo Geo</strong>: title screen, map, all 7 levels, game over. Every level has been checked in automatic games in MAME, with no crash.</li>
 <li>The picture: the cabinet's 384-pixel screen is centred in the Neo Geo's 320; the score and time panel is rebuilt in full on top of the game.</li>
 <li>Made for TVs and real hardware: everything fits in the visible area of a CRT screen, and colours only change during vertical blanking, as real hardware requires.</li>
-<li>The sound: the 14 music tracks, 67 sound effects and the voices of the arcade, recorded from the cabinet and played by the YM2610.</li>
+<li>The sound: the arcade's 14 music tracks and 67 sound effects, recorded from the cabinet and played by the YM2610, and its 5 voices, read straight from the ROM.</li>
 <li>Two players, taking turns as on the cabinet (each with their own controller).</li>
-<li>Controls: A or C to shoot, B or D to jump.</li>
-<li>As in my other ports: logo at boot, an OPTIONS screen (D button on the title screen: lives, difficulty, starting level, demo sounds, free play), MVS settings in the BIOS menu and high scores saved on MVS.</li>
+<li>Controls: A or C to shoot, B or D to jump; on AES, SELECT inserts a coin.</li>
+<li>As in my other ports: logo at boot, then the OPTIONS screen (lives, difficulty, starting level, demo sounds, free play), which gives way to the game after 10 seconds without input; MVS settings in the BIOS menu; high scores saved on MVS (not on AES).</li>
+<li>Tested on MiSTer and on a CRT screen: the issues specific to real hardware (colours, scene changes) are fixed.</li>
 </ul>
 <h3>Still to do</h3>
 <ul>
-<li>Tests on real hardware: your feedback is welcome</li>
+<li>Reports from MVS and AES: your feedback is welcome</li>
 </ul>
 <h3>Notes</h3>
 <ul>

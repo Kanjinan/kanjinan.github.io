@@ -51,7 +51,7 @@ willow-neo-geo:
   mame: ok
   aes: "no"
 ss-rpg-neo-geo:
-  neosd: ok
+  neosd: test
   mister: ok
   darksoft: "no"
   backbit: "no"

@@ -35,23 +35,15 @@ captures:
 <!--marche--><h3>Comment ça marche</h3>
 <p>Ce n'est ni un remake ni une recréation : <strong>le programme 68000 d'origine tourne tel quel sur la Neo Geo</strong>. La carte CPS1 et la Neo Geo ont toutes deux un Motorola 68000 ; la logique du jeu, les ennemis, le rythme et la difficulté restent donc ceux de l'arcade. Seuls les accès au matériel changent : chaque instruction qui touche aux puces vidéo, aux commandes ou au son du CPS1 est redirigée vers une couche de traduction qui reconstruit l'image sur le matériel Neo Geo.</p>
 <p>C'est la même technique que pour mes portages de <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, de <a href="{{ '/jeux/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> et de <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">The Punisher</a>. <em>Willow</em> est très proche d'<em>U.N. Squadron</em> : même génération de carte, même circuit son, et un 68000 à 10 MHz qui laisse de la marge à la traduction sur le 68000 à 12 MHz de la Neo Geo.</p>
-<!--/marche--><h3>Prévu</h3>
-<ul>
-<li>Le jeu arcade complet, les 6 stages et tous les boss, à 60 images/s</li>
-<li>Willow et Madmartigan en alternance, avec les magies, les épées et les boutiques</li>
-<li>La musique, les bruitages et les voix d'origine, enregistrés depuis l'arcade et joués en ADPCM par le YM2610</li>
-<li>L'écran de 384 px du CPS1 recadré à 320 px, avec un HUD réorganisé</li>
-<li>Les réglages MVS dans le menu du BIOS, le mode AES (crédits sur START et pause) et un écran d'options au démarrage</li>
-<li>Des tests sur le vrai matériel</li>
-</ul>
-<h3>État actuel</h3>
+<!--/marche--><h3>État actuel</h3>
 <ul>
 <li>Le jeu tourne du début à la fin sur la Neo Geo : intro, écran titre, carte du royaume, les 6 stages avec leurs boss, boutiques du sorcier, écran de continue, GAME OVER et fin avec le générique.</li>
-<li>Tous les stages tournent sans plantage dans MAME, Willow comme Madmartigan ; un menu au démarrage permet de choisir le stage de départ.</li>
+<li>Tous les stages tournent sans plantage dans MAME, Willow comme Madmartigan.</li>
+<li>Un écran d'options au démarrage : difficulté (8 niveaux), vies, vitalité, continue, partie gratuite et stage de départ. Logo NK au lancement ; sur AES, partie gratuite par défaut et SELECT pour mettre une pièce.</li>
 <li>Son : musiques, bruitages et voix enregistrés depuis l'arcade et joués par le YM2610, avec les mêmes enchaînements que l'arcade (boss, fin de stage, continue, mode démo) et les fondus de fin de musique ; les longues musiques sans boucle exacte ont reçu une boucle sur mesure.</li>
 <li>Écran recadré à 320 px avec une marge pour les écrans cathodiques : HUD, textes et dialogues tiennent dans la zone visible ; la boutique, la carte et le générique de fin sont resserrés aux 3/4 de leur largeur pour apparaître en entier ; logo WILLOW et noms de stage refaits pour tenir à l'écran.</li>
-<li>Ralentissements fortement réduits : le combat contre le boss du stage 1 tourne à plus de 90 % de la vitesse de l'arcade, et la conversion des sprites a été optimisée pour les boss les plus chargés (le boss du stage 5 ne ralentit plus que sur 19 % des images, contre 32 % avant).</li>
-<li>Reste à faire : les ralentissements qui restent dans les passages très chargés (boss des stages 4 et 6 encore à mesurer), le mode AES, des tests sur vrai matériel.</li>
+<li>Ralentissements fortement réduits : le combat contre le boss du stage 1 tourne à plus de 90 % de la vitesse de l'arcade, et la conversion des sprites a été optimisée pour les boss les plus chargés (le boss du stage 5 ne ralentit plus que sur 19 % des images, contre 32 % avant ; celui du stage 3 sur 17 %, contre 22 %) ; la démo du stage 2, la forêt à cheval, passe de 65 % à 77 % de la vitesse de l'arcade.</li>
+<li>Reste à faire : les ralentissements qui restent (boss du stage 5, poursuite du stage 2 sur environ 20 % des images ; boss des stages 4 et 6 encore à mesurer), la pause sur AES, les réglages dans le menu du BIOS MVS, une boucle exacte pour deux musiques, des retours sur vrai matériel.</li>
 </ul>
 <h3>Notes</h3>
 <ul>

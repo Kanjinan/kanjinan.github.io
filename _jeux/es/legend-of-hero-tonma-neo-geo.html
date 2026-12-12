@@ -35,7 +35,7 @@ captures:
 <p>El juego funciona en la placa M72 de Irem, con un procesador NEC V30 (de la familia del 8086). La Neo Geo tiene un 68000: los dos no hablan el mismo idioma.</p>
 <ul>
 <li><strong>El programa original se recompila</strong>: un traductor convierte cada instrucción V30 del juego en código 68000, de una vez por todas, al construir la ROM: lo hace la herramienta de esta página, en tu ordenador. La lógica del juego, los enemigos, los niveles y la dificultad siguen siendo los del arcade. Es un enfoque nuevo para mí: <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, en una placa de Irem con un procesador de la misma familia, se reescribió en C.</li>
-<li><strong>Imagen</strong>: los dos planos de fondo de la M72 se redibujan como columnas de sprites de Neo Geo, con los sprites del juego encima. Los fondos de todos los niveles caben en 2 MB, sin pérdida de color.</li>
+<li><strong>Imagen</strong>: los dos planos de fondo de la M72 se redibujan como columnas de sprites de Neo Geo, con los sprites del juego encima. Todos los gráficos del juego (fondos y sprites) caben en 2 MB, sin pérdida de color.</li>
 <li><strong>Velocidad</strong>: el arcade funciona a 55 imágenes por segundo y la Neo Geo a 59; el juego avanza a su propio ritmo, como en la recreativa (alrededor de un 0,2 % de imágenes perdidas, solo en pantallas negras o fijas; ninguna durante el juego).</li>
 </ul>
 <!--/marche--><h3>Estado actual</h3>
@@ -43,14 +43,15 @@ captures:
 <li>Proyecto iniciado el 10 de diciembre de 2026. <strong>El juego completo funciona en la Neo Geo</strong>: pantalla de título, mapa, los 7 niveles, fin de partida. Todos los niveles se han comprobado en partidas automáticas en MAME, sin cuelgues.</li>
 <li>La imagen: la pantalla de 384 píxeles de la recreativa se centra en los 320 de la Neo Geo; el panel de puntuación y tiempo se rehace completo por encima del juego.</li>
 <li>Pensado para televisores y hardware real: todo cabe en la zona visible de una pantalla de tubo, y los colores solo cambian durante el retorno vertical, como exige el hardware real.</li>
-<li>El sonido: las 14 músicas, los 67 efectos de sonido y las voces del arcade, grabados de la recreativa y reproducidos por el YM2610.</li>
+<li>El sonido: las 14 músicas y los 67 efectos de sonido del arcade, grabados de la recreativa y reproducidos por el YM2610, y sus 5 voces, leídas directamente de la ROM.</li>
 <li>Para dos jugadores, por turnos como en la recreativa (cada uno con su mando).</li>
-<li>Controles: A o C para disparar, B o D para saltar.</li>
-<li>Como en mis otros ports: logo al arrancar, pantalla OPTIONS (botón D en la pantalla de título: vidas, dificultad, nivel inicial, sonidos de demo, juego gratis), ajustes MVS en el menú de la BIOS y récords guardados en MVS.</li>
+<li>Controles: A o C para disparar, B o D para saltar; en AES, SELECT inserta una moneda.</li>
+<li>Como en mis otros ports: logo al arrancar, después la pantalla OPTIONS (vidas, dificultad, nivel inicial, sonidos de demo, juego gratis), que da paso al juego tras 10 segundos sin pulsar nada; ajustes MVS en el menú de la BIOS; récords guardados en MVS (no en AES).</li>
+<li>Probado en MiSTer y en una pantalla de tubo: se han corregido los defectos propios del hardware real (colores, cambios de escena).</li>
 </ul>
 <h3>Queda por hacer</h3>
 <ul>
-<li>Pruebas en hardware real: tus comentarios son bienvenidos</li>
+<li>Comentarios en MVS y AES: tus comentarios son bienvenidos</li>
 </ul>
 <h3>Notas</h3>
 <ul>

@@ -35,23 +35,15 @@ captures:
 <!--marche--><h3>Cómo funciona</h3>
 <p>No es un remake ni una recreación: <strong>el programa 68000 original se ejecuta tal cual en la Neo Geo</strong>. La placa CPS1 y la Neo Geo tienen ambas un Motorola 68000, así que la lógica del juego, los enemigos, el ritmo y la dificultad siguen siendo los del arcade. Solo cambian los accesos al hardware: cada instrucción que toca los chips de vídeo, los controles o el sonido del CPS1 se redirige a una capa de traducción que reconstruye la imagen en el hardware de Neo Geo.</p>
 <p>Es la misma técnica que en mis ports de <a href="{{ '/es/juegos/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/es/juegos/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> y <a href="{{ '/es/juegos/the-punisher-neo-geo/' | relative_url }}">The Punisher</a>. <em>Willow</em> se parece mucho a <em>U.N. Squadron</em>: misma generación de placa, mismo circuito de sonido y un 68000 a 10 MHz que deja margen a la traducción en el 68000 a 12 MHz de la Neo Geo.</p>
-<!--/marche--><h3>Previsto</h3>
-<ul>
-<li>El juego arcade completo, las 6 fases y todos los jefes, a 60 imágenes/s</li>
-<li>Willow y Madmartigan por turnos, con las magias, las espadas y las tiendas</li>
-<li>La música, los efectos de sonido y las voces originales, grabados del arcade y reproducidos en ADPCM por el YM2610</li>
-<li>La pantalla de 384 px del CPS1 recortada a 320 px, con el HUD reorganizado</li>
-<li>Los ajustes MVS en el menú de la BIOS, el modo AES (créditos con START y pausa) y una pantalla de opciones al arrancar</li>
-<li>Pruebas en hardware real</li>
-</ul>
-<h3>Estado actual</h3>
+<!--/marche--><h3>Estado actual</h3>
 <ul>
 <li>El juego funciona de principio a fin en la Neo Geo: intro, pantalla de título, mapa del reino, las 6 fases con sus jefes, las tiendas del hechicero, pantalla de continue, GAME OVER y el final con los créditos.</li>
-<li>Todas las fases funcionan sin cuelgues en MAME, con Willow y con Madmartigan; un menú al arrancar permite elegir la fase inicial.</li>
+<li>Todas las fases funcionan sin cuelgues en MAME, con Willow y con Madmartigan.</li>
+<li>Una pantalla de opciones al arrancar: dificultad (8 niveles), vidas, vitalidad, continue, partida gratis y fase inicial. Logo NK al arrancar; en AES, partida gratis por defecto y SELECT para insertar una moneda.</li>
 <li>Sonido: música, efectos y voces grabados del arcade y reproducidos por el YM2610, con los mismos encadenamientos que el arcade (jefes, fin de fase, continue, modo demo) y los fundidos de salida de la música; las pistas largas sin bucle exacto tienen un bucle a medida.</li>
 <li>Pantalla recortada a 320 px con un margen para televisores de tubo: HUD, textos y diálogos caben en la zona visible; la tienda, el mapa y los créditos finales se estrechan a 3/4 de su anchura para verse enteros; el logo WILLOW y los nombres de fase se han rehecho para caber en pantalla.</li>
-<li>Ralentizaciones muy reducidas: el combate contra el jefe de la fase 1 va a más del 90 % de la velocidad del arcade, y la conversión de los sprites se ha optimizado para los jefes más cargados (el jefe de la fase 5 solo se ralentiza en el 19 % de las imágenes, frente al 32 % de antes).</li>
-<li>Pendiente: las ralentizaciones que quedan en los pasajes muy cargados (jefes de las fases 4 y 6 aún por medir), el modo AES, pruebas en hardware real.</li>
+<li>Ralentizaciones muy reducidas: el combate contra el jefe de la fase 1 va a más del 90 % de la velocidad del arcade, y la conversión de los sprites se ha optimizado para los jefes más cargados (el jefe de la fase 5 solo se ralentiza en el 19 % de las imágenes, frente al 32 % de antes; el de la fase 3, en el 17 %, frente al 22 %); la demo de la fase 2, el bosque a caballo, pasa del 65 % al 77 % de la velocidad del arcade.</li>
+<li>Pendiente: las ralentizaciones que quedan (jefe de la fase 5, persecución de la fase 2 en alrededor del 20 % de las imágenes; jefes de las fases 4 y 6 aún por medir), la pausa en AES, los ajustes en el menú de la BIOS MVS, un bucle exacto para dos músicas, comentarios en hardware real.</li>
 </ul>
 <h3>Notas</h3>
 <ul>

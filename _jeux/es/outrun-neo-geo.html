@@ -34,20 +34,20 @@ captures:
 <li><strong>La carretera</strong>: lo que el segundo programa prepara para el chip de carretera se relee y se dibuja línea a línea con un motor raster ya probado en Neo Geo, una cadena de sprites que se recorta en cada línea de pantalla. Una segunda cadena dibuja la otra carretera cuando la calzada se separa.</li>
 <li><strong>Los sprites</strong>: el chip de Sega amplía y reduce los sprites; la Neo Geo solo sabe reducirlos. Los sprites mostrados en grande (las palmeras, por ejemplo) se guardan ampliados en la ROM y el shrink de la Neo Geo hace el resto, dentro de su límite de 96 sprites por línea.</li>
 </ul>
-<p>El precio: cada uno de los dos programas necesita casi un 68000 entero. Por ahora el juego avanza 15 pasos por segundo en lugar de 30, más o menos la mitad de la velocidad del arcade. Recuperarla pasará por sustituir las partes más pesadas del cálculo por código nativo.</p>
+<p>El precio: cada uno de los dos programas necesita casi un 68000 entero. Hoy el juego funciona a algo menos de la mitad de la velocidad del arcade (alrededor del 45 %), renovando la imagen solo una vez de cada dos. Parte del cálculo (carretera, sprites) ya se ha pasado a código nativo; ganar más velocidad es la prioridad.</p>
 <!--/marche--><h3>Previsto</h3>
 <ul>
-<li>El juego arcade completo: las 5 etapas, los 15 escenarios, las bifurcaciones y los 5 finales</li>
-<li>La música original a elegir en la radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), los efectos y las voces, grabados del arcade y reproducidos en ADPCM por el YM2610</li>
+<li>El juego arcade completo, hasta las 5 metas</li>
 <li>Los ajustes MVS en el menú de la BIOS y el modo AES</li>
-<li>Pruebas en hardware real y en MiSTer</li>
+<li>Pruebas en hardware real y después la herramienta para construir la ROM en el navegador</li>
 </ul>
 <h3>Estado actual</h3>
 <ul>
-<li>El juego funciona en la Neo Geo: pantalla de título, modo demo, tabla de récords, moneda, elección de la música en la radio, salida, carrera, mapa del recorrido, fin de partida e introducción del nombre. Una partida completa funciona sin cuelgues en MAME.</li>
+<li>El juego funciona en la Neo Geo: pantalla de título, modo demo, tabla de récords, moneda, elección de la música en la radio, salida, carrera, mapa del recorrido, fin de partida e introducción del nombre. Partidas que recorren las etapas 1 a 4, bifurcaciones incluidas, funcionan sin cuelgues en MAME.</li>
 <li>Imagen: los sprites del juego (coches, público, carteles, palmeras), los 15 fondos, la carretera con sus cuestas y curvas, y la segunda carretera de las bifurcaciones y de las calzadas separadas.</li>
-<li>Sonido: la música de la radio, los efectos y las voces, grabados del arcade y reproducidos en ADPCM; el motor suena en FM y su tono sigue las revoluciones.</li>
-<li>Pendiente: la velocidad (hoy más o menos la mitad que en el arcade), las etapas siguientes y las llegadas (hasta ahora solo se ha probado la primera etapa), algunos fallos de imagen (una franja de mar bajo el horizonte, las filas de público más lejanas), el ruido de los demás coches, el modo AES, pruebas en hardware real y MiSTer, y después la herramienta de construcción.</li>
+<li>Sonido: la música de la radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), los efectos y las voces, grabados del arcade y reproducidos en ADPCM; el motor suena en FM y su tono sigue las revoluciones. La música ya no se corta cuando el juego se ralentiza.</li>
+<li>Probado en MiSTer: imagen y memoria de vídeo corregidas para el hardware real, sombras en el suelo estables en una pantalla de tubo, HUD ajustado dentro de la zona visible.</li>
+<li>Pendiente: la velocidad (hoy alrededor del 45 % de la del arcade, la prioridad), la llegada de la última etapa (aún nunca jugada), algunos fallos de imagen (en la salida falta parte del público y de las palmeras lejanas; pequeñas rayas blancas en el cielo en MiSTer), el ruido de los demás coches y el sonido del motor por ajustar, el modo AES, pruebas en hardware real, y después la herramienta de construcción.</li>
 </ul>
 <h3>Notas</h3>
 <ul>

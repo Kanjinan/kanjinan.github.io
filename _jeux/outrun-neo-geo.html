@@ -34,20 +34,20 @@ captures:
 <li><strong>La route</strong> : ce que le second programme prépare pour la puce de route est relu et dessiné ligne à ligne par un moteur raster déjà éprouvé sur Neo Geo, une chaîne de sprites que l'on recoupe à chaque ligne d'écran. Une seconde chaîne dessine l'autre route quand la chaussée se sépare.</li>
 <li><strong>Les sprites</strong> : la puce de Sega agrandit et réduit les sprites, la Neo Geo ne sait que les réduire. Les sprites affichés en grand (les palmiers, par exemple) sont donc stockés agrandis en ROM, et le shrink de la Neo Geo fait le reste, dans la limite de 96 sprites par ligne de la Neo Geo.</li>
 </ul>
-<p>Le prix à payer : chacun des deux programmes demande presque un 68000 entier. Pour l'instant, le jeu avance donc à 15 pas par seconde au lieu de 30, soit environ la moitié de la vitesse de l'arcade. Le gagner passera par du code natif à la place des parties les plus lourdes du calcul.</p>
+<p>Le prix à payer : chacun des deux programmes demande presque un 68000 entier. Aujourd'hui, le jeu tourne à un peu moins de la moitié de la vitesse de l'arcade (environ 45 %), en ne renouvelant l'image qu'une fois sur deux. Une partie du calcul (route, sprites) est déjà passée en code natif ; gagner encore en vitesse est la priorité.</p>
 <!--/marche--><h3>Prévu</h3>
 <ul>
-<li>Le jeu arcade complet : les 5 étapes, les 15 décors, les embranchements et les 5 fins</li>
-<li>La musique d'origine au choix à la radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), les bruitages et les voix, enregistrés depuis l'arcade et joués en ADPCM par le YM2610</li>
+<li>Le jeu arcade complet, jusqu'aux 5 arrivées</li>
 <li>Les réglages MVS dans le menu du BIOS et le mode AES</li>
-<li>Des tests sur le vrai matériel et sur MiSTer</li>
+<li>Des tests sur le vrai matériel, puis l'outil de construction de la ROM dans le navigateur</li>
 </ul>
 <h3>État actuel</h3>
 <ul>
-<li>Le jeu tourne sur la Neo Geo : écran titre, mode démo, table des records, pièce, choix de la musique à la radio, départ, course, carte du parcours, fin de partie et saisie du nom. Une partie complète tourne sans plantage dans MAME.</li>
+<li>Le jeu tourne sur la Neo Geo : écran titre, mode démo, table des records, pièce, choix de la musique à la radio, départ, course, carte du parcours, fin de partie et saisie du nom. Des parties qui traversent les étapes 1 à 4, embranchements compris, tournent sans plantage dans MAME.</li>
 <li>Image : les sprites du jeu (voitures, foule, panneaux, palmiers), les 15 décors de fond, la route avec son relief et ses virages, et la seconde route des embranchements et des chaussées séparées.</li>
-<li>Son : les musiques de la radio, les bruitages et les voix, enregistrés depuis l'arcade et joués en ADPCM ; le moteur est joué en FM et sa note suit le régime.</li>
-<li>Reste à faire : la vitesse (environ la moitié de celle de l'arcade aujourd'hui), les étapes suivantes et les arrivées (seule la première étape a été testée jusqu'ici), quelques défauts d'affichage (bande de mer sous l'horizon, rangées de foule les plus lointaines), les bruits des autres voitures, le mode AES, des tests sur vrai matériel et sur MiSTer, puis l'outil de construction.</li>
+<li>Son : les musiques de la radio (<em>Magical Sound Shower</em>, <em>Passing Breeze</em>, <em>Splash Wave</em>), les bruitages et les voix, enregistrés depuis l'arcade et joués en ADPCM ; le moteur est joué en FM et sa note suit le régime. La musique ne se coupe plus quand le jeu ralentit.</li>
+<li>Testé sur MiSTer : image et mémoire vidéo corrigées pour le vrai matériel, ombres au sol stables sur un écran cathodique, HUD resserré dans la zone visible.</li>
+<li>Reste à faire : la vitesse (environ 45 % de celle de l'arcade aujourd'hui, la priorité), l'arrivée de la dernière étape (jamais encore jouée), quelques défauts d'affichage (au départ, une partie de la foule et des palmiers lointains manquent ; de petits traits blancs dans le ciel sur MiSTer), les bruits des autres voitures et le son du moteur à régler, le mode AES, des tests sur vrai matériel, puis l'outil de construction.</li>
 </ul>
 <h3>Notes</h3>
 <ul>

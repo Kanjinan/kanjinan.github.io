@@ -31,16 +31,7 @@ captures:
 <!--marche--><h3>How it works</h3>
 <p>It is not a remake or a re-creation: <strong>the original 68000 program runs as-is on the Neo Geo</strong>. The CPS1 board and the Neo Geo both use a Motorola 68000, so the game logic, enemies, timing and difficulty stay those of the arcade. Only the hardware accesses change: each instruction that touches the CPS1 video chips, inputs or sound is redirected to a translation layer that rebuilds the picture on Neo Geo hardware.</p>
 <p>This is the same technique as my <a href="{{ '/en/games/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> and <a href="{{ '/en/games/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> ports, with two extra challenges: the 68000 in <em>The Punisher</em> already runs at 12 MHz, like the Neo Geo's, so there is no headroom at all for the translation, and its 1.5 MB program spills into the area where the Neo Geo puts its RAM.</p>
-<!--/marche--><h3>Planned</h3>
-<ul>
-<li>The complete arcade game, all stages and bosses, at 60 fps</li>
-<li>Simultaneous two-player mode (Punisher and Nick Fury)</li>
-<li>The original music and sound effects (QSound), recorded from the arcade game and played back as ADPCM by the YM2610</li>
-<li>The 384-pixel CPS1 screen reframed to 320 pixels, with a rearranged HUD</li>
-<li>MVS settings in the BIOS menu, AES mode (credits on START and pause) and an options screen at boot</li>
-<li>Testing on real hardware</li>
-</ul>
-<h3>Current status</h3>
+<!--/marche--><h3>Current status</h3>
 <ul>
 <li>The whole game runs on the Neo Geo, with one or two players: warning screen, intro, title screen, Top 50, character select, every stage, continue screen, GAME OVER and ending.</li>
 <li>Every stage runs without crashing (12,000 frames per stage in MAME, grenades included); booting confirmed on MiSTer (MVS mode).</li>
@@ -48,12 +39,13 @@ captures:
 <li>Sound: music and sound effects recorded from the arcade game, played by the YM2610, with stereo panning and looping effects.</li>
 <li>Screen reframed to 320 pixels: the whole HUD fits in the visible area of a CRT, rearranged according to the number of players; over-wide texts re-laid out; continue screen and countdown in place.</li>
 <li>The game's anti-tampering check is satisfied: from stage 2 on, enemies no longer die on their own.</li>
-<li>CPS1 display priorities rendered (palm trees, the stage 1 bus in front of the characters); much smoother red grenade flash; a freeze during the Scully fight fixed.</li>
+<li>CPS1 display priorities rendered (palm trees, the stage 1 bus in front of the characters); much smoother red grenade flash; the likely cause of a freeze during the Scully fight fixed.</li>
 <li>In-game slowdowns cut by about a third; intro identical to the original frame by frame.</li>
 <li>Version 0.2: smoother big fights; on very busy screens (over 96 sprites on a line, the Neo Geo limit), background enemies now drop out first, no longer the player or the foreground scenery; the stage 3 bar stools and counter in front of the characters; attract mode sound on by default; the shifting Top 50 list fixed.</li>
 <li>Version 0.3: all the sound now fits in a single 16 MB sound ROM (music at 12,500 Hz instead of 14,000); the tool therefore also provides Darksoft and BackBit versions.</li>
-<li>MVS only for now: in AES (console) mode, a message asks you to switch the system to MVS.</li>
-<li>Still to do: some slowdowns in very busy scenes, some priority effects, the left-pointing GO sign, the ending credits text, AES mode and options, testing on real hardware.</li>
+<li>In the next version: character choice (Punisher or Nick Fury) on the PRESS START screen, even in single-player; with two players, the second one takes the other character.</li>
+<li>MVS only: in AES (console) mode, a message asks you to switch the system to MVS. AES mode isn't possible for now, because the port needs the MVS backup RAM.</li>
+<li>Still to do: slowdowns (about 14% of frames late in automated games, the Guardroid boss very slow), the text during the Guardroid fight, the left-pointing GO sign, a few misplaced texts outside free play (continue screen, character select), recentring the ending credits, some priority effects, checking the items dropped by enemies, feedback on real hardware.</li>
 </ul>
 <h3>Notes</h3>
 <ul>

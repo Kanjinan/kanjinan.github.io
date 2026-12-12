@@ -35,23 +35,15 @@ captures:
 <!--marche--><h3>How it works</h3>
 <p>This is neither a remake nor a recreation: <strong>the original 68000 program runs as is on the Neo Geo</strong>. The CPS1 board and the Neo Geo both have a Motorola 68000, so the game logic, the enemies, the pacing and the difficulty stay those of the arcade. Only the hardware accesses change: every instruction that touches the CPS1 video chips, controls or sound is redirected to a translation layer that rebuilds the picture on the Neo Geo hardware.</p>
 <p>It is the same technique as my ports of <a href="{{ '/en/games/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a>, <a href="{{ '/en/games/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a> and <a href="{{ '/en/games/the-punisher-neo-geo/' | relative_url }}">The Punisher</a>. <em>Willow</em> is very close to <em>U.N. Squadron</em>: same board generation, same sound circuit, and a 10 MHz 68000 that leaves room for the translation on the Neo Geo's 12 MHz 68000.</p>
-<!--/marche--><h3>Planned</h3>
-<ul>
-<li>The complete arcade game, all 6 stages and all bosses, at 60 frames per second</li>
-<li>Willow and Madmartigan in turn, with the spells, the swords and the shops</li>
-<li>The original music, sound effects and voices, recorded from the arcade and played as ADPCM by the YM2610</li>
-<li>The CPS1's 384 px screen cropped to 320 px, with a rearranged HUD</li>
-<li>MVS settings in the BIOS menu, AES mode (credits on START and pause) and an options screen at startup</li>
-<li>Tests on real hardware</li>
-</ul>
-<h3>Current status</h3>
+<!--/marche--><h3>Current status</h3>
 <ul>
 <li>The game runs from start to finish on the Neo Geo: intro, title screen, kingdom map, all 6 stages with their bosses, the wizard's shops, continue screen, GAME OVER and the ending with the credits.</li>
-<li>Every stage runs without crashing in MAME, as Willow or Madmartigan; a menu at startup lets you pick the starting stage.</li>
+<li>Every stage runs without crashing in MAME, as Willow or Madmartigan.</li>
+<li>An options screen at startup: difficulty (8 levels), lives, vitality, continue, free play and starting stage. NK logo at boot; on AES, free play by default and SELECT to insert a coin.</li>
 <li>Sound: music, sound effects and voices recorded from the arcade and played by the YM2610, following the arcade's cues (bosses, end of stage, continue, demo mode) with the music fade-outs; long tracks with no exact loop got a custom loop.</li>
 <li>Screen cropped to 320 px with a margin for CRT TVs: HUD, text and dialogue fit in the visible area; the shop, the map and the end credits are squeezed to 3/4 of their width so they show in full; the WILLOW logo and the stage names were redone to fit on screen.</li>
-<li>Slowdown greatly reduced: the stage 1 boss fight runs at over 90% of arcade speed, and sprite conversion was optimised for the busiest bosses (the stage 5 boss now slows down on 19% of frames, down from 32%).</li>
-<li>Still to do: the remaining slowdown in very busy scenes (stage 4 and 6 bosses still to be measured), AES mode, tests on real hardware.</li>
+<li>Slowdown greatly reduced: the stage 1 boss fight runs at over 90% of arcade speed, and sprite conversion was optimised for the busiest bosses (the stage 5 boss now slows down on 19% of frames, down from 32%; the stage 3 boss on 17%, down from 22%); the stage 2 demo, the forest on horseback, goes from 65% to 77% of arcade speed.</li>
+<li>Still to do: the remaining slowdown (stage 5 boss, the stage 2 chase on about 20% of frames; stage 4 and 6 bosses still to be measured), pause on AES, settings in the MVS BIOS menu, an exact loop for two music tracks, feedback on real hardware.</li>
 </ul>
 <h3>Notes</h3>
 <ul>

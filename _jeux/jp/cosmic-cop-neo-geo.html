@@ -18,8 +18,6 @@ captures:
   - /images/jeux/cosmic-cop-neo-geo/portage-5.png
   - /images/jeux/cosmic-cop-neo-geo/portage-6.png
 ---
-<p><strong>Cosmic Cop Neo : la police de l'espace d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
-<p>Mon prochain portage : le jeu arcade <em>Cosmic Cop</em> (Irem, 1991 ; <em>Armed Police Unit Gallop</em> au Japon) vers la Neo Geo (MVS/AES). Un shoot'em up horizontal au-dessus d'une ville futuriste, avec une idée originale : plus le vaisseau avance vers la droite de l'écran, plus le décor défile vite. À vous de choisir entre foncer et prendre le temps de viser.</p>
 <p><strong>Cosmic Cop Neo：アイレムの宇宙警察がネオジオに登場（ファンプロジェクト、開発中）</strong></p>
 <p>次の移植作品は、アーケードゲーム『<em>コズミックコップ</em>』（アイレム、1991年。日本では『<em>ギャロップ アームドポリスユニット</em>』）のネオジオ（MVS/AES）版です。未来都市の上空を舞台にした横スクロールシューティングで、自機が画面の右に進むほど背景のスクロールが速くなるという独特のアイデアがあります。突き進むか、じっくり狙うかはプレイヤー次第です。</p>
 <!--marche--><h3>仕組み</h3>
@@ -39,10 +37,12 @@ captures:
 </ul>
 <h3>現在の状況</h3>
 <ul>
-<li>2026年12月11日にプロジェクトを開始しました。ステージ1の最初のデモがすでにネオジオで動いています。都市とレールが2枚の面でスクロールし、その速度はアーケード版と同じく自機の位置で決まります。</li>
-<li>自機はジョイスティックで操作して射撃でき、ステージ前半の敵が出現し、撃ち落とすと爆発します。ホーミングミサイルはプレイヤーを狙ってきます。</li>
-<li>オリジナルと同じく、接触すると自機は破壊されます。爆発、暗転、「PLAYER 1 READY」、残機3からGAME OVERまで再現しています。</li>
-<li>今後の作業：ステージ後半とボス、破壊できる壁、色のサイクル、HUD、パワーアップした武器、サウンド（現在は無音）、そして残りのステージ。</li>
+<li>2026年12月11日にプロジェクトを開始しました。ステージ1（都市）とステージ2（工場）が、ボスとMISSION COMPLETEを含めてネオジオで最後までプレイできます。ステージ2の後はステージ1に戻ります。</li>
+<li>背景はアーケード版と同じく、自機の位置で決まる速度でスクロールします。ステージ2では坂に沿って縦にもスクロールし、壁が自機を押し戻したり押しつぶしたりします。</li>
+<li>敵はオリジナルと同じように出現し（ステージ2では549体）、ホーミングミサイルも再現しています。レンガの壁は撃ったり無理に通り抜けようとしたりすると、ひび割れてから崩れます。ステージ1のボス（弱点、続いて本体）と、水上に現れるステージ2のボス（2つのポッド）も実装済みです。</li>
+<li>オリジナルと同じく、接触すると自機は破壊されます。爆発、「PLAYER 1 READY」、オリジナルと同じ復帰ポイントからの再開、残機3からGAME OVERまで再現しています。</li>
+<li>現在の制限：敵とボスはプレイヤーに反応せずオリジナルの軌道をたどるだけで、弾は背景をすり抜け、ボスのエリアの右側が切れています。ステージ1の前半と後半のつなぎは仮のフェードです。最も負荷の高い場面では約15％のフレーム落ちがあります。</li>
+<li>今後の作業：サウンド（現在は無音）、HUD、パワーアップした武器、色のサイクルと稲妻、クレジットとアトラクトモード（現在はゲームが自動で始まります）、そしてステージ3以降。</li>
 </ul>
 <h3>注意事項</h3>
 <ul>
