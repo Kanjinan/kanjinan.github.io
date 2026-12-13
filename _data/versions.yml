@@ -1,6 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
 daimakaimura-neo-geo:
+  - v: "1.3"
+    date: "2026-12-13"
+    fr: "Corrections sur vraie console (gels avec écran rouge, bandes jaunes après START GAME) et sur écran cathodique (Arthur ne sort plus de l'écran à gauche, défilement de la carte des stages), démo de l'intro réparée en mode AES."
+    en: "Fixes on real hardware (freezes with a red screen, yellow bands after START GAME) and on CRT screens (Arthur no longer walks off the left edge, stage map scrolling), intro demo fixed in AES mode."
+    de: "Korrekturen auf echter Hardware (Hänger mit rotem Bildschirm, gelbe Streifen nach START GAME) und auf Röhrenfernsehern (Arthur läuft nicht mehr links aus dem Bild, Bildlauf der Stage-Karte), Intro-Demo im AES-Modus repariert."
+    es: "Correcciones en consola real (bloqueos con pantalla roja, franjas amarillas tras START GAME) y en televisores CRT (Arthur ya no sale de la pantalla por la izquierda, desplazamiento del mapa de fases), demo de la intro reparada en modo AES."
+    ja: "実機での修正（赤い画面でのフリーズ、START GAME後の黄色い帯）とブラウン管での修正（アーサーが画面左端からはみ出さない、ステージマップのスクロール）、AESモードのイントロデモを修正。"
   - v: "1.2"
     date: "2026-12-04"
     fr: "Moins de ralentissements : la traduction du matériel CPS1 vers la Neo Geo travaille moins à chaque image."
