@@ -1,5 +1,5 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "romset": {
   "wle_30.11f": "15372aa2",
   "wle_35.11h": "2e64623b",
@@ -21,9 +21,9 @@
  },
  "prg_sha1": "4983ebbd9e5a059144f1039d73d70f1986c292a7",
  "layout": {
-  "pal_lut": 1103528,
-  "s1_tab": 1234600,
-  "hi_tab": 1250984
+  "pal_lut": 1105448,
+  "s1_tab": 1236520,
+  "hi_tab": 1252904
  },
  "title_logo": [
   [
@@ -1030,7 +1030,7 @@
   ]
  ],
  "sha1": {
-  "p1": "a2a0030fb4986d12b08a77ece04ebfc25c2c6624",
+  "p1": "b8bc46288e7fca247f3e16ce2c8a0eb4fa470b13",
   "c1": "4bad17c13808b3402c68eda9d188a32a659e28e4",
   "c2": "b5628d0cf52083e9aceed2918fa6a8a7befee90a",
   "s1": "50179c822fd5dd4c14ac32930f807c066fc4aaae",

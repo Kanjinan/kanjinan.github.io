@@ -1,0 +1,22 @@
+---
+title: "Willow Neo 1.1: Korrekturen für echte Hardware und Röhrenfernseher"
+layout: post
+date: 2026-12-13 11:00:00 +0000
+jeu: willow-neo-geo
+ref: "willowneo-2026-12-13-v11"
+---
+<p>Version 1.1 wird direkt im Browser erstellt, auf der <a href="{{ '/de/spiele/willow-neo-geo/' | relative_url }}">Seite des Spiels</a>, aus eurem ROM-Set willow.zip. Nur die Programm-ROM (P1) ändert sich: Baut eure ROM einfach neu. Diese Version behebt die Probleme, die ein Spieler auf echter Hardware (AES mit NeoSD Pro) und auf einem Röhrenfernseher gemeldet hat. Vielen Dank!</p>
+<h3>Echte Hardware</h3>
+<ul>
+<li><strong>Verzerrte Bildschirme</strong>: Die meisten Bildschirme außer dem Spiel in Stage 1, der Karte und dem Game Over wurden verzerrt angezeigt, ebenso der obere Bildrand in Stage 2. Das Spiel schrieb zu schnell in den Videospeicher einer echten Neo Geo (Emulatoren bemerken das nicht). Es wartet jetzt so lange wie Ghouls'n Ghosts NEO, das auf echter Hardware bereits bestätigt ist. Schickt mir bitte ein Foto, falls das Problem bleibt.</li>
+<li><strong>Sichererer Start</strong>: Wie bei Ghouls'n Ghosts NEO 1.3 löscht das Spiel vor dem Start seinen gesamten RAM und Videospeicher, denn eine echte Konsole tut das weder beim Reset noch bei der Rückkehr aus dem NeoSD-Menü.</li>
+</ul>
+<h3>Röhrenfernseher</h3>
+<ul>
+<li><strong>Die Spielfigur konnte aus dem Bild laufen</strong>, zum Beispiel links beim Boss von Stage 1: Das Arcade-Bild ist 384 px breit, das der Neo Geo 320, und die ursprünglichen Grenzen lagen im abgeschnittenen Bereich. Wenn der Bildschirm feststeht (Stage-Beginn, Zwischenboss, Boss), bleibt die Figur jetzt etwa zehn Pixel vor den Rändern stehen.</li>
+</ul>
+<h3>Namenseingabe</h3>
+<ul>
+<li>Der Highscore-Bildschirm war unvollständig: Es fehlten das Buchstabenraster (die unteren Reihen waren unerreichbar), die Punktzahl in großen Ziffern und die Spielernummer, und der Countdown stand still. Jetzt erscheint alles wie in der Arcade-Version, und alle Buchstaben sind wählbar.</li>
+</ul>
+<p>Schickt mir weiter eure Rückmeldungen, auf echter Hardware wie auf MiSTer!</p>

@@ -140,6 +140,13 @@ un-squadron-neo-geo:
     es: "Primera versión de prueba."
     ja: "最初のテスト版。"
 willow-neo-geo:
+  - v: "1.1"
+    date: "2026-12-13"
+    fr: "Corrections sur vraie console (écrans déformés, démarrage plus sûr) et sur écran cathodique (le joueur ne sort plus de l'écran), saisie du nom aux records complète."
+    en: "Fixes on real hardware (garbled screens, safer start-up) and on CRT screens (the player no longer walks off the screen), complete high score name entry."
+    de: "Korrekturen auf echter Hardware (verzerrte Bildschirme, sichererer Start) und auf Röhrenfernsehern (die Spielfigur läuft nicht mehr aus dem Bild), vollständige Namenseingabe bei den Highscores."
+    es: "Correcciones en consola real (pantallas deformadas, arranque más seguro) y en televisores CRT (el jugador ya no sale de la pantalla), introducción del nombre en los récords completa."
+    ja: "実機での修正（画面の乱れ、より安全な起動）とブラウン管での修正（プレイヤーが画面外に出ない）、ハイスコアのネームエントリーを完全に表示。"
   - v: "1.0"
     date: "2026-12-11"
     fr: "Première version : le jeu complet, avec Willow comme avec Madmartigan, à construire dans le navigateur."

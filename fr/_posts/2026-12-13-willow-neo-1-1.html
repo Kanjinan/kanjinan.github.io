@@ -1,0 +1,22 @@
+---
+title: "Willow Neo 1.1 : corrections sur vraie console et écran cathodique"
+layout: post
+date: 2026-12-13 11:00:00 +0000
+jeu: willow-neo-geo
+ref: "willowneo-2026-12-13-v11"
+---
+<p>La version 1.1 se construit directement dans le navigateur, sur la <a href="{{ '/jeux/willow-neo-geo/' | relative_url }}">page du jeu</a>, à partir de votre romset willow.zip. Seule la ROM du programme (P1) change : reconstruisez simplement votre ROM. Cette version corrige les problèmes signalés par un joueur sur vraie console (AES avec NeoSD Pro) et sur écran cathodique. Merci à lui !</p>
+<h3>Vraie console</h3>
+<ul>
+<li><strong>Écrans déformés</strong> : la plupart des écrans, en dehors du jeu au stage 1, de la carte et du game over, s'affichaient déformés, ainsi que le haut de l'écran au stage 2. Le jeu écrivait trop vite dans la mémoire vidéo pour une vraie Neo Geo (les émulateurs ne le voient pas). Il attend maintenant le même délai que Ghouls'n Ghosts NEO, déjà validé sur vraie console. Envoyez-moi une photo si le problème persiste chez vous.</li>
+<li><strong>Démarrage plus sûr</strong> : comme pour Ghouls'n Ghosts NEO 1.3, le jeu efface toute sa RAM et sa mémoire vidéo avant de démarrer, car une vraie console ne le fait pas au reset ni au retour du menu du NeoSD.</li>
+</ul>
+<h3>Écran cathodique</h3>
+<ul>
+<li><strong>Le joueur sortait de l'écran</strong>, par exemple à gauche contre le boss du stage 1 : l'image de l'arcade fait 384 px de large et celle de la Neo Geo 320, et les limites d'origine tombaient dans la partie coupée. Quand l'écran est bloqué (début de stage, demi-boss, boss), le joueur s'arrête maintenant à une dizaine de pixels des bords.</li>
+</ul>
+<h3>Saisie du nom</h3>
+<ul>
+<li>L'écran des records était incomplet : il manquait la grille de lettres (les rangées du bas étaient inaccessibles), le score en gros chiffres et le numéro du joueur, et le compte à rebours restait figé. Tout s'affiche maintenant comme sur l'arcade, et toutes les lettres sont accessibles.</li>
+</ul>
+<p>Continuez à m'envoyer vos retours, sur vrai matériel comme sur MiSTer !</p>

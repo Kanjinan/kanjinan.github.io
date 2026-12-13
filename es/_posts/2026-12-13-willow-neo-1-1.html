@@ -1,0 +1,22 @@
+---
+title: "Willow Neo 1.1: correcciones para consola real y televisores CRT"
+layout: post
+date: 2026-12-13 11:00:00 +0000
+jeu: willow-neo-geo
+ref: "willowneo-2026-12-13-v11"
+---
+<p>La versión 1.1 se construye directamente en el navegador, en la <a href="{{ '/es/juegos/willow-neo-geo/' | relative_url }}">página del juego</a>, a partir de tu romset willow.zip. Solo cambia la ROM del programa (P1): basta con reconstruir tu ROM. Esta versión corrige los problemas señalados por un jugador en consola real (AES con NeoSD Pro) y en un televisor CRT. ¡Gracias!</p>
+<h3>Consola real</h3>
+<ul>
+<li><strong>Pantallas deformadas</strong>: la mayoría de las pantallas, salvo el juego en la fase 1, el mapa y el game over, se veían deformadas, igual que la parte superior de la pantalla en la fase 2. El juego escribía demasiado rápido en la memoria de vídeo para una Neo Geo real (los emuladores no lo notan). Ahora espera lo mismo que Ghouls'n Ghosts NEO, ya validado en consola real. Envíame una foto si el problema continúa.</li>
+<li><strong>Arranque más seguro</strong>: como en Ghouls'n Ghosts NEO 1.3, el juego borra toda su RAM y su memoria de vídeo antes de arrancar, porque una consola real no lo hace al reiniciar ni al volver del menú del NeoSD.</li>
+</ul>
+<h3>Televisores CRT</h3>
+<ul>
+<li><strong>El jugador podía salir de la pantalla</strong>, por ejemplo por la izquierda contra el jefe de la fase 1: la imagen de la recreativa mide 384 px de ancho y la de la Neo Geo 320, y los límites originales caían en la parte recortada. Cuando la pantalla está fija (inicio de fase, semijefe, jefe), el jugador se detiene ahora a unos diez píxeles de los bordes.</li>
+</ul>
+<h3>Introducción del nombre</h3>
+<ul>
+<li>La pantalla de récords estaba incompleta: faltaban la cuadrícula de letras (las filas de abajo eran inaccesibles), la puntuación en cifras grandes y el número del jugador, y la cuenta atrás se quedaba parada. Ahora todo aparece como en la recreativa y todas las letras se pueden elegir.</li>
+</ul>
+<p>¡Sigue enviándome tus comentarios, tanto en hardware real como en MiSTer!</p>
