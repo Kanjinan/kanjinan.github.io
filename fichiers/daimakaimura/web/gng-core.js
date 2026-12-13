@@ -1,5 +1,5 @@
 // Ghouls'n Ghosts NEO : constructeur dans le navigateur (moteur pour fichiers/web/ui.js).
-// Traduction de builder.py (outil Python 1.2) ; partie commune : fichiers/web/cps1/cps1-port.js.
+// Traduction de builder.py (outil Python 1.3) ; partie commune : fichiers/web/cps1/cps1-port.js.
 import { buildPort } from "../../web/cps1/cps1-port.js";
 import { loadProgram, buildGfx, buildP1 } from "./gng-gfx.js";
 
@@ -7,7 +7,7 @@ export const accept = ".zip";
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "gng-1.2.json", game: "ghoulsneo", set: "ghouls", env: "GNG",
+    base: import.meta.url, manifest: "gng-1.3.json", game: "ghoulsneo", set: "ghouls", env: "GNG",
     label: "Ghouls'n Ghosts (MAME ghouls, World)", neoTitle: "Ghouls n Ghosts", neoName: "Ghouls n Ghosts.neo",
     zipTitle: "Ghouls n Ghosts NEO", description: "Ghouls'n Ghosts (Neo Geo port)", ngh: 0x0778, loadProgram,
     async parts(roms, prg, man) {
