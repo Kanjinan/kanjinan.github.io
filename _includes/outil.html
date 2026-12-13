@@ -15,6 +15,7 @@
     <p class="wb-result"></p>
     {% if page.outil_web_sources %}<p class="meta"><a href="{{ page.outil_web_sources | relative_url }}">{{ t.wb.sources }}</a></p>{% endif %}
   </div>
+  {% include versions.html %}
   <div class="faq">
     <h3>❓ {{ t.faq_title }}</h3>
     {% assign rs = page.outil_web_romset | default: page.outil_romset %}
@@ -24,7 +25,6 @@
     {% for f in t.faq %}<details><summary>{{ f.q }}</summary>{{ f.a }}</details>
     {% endfor %}
   </div>
-  {% include versions.html %}
   <script type="module" src="{% if page.outil_web_engine %}{{ '/fichiers/web/ui.js' | relative_url }}{% else %}{{ page.outil_web | relative_url }}{% endif %}"></script>
 {% endif %}
 {% if page.outil %}
