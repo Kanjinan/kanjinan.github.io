@@ -12,7 +12,7 @@ import { buildGfx } from "./loht-gfx.js";
 import { encodeVoices } from "./loht-sound.js";
 
 export const accept = ".zip";
-const VERSION = "1.0";
+const VERSION = "1.1";
 const m72 = (f) => new URL("../../web/m72/" + f, import.meta.url);
 
 /** resample (pocketfft de numpy) via WebAssembly, pour les voix */

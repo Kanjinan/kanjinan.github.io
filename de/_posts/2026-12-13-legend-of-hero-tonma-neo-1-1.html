@@ -1,0 +1,24 @@
+---
+title: "Legend of Hero Tonma Neo 1.1: Musik für Stage 5 und Korrekturen für echte Hardware"
+layout: post
+date: 2026-12-13 14:00:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-13-v11"
+---
+<p>Version 1.1 wird direkt im Browser erstellt, auf der <a href="{{ '/de/spiele/legend-of-hero-tonma-neo-geo/' | relative_url }}">Seite des Spiels</a>, aus eurem ROM-Set <code>loht.zip</code> und dem BIOS <code>neogeo.zip</code>. Programm und Ton ändern sich: Baut eure ROM einfach neu. Diese Version behebt die Probleme, die Spieler auf echter Hardware (AES mit NeoSD Pro), auf MiSTer und auf einem Röhrenfernseher gemeldet haben. Vielen Dank!</p>
+<h3>Ton</h3>
+<ul>
+<li><strong>Stage 5 war stumm</strong>: Auf dem Automaten hat seine Musik die Nummer 0, und meine Liste der Musikstücke begann bei 1. Sie wird jetzt wie die anderen aufgenommen: Die Portierung spielt alle 15 Musikstücke der Arcade-Fassung.</li>
+</ul>
+<h3>Echte Hardware</h3>
+<ul>
+<li><strong>Quadrate bei Übergängen</strong> (nach der Karte, vor READY): Das Spiel löschte die Kulisse Kachel für Kachel und zeichnete sie neu, während das Bild angezeigt wurde. Ein Emulator wie MAME zeigt nur das fertige Bild, eine echte Konsole oder ein MiSTer zeigen alles. Die Kulisse wird jetzt währenddessen versteckt und erscheint erst, wenn sie vollständig ist. Sagt mir Bescheid, falls ihr auf dem MiSTer noch etwas seht.</li>
+<li><strong>Sichererer Start</strong>: Wie bei meinen anderen Portierungen wird der Videospeicher vor dem Logo vollständig gelöscht, denn eine echte Konsole setzt beim Einschalten nichts zurück.</li>
+<li>Auf dem AES wurden verzerrte Bildschirme gemeldet; in MAME kann ich sie nicht nachstellen. Falls ihr sie seht, würde mir ein Foto sehr helfen.</li>
+</ul>
+<h3>Röhrenfernseher</h3>
+<ul>
+<li><strong>Die Spielfigur konnte aus dem Bild laufen</strong>, wenn der Bildschirm feststeht (Levelanfang, Bosse): Das Arcade-Bild ist 384 px breit, das der Neo Geo 320, und die ursprüngliche Grenze lag im abgeschnittenen Teil. Die Figur bleibt jetzt am Bildrand stehen.</li>
+<li><strong>Der Bildschirm BEST 5 PLAYERS</strong> der Namenseingabe passt jetzt vollständig in den sichtbaren Bereich eines Röhrenfernsehers.</li>
+</ul>
+<p>Schickt mir weiter eure Rückmeldungen, auf echter Hardware wie auf MiSTer!</p>

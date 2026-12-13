@@ -1,0 +1,24 @@
+---
+title: "Legend of Hero Tonma Neo 1.1 : la musique du stage 5 et des corrections sur vrai matériel"
+layout: post
+date: 2026-12-13 14:00:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-13-v11"
+---
+<p>La version 1.1 se construit directement dans le navigateur, sur la <a href="{{ '/jeux/legend-of-hero-tonma-neo-geo/' | relative_url }}">page du jeu</a>, à partir de votre romset <code>loht.zip</code> et du BIOS <code>neogeo.zip</code>. Le programme et le son changent : reconstruisez simplement votre ROM. Cette version corrige les problèmes signalés par des joueurs sur vraie console (AES avec NeoSD Pro), sur MiSTer et sur écran cathodique. Merci à eux !</p>
+<h3>Le son</h3>
+<ul>
+<li><strong>Le stage 5 était muet</strong> : sur la borne, sa musique porte le numéro 0, et mon relevé des musiques commençait à 1. Elle est maintenant enregistrée comme les autres : le portage joue les 15 musiques de l'arcade.</li>
+</ul>
+<h3>Vrai matériel</h3>
+<ul>
+<li><strong>Des carrés pendant les transitions</strong> (après la carte, avant READY) : le jeu effaçait puis redessinait le décor case par case pendant que l'image était affichée. Un émulateur comme MAME ne montre que l'image terminée, une vraie console ou un MiSTer montrent tout. Le décor est maintenant caché pendant ces opérations et réapparaît une fois complet. Dites-moi si vous voyez encore quelque chose sur MiSTer.</li>
+<li><strong>Démarrage plus sûr</strong> : comme pour mes autres portages, la mémoire vidéo est entièrement effacée avant le logo, car une vraie console ne remet rien à zéro au démarrage.</li>
+<li>Des écrans déformés m'ont été signalés sur AES ; je n'arrive pas à les reproduire dans MAME. Si vous les voyez, une photo m'aiderait beaucoup.</li>
+</ul>
+<h3>Écran cathodique</h3>
+<ul>
+<li><strong>Le joueur sortait de l'écran</strong> quand celui-ci est bloqué (début de niveau, boss) : l'image de l'arcade fait 384 px de large et celle de la Neo Geo 320, et la limite d'origine tombait dans la partie coupée. Le joueur s'arrête maintenant au bord de l'image.</li>
+<li><strong>L'écran BEST 5 PLAYERS</strong> de la saisie du nom tient maintenant entièrement dans la zone visible d'un écran cathodique.</li>
+</ul>
+<p>Continuez à m'envoyer vos retours, sur vrai matériel comme sur MiSTer !</p>

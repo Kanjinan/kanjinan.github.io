@@ -1,0 +1,24 @@
+---
+title: "Legend of Hero Tonma Neo 1.1: stage 5 music and real hardware fixes"
+layout: post
+date: 2026-12-13 14:00:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-13-v11"
+---
+<p>Version 1.1 is built right in your browser, on the <a href="{{ '/en/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">game page</a>, from your <code>loht.zip</code> romset and the <code>neogeo.zip</code> BIOS. The program and the sound change: just rebuild your ROM. This version fixes the problems reported by players on real hardware (AES with NeoSD Pro), on MiSTer and on a CRT screen. Thank you!</p>
+<h3>Sound</h3>
+<ul>
+<li><strong>Stage 5 had no music</strong>: on the cabinet its track is number 0, and my list of tracks started at 1. It is now recorded like the others: the port plays all 15 arcade tracks.</li>
+</ul>
+<h3>Real hardware</h3>
+<ul>
+<li><strong>Squares during transitions</strong> (after the map, before READY): the game cleared and redrew the scenery tile by tile while the picture was on screen. An emulator like MAME only shows the finished frame, a real console or a MiSTer shows everything. The scenery is now hidden during these steps and comes back once complete. Let me know if you still see anything on MiSTer.</li>
+<li><strong>Safer start-up</strong>: as in my other ports, video memory is fully cleared before the logo, since a real console resets nothing at power-on.</li>
+<li>Garbled screens were reported on AES; I cannot reproduce them in MAME. If you see them, a photo would help a lot.</li>
+</ul>
+<h3>CRT screens</h3>
+<ul>
+<li><strong>The player could walk off the screen</strong> when it is locked (start of a level, bosses): the arcade picture is 384 px wide and the Neo Geo's 320, and the original limit fell in the cropped part. The player now stops at the edge of the picture.</li>
+<li><strong>The BEST 5 PLAYERS screen</strong> of the name entry now fits entirely in the visible area of a CRT screen.</li>
+</ul>
+<p>Keep sending me your feedback, on real hardware as well as on MiSTer!</p>

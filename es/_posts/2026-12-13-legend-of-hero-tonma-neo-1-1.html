@@ -1,0 +1,24 @@
+---
+title: "Legend of Hero Tonma Neo 1.1: la música del stage 5 y correcciones en hardware real"
+layout: post
+date: 2026-12-13 14:00:00 +0000
+jeu: legend-of-hero-tonma-neo-geo
+ref: "lohtneo-2026-12-13-v11"
+---
+<p>La versión 1.1 se construye directamente en el navegador, en la <a href="{{ '/es/juegos/legend-of-hero-tonma-neo-geo/' | relative_url }}">página del juego</a>, a partir de tu romset <code>loht.zip</code> y de la BIOS <code>neogeo.zip</code>. Cambian el programa y el sonido: basta con reconstruir tu ROM. Esta versión corrige los problemas señalados por jugadores en consola real (AES con NeoSD Pro), en MiSTer y en un televisor CRT. ¡Gracias!</p>
+<h3>Sonido</h3>
+<ul>
+<li><strong>El stage 5 no tenía música</strong>: en la recreativa su música lleva el número 0, y mi lista de músicas empezaba en 1. Ahora se graba como las demás: el port reproduce las 15 músicas del arcade.</li>
+</ul>
+<h3>Hardware real</h3>
+<ul>
+<li><strong>Cuadrados durante las transiciones</strong> (después del mapa, antes de READY): el juego borraba y volvía a dibujar el decorado casilla por casilla mientras la imagen se mostraba. Un emulador como MAME solo muestra la imagen terminada; una consola real o un MiSTer lo muestran todo. Ahora el decorado se oculta durante esas operaciones y vuelve a aparecer cuando está completo. Avísame si todavía ves algo en MiSTer.</li>
+<li><strong>Arranque más seguro</strong>: como en mis otros ports, la memoria de vídeo se borra por completo antes del logo, porque una consola real no pone nada a cero al encenderse.</li>
+<li>Se han señalado pantallas deformadas en AES; no consigo reproducirlas en MAME. Si las ves, una foto me ayudaría mucho.</li>
+</ul>
+<h3>Televisores CRT</h3>
+<ul>
+<li><strong>El jugador podía salirse de la pantalla</strong> cuando esta está bloqueada (inicio de nivel, jefes): la imagen del arcade mide 384 px de ancho y la de Neo Geo 320, y el límite original caía en la parte recortada. Ahora el jugador se detiene en el borde de la imagen.</li>
+<li><strong>La pantalla BEST 5 PLAYERS</strong> de la introducción del nombre cabe ahora entera en la zona visible de un televisor CRT.</li>
+</ul>
+<p>¡Sigue enviándome tus comentarios, en hardware real o en MiSTer!</p>

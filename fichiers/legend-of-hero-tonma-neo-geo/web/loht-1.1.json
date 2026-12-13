@@ -1,5 +1,5 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "romset": {
   "tom_c-h0-b.ic40": "a63204b6",
   "tom_c-l0-b.ic37": "e788002f",
@@ -28,12 +28,12 @@
  "sfix": "c2ea0cfd",
  "prg_sha1": "439a8c48824842891388f5215b0b9fe74b0a93ff",
  "sha1": {
-  "p1": "8eb00fba13cbcd16073b157e51d0cb68802b084a",
+  "p1": "2d2df5ba1a09987aad52360d63f3b68af9d2a551",
   "c1": "d307efc786507065f20fe4bd3f101cfff0d44f7b",
   "c2": "9108fb23f6fc96b99bf3e6af39d7831268aaae79",
   "s1": "875fc6755a2d61797acd0817288945a087c3c0e1",
-  "m1": "6fd48c05ea99ce88ceacdf3b9d2f56fc8cef5c75",
-  "v1": "1ba9f9998d20baa8456b85416d3b212644a67f60"
+  "m1": "1f6f6db0999c4ae154d33c6c1f15f6e534316adc",
+  "v1": "b477bf6b56e46d39eb592478d6ce5947f97c55ae"
  },
  "zones": {
   "x86_tab": [
@@ -45,39 +45,40 @@
    466850
   ],
   "x86_text": [
-   481472,
-   577952
+   481880,
+   578366
   ]
  },
  "syms": {
-  "L00b42": 481340,
-  "hook_clear": 481066,
-  "hook_clrplay": 481086,
-  "hook_layers": 481108,
-  "hook_screen": 481192,
-  "hook_stage": 481124,
-  "hook_text": 481234,
-  "hook_title": 481212,
-  "neo_blk1": 480902,
-  "neo_blk2": 480916,
-  "neo_e19a": 481432,
-  "neo_idle": 481264,
+  "L00b42": 481748,
+  "hook_clear": 481414,
+  "hook_clrplay": 481434,
+  "hook_layers": 481456,
+  "hook_screen": 481540,
+  "hook_stage": 481472,
+  "hook_text": 481582,
+  "hook_title": 481560,
+  "hook_xlim": 481612,
+  "neo_blk1": 481250,
+  "neo_blk2": 481264,
+  "neo_e19a": 481840,
+  "neo_idle": 481672,
   "rom_x86": 2097152,
   "sh_spr": 1097728,
   "sh_vram1": 1064960,
   "sh_vram2": 1081344,
-  "x86_bad": 480688,
-  "x86_go": 480652,
+  "x86_bad": 481036,
+  "x86_go": 481000,
   "x86_in": 1108744,
-  "x86_lodsw": 481356,
-  "x86_movsw": 481416,
+  "x86_lodsw": 481764,
+  "x86_movsw": 481824,
   "x86_out": 1108750,
-  "x86_reset": 480704,
-  "x86_sample": 481314,
-  "x86_seg_a2": 480778,
-  "x86_seg_a3": 480714,
-  "x86_sound": 481288,
-  "x86_stosw": 481386
+  "x86_reset": 481052,
+  "x86_sample": 481722,
+  "x86_seg_a2": 481126,
+  "x86_seg_a3": 481062,
+  "x86_sound": 481696,
+  "x86_stosw": 481794
  },
  "ramboot": [
   [
@@ -2071,7 +2072,8 @@
     "1eb86": "hook_layers",
     "1edaa": "hook_layers",
     "1edaf": "hook_layers",
-    "1ec9d": "hook_layers"
+    "1ec9d": "hook_layers",
+    "1dc12": "hook_xlim"
    },
    "after": {
     "1013c": "hook_text",

@@ -66,6 +66,13 @@ in-the-hunt-neo-geo:
     es: "Primera versión: las seis fases hasta el final, el sonido, las armas y las opciones."
     ja: "最初のバージョン：エンディングまでの全6ステージ、サウンド、武器、オプション。"
 legend-of-hero-tonma-neo-geo:
+  - v: "1.1"
+    date: "2026-12-13"
+    fr: "Musique du stage 5 (muet en 1.0), plus de carrés pendant les transitions sur vrai matériel, démarrage plus sûr, le joueur ne sort plus de l'écran sur écran cathodique, écran BEST 5 PLAYERS entièrement visible."
+    en: "Stage 5 music (silent in 1.0), no more squares during transitions on real hardware, safer start-up, the player no longer walks off the screen on CRT screens, BEST 5 PLAYERS screen fully visible."
+    de: "Musik für Stage 5 (in 1.0 stumm), keine Quadrate mehr bei Übergängen auf echter Hardware, sichererer Start, die Spielfigur läuft auf Röhrenfernsehern nicht mehr aus dem Bild, Bildschirm BEST 5 PLAYERS vollständig sichtbar."
+    es: "Música del stage 5 (muda en 1.0), sin cuadrados durante las transiciones en hardware real, arranque más seguro, el jugador ya no sale de la pantalla en televisores CRT, pantalla BEST 5 PLAYERS totalmente visible."
+    ja: "ステージ5の音楽（1.0では無音）、実機での場面転換時の四角いノイズを解消、より安全な起動、ブラウン管でプレイヤーが画面外に出ない、BEST 5 PLAYERS画面をすべて表示。"
   - v: "1.0"
     date: "2026-12-11"
     fr: "Première version : le jeu complet (7 niveaux, son, 2 joueurs, OPTIONS), à construire dans le navigateur."
