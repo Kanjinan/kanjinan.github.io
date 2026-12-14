@@ -1,0 +1,20 @@
+---
+title: "Axel City Saturn: die Portierung beginnt"
+layout: post
+date: 2026-12-14 10:00:00 +0000
+jeu: axel-city-saturn
+ref: "axelcity-2026-12-14-debut"
+---
+<p>Ein neues Projekt und eine neue Konsole im Blog: Ich beginne mit der Portierung von <em>Axel City</em> auf das <strong>Sega Saturn</strong>. Der Fortschritt steht auf der <a href="{{ '/de/spiele/axel-city-saturn/' | relative_url }}">Seite des Spiels</a>.</p>
+<h3>Das Spiel</h3>
+<p><em>Axel City</em> ist ein Windows-Spiel, das mit <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd) erstellt wurde. Diese Software gibt es nur für Windows: Anders als bei meinen Neo-Geo-Portierungen, bei denen das originale Arcade-Programm unverändert läuft, muss hier die Engine für das Saturn neu geschrieben werden und die Spieldaten lesen.</p>
+<h3>Was schon erledigt ist</h3>
+<ul>
+<li>Das Dateiformat des Spiels (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) ist vollständig entschlüsselt: Sprites, Paletten, Sounds, Kompression und die Skriptbefehle, die die Figuren steuern</li>
+<li>Ein Konverter wandelt diese Dateien in ein kompaktes Format für das Saturn um; der Decoder auf der Konsole wurde gegen die PC-Version geprüft</li>
+<li>Ein erster Prototyp läuft im Emulator Kronos: eine Figur, animiert aus ihren Originalskripten, mit korrekt ausgerichteten Trefferzonen (Hitboxen)</li>
+</ul>
+<h3>Wie es weitergeht</h3>
+<p>Bewegung und Controller, eine zweite Figur, Hintergründe, Sounds und dann ein vollständiger Kampf. Die Saturn-Version zielt auf ein Bild von 320×240 und die 4-MB-RAM-Erweiterungskarte. Wie immer werden keine Daten des Originalspiels verbreitet.</p>
+<h3>Wie ich arbeite</h3>
+<p>Ein Hinweis, der für alle meine Portierungen gilt, ob Saturn, Mega Drive oder Neo Geo: Sie entstehen mit <strong>Claude Code</strong>, dem Programmierassistenten von Anthropic, und mir als Orchestrator und Auftraggeber. Ich wähle die Spiele, lege die Ziele und Prioritäten fest, teste und gebe jede Version frei; Claude Code analysiert die Originalprogramme und schreibt den Code und die Werkzeuge.</p>

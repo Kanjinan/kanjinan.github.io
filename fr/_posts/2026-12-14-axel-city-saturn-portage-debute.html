@@ -1,0 +1,20 @@
+---
+title: "Axel City Saturn : le portage commence"
+layout: post
+date: 2026-12-14 10:00:00 +0000
+jeu: axel-city-saturn
+ref: "axelcity-2026-12-14-debut"
+---
+<p>Nouveau chantier, et nouvelle console sur le blog : je commence le portage d'<em>Axel City</em> sur <strong>Sega Saturn</strong>. Tout est suivi sur la <a href="{{ '/jeux/axel-city-saturn/' | relative_url }}">page du jeu</a>.</p>
+<h3>Le jeu</h3>
+<p><em>Axel City</em> est un jeu Windows réalisé avec <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd). Ce logiciel n'existe que sous Windows : contrairement à mes portages Neo Geo, où le programme d'arcade d'origine tourne tel quel, il faut ici réécrire le moteur pour la Saturn et lui faire lire les données du jeu.</p>
+<h3>Ce qui est déjà fait</h3>
+<ul>
+<li>Le format des fichiers du jeu (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) est entièrement décodé : sprites, palettes, sons, compression, et les commandes des scripts qui pilotent les personnages</li>
+<li>Un convertisseur transforme ces fichiers en un format compact pour la Saturn, avec un décodeur côté console vérifié contre la version PC</li>
+<li>Un premier prototype tourne dans l'émulateur Kronos : un personnage animé à partir de ses scripts d'origine, avec ses zones de coups (hitbox) correctement alignées</li>
+</ul>
+<h3>La suite</h3>
+<p>Déplacements et manette, un deuxième personnage, les décors, les sons, puis un combat complet. La version Saturn visera une image de 320×240 et la cartouche d'extension RAM de 4 Mo. Comme toujours, aucune donnée du jeu original ne sera diffusée.</p>
+<h3>Comment je travaille</h3>
+<p>Une précision valable pour tous mes portages, Saturn, Mega Drive et Neo Geo : ils sont réalisés avec <strong>Claude Code</strong>, l'assistant de programmation d'Anthropic, et moi-même en tant qu'orchestrateur et demandeur. Je choisis les jeux, fixe les objectifs, décide des priorités, teste et valide chaque version ; Claude Code analyse les programmes d'origine et écrit le code et les outils.</p>

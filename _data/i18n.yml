@@ -1,7 +1,8 @@
 fr:
   lang_name: Français
   language: Langue
-  description: Homebrews et portages de fan pour Neo Geo et Mega Drive, avec le journal de développement.
+  description: Homebrews et portages de fan pour Neo Geo, Mega Drive et Saturn, avec le journal de développement.
+  made_with: "Portages Saturn, Mega Drive et Neo Geo réalisés avec Claude Code, sous ma direction (orchestration et demandes)."
   date_format: "%d/%m/%Y"
   nav_home: Accueil
   nav_games: Jeux
@@ -155,7 +156,8 @@ fr:
 en:
   lang_name: English
   language: Language
-  description: Homebrews and fan ports for the Neo Geo and Mega Drive, with the development log.
+  description: Homebrews and fan ports for the Neo Geo, Mega Drive and Saturn, with the development log.
+  made_with: "Saturn, Mega Drive and Neo Geo ports made with Claude Code, under my direction (orchestration and requests)."
   date_format: "%b %-d, %Y"
   nav_home: Home
   nav_games: Games
@@ -309,7 +311,8 @@ en:
 de:
   lang_name: Deutsch
   language: Sprache
-  description: Homebrews und Fan-Portierungen für Neo Geo und Mega Drive, mit Entwicklungstagebuch.
+  description: Homebrews und Fan-Portierungen für Neo Geo, Mega Drive und Saturn, mit Entwicklungstagebuch.
+  made_with: "Saturn-, Mega-Drive- und Neo-Geo-Portierungen, erstellt mit Claude Code unter meiner Leitung (Orchestrierung und Vorgaben)."
   date_format: "%d.%m.%Y"
   nav_home: Startseite
   nav_games: Spiele
@@ -463,7 +466,8 @@ de:
 es:
   lang_name: Español
   language: Idioma
-  description: Homebrews y ports hechos por fans para Neo Geo y Mega Drive, con el diario de desarrollo.
+  description: Homebrews y ports hechos por fans para Neo Geo, Mega Drive y Saturn, con el diario de desarrollo.
+  made_with: "Ports para Saturn, Mega Drive y Neo Geo hechos con Claude Code bajo mi dirección (orquestación y peticiones)."
   date_format: "%d/%m/%Y"
   nav_home: Inicio
   nav_games: Juegos
@@ -617,7 +621,8 @@ es:
 ja:
   lang_name: 日本語
   language: 言語
-  description: ネオジオとメガドライブ向けの自作ゲームとファン移植、そして開発日誌。
+  description: ネオジオ、メガドライブ、セガサターン向けの自作ゲームとファン移植、そして開発日誌。
+  made_with: "サターン、メガドライブ、ネオジオへの移植は、私の指示（全体の進行と依頼）のもとClaude Codeで制作しています。"
   date_format: "%Y年%-m月%-d日"
   nav_home: ホーム
   nav_games: ゲーム

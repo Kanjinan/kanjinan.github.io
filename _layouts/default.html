@@ -68,6 +68,7 @@
   <main class="wrap">{{ content }}</main>
   <footer class="wrap">
     © {{ 'now' | date: '%Y' }} {{ site.title }} · <a href="{{ t.feed | relative_url }}">{{ t.rss }}</a>
+    <br><span class="made-with">{{ t.made_with }}</span>
     <span class="vues" data-gc-path="TOTAL" hidden> · <span class="n"></span> {{ t.total_visits }}</span>
   </footer>
   <a class="to-top" href="#" aria-label="{{ t.to_top }}" title="{{ t.to_top }}" hidden>↑</a>

@@ -11,6 +11,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   <button type="button" data-f="plat" data-v="all" aria-pressed="true">{{ t.filter_all_platforms }}</button>
   <button type="button" data-f="plat" data-v="neogeo" aria-pressed="false">Neo Geo</button>
   <button type="button" data-f="plat" data-v="md" aria-pressed="false">Mega Drive</button>
+  <button type="button" data-f="plat" data-v="saturn" aria-pressed="false">Saturn</button>
 </div>
 <p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
 {% endif %}
@@ -21,7 +22,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   {% assign hist = site.data.versions[j.slug] %}
   {% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
   {% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
-  {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
+  {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% elsif j.plateforme contains "Saturn" or j.plateforme contains "サターン" %}{% assign plat = "saturn" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
   <div class="card" data-etat="{% if j.outil_version %}dispo{% else %}dev{% endif %}" data-plat="{{ plat }}" data-maj="{{ maj }}">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">

@@ -1,0 +1,20 @@
+---
+title: "Axel City Saturn: empieza el port"
+layout: post
+date: 2026-12-14 10:00:00 +0000
+jeu: axel-city-saturn
+ref: "axelcity-2026-12-14-debut"
+---
+<p>Un nuevo proyecto y una nueva consola en el blog: empiezo el port de <em>Axel City</em> a <strong>Sega Saturn</strong>. Los avances se siguen en la <a href="{{ '/es/juegos/axel-city-saturn/' | relative_url }}">página del juego</a>.</p>
+<h3>El juego</h3>
+<p><em>Axel City</em> es un juego de Windows creado con <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd). Ese programa solo existe para Windows: a diferencia de mis ports para Neo Geo, donde el programa arcade original funciona tal cual, aquí hay que reescribir el motor para la Saturn y hacer que lea los datos del juego.</p>
+<h3>Lo que ya está hecho</h3>
+<ul>
+<li>El formato de los archivos del juego (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) está totalmente descifrado: sprites, paletas, sonidos, compresión y los comandos de los scripts que controlan a los personajes</li>
+<li>Un conversor transforma esos archivos en un formato compacto para la Saturn, con un decodificador en la consola comprobado frente a la versión de PC</li>
+<li>Un primer prototipo funciona en el emulador Kronos: un personaje animado a partir de sus scripts originales, con sus zonas de golpe (hitbox) bien alineadas</li>
+</ul>
+<h3>Lo que viene</h3>
+<p>Movimiento y mando, un segundo personaje, los escenarios, los sonidos y luego un combate completo. La versión de Saturn apuntará a una imagen de 320×240 y al cartucho de expansión de RAM de 4 MB. Como siempre, no se distribuirá ningún dato del juego original.</p>
+<h3>Cómo trabajo</h3>
+<p>Una aclaración válida para todos mis ports, de Saturn, Mega Drive y Neo Geo: se hacen con <strong>Claude Code</strong>, el asistente de programación de Anthropic, y conmigo como orquestador y quien hace las peticiones. Elijo los juegos, fijo los objetivos y las prioridades, pruebo y valido cada versión; Claude Code analiza los programas originales y escribe el código y las herramientas.</p>
