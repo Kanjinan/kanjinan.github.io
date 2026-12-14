@@ -20,12 +20,16 @@ captures:
 <ul>
 <li>El formato de los archivos del juego (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, sistema <code>.kgt</code>) está totalmente descifrado: sprites, paletas, sonidos, compresión y comandos de los scripts</li>
 <li>Un conversor transforma esos archivos en un formato compacto adaptado a la Saturn</li>
-<li><strong>Pantalla de selección</strong> de los 34 personajes, con retratos y música, y vuelta a la selección después de cada combate</li>
+<li>Arranque como en el original: logo NK, las tres pantallas del editor (enterbrain, ツクール, ファミ通), pantalla de título y menú de modos</li>
+<li><strong>Pantalla de selección</strong> de los 34 personajes (modos ARCADE y VS), con retratos, vista previa animada, efectos de luz y música</li>
+<li><strong>Modo ARCADE</strong>: la historia de cada personaje con sus rivales y escenarios, elección STORY / FIGHTING, escenas y cinemáticas entre combates, finales, pantalla CONTINUE? sobre la última imagen del combate</li>
+<li><strong>Ordenador</strong>: la IA de 2D Fighter Maker está portada a partir de las tablas de cada personaje (golpes especiales, cancelaciones, combos, guardia)</li>
 <li>Combates para <strong>dos jugadores</strong> con el mando: caminar, agacharse, saltos, guardia, seis botones de ataque, golpes especiales (movimientos, cargas, vueltas completas), agarres y <strong>supers</strong> con barra de energía</li>
 <li>Gran parte del motor original está reescrita: intérprete de scripts (condiciones, cancelaciones, efectos y proyectiles), física a 100 imágenes/s como en PC, colisiones y zonas de golpe, choques entre golpes, daño, guardia, congelación al golpear, KO y rondas</li>
+<li>Combates a casi 60 imágenes/s y en tiempo real: la misma velocidad que en Windows</li>
 <li><strong>Interfaz</strong> completa: barras de vida y de energía, cronómetro, retratos, contador de golpes, anuncios READY / GO / K.O. con voces, marcas de victoria</li>
-<li>Escenario animado con sus objetos y su cámara, sonidos de los personajes y del escenario, música en pistas de audio del CD</li>
+<li>Los 31 escenarios animados con sus objetos y su cámara, sonidos de los personajes y de los escenarios; la música se lee en streaming desde el CD, lo que reduce la imagen de disco de 784 a 232 MB</li>
 <li>Una imagen de disco de Saturn (BIN/CUE y CHD) está lista para probarla en consola real y en MiSTer</li>
 </ul>
-<p>Próximos pasos: la elección del escenario, los efectos restantes, el cartucho de RAM de 4 MB para tener todos los sonidos en memoria y luego la prueba en una Saturn real. El juego funciona a 320×240.</p>
+<p>Próximos pasos: la prueba en una Saturn real y las últimas diferencias con el original. El juego funciona a 320×240; una prueba a 640×480, con los personajes a tamaño real, ya funciona (de 42 a 48 imágenes/s) y se retomará más adelante.</p>
 <p>Como en mis otros ports, no se distribuirá ningún dato del juego original.</p>

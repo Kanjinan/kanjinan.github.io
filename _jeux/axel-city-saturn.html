@@ -20,12 +20,16 @@ captures:
 <ul>
 <li>Le format des fichiers du jeu (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, système <code>.kgt</code>) est entièrement décodé : sprites, palettes, sons, compression et commandes des scripts</li>
 <li>Un convertisseur transforme ces fichiers en un format compact adapté à la Saturn</li>
-<li><strong>Écran de sélection</strong> des 34 personnages, avec portraits et musique, puis retour à la sélection après chaque match</li>
+<li>Lancement comme l'original : logo NK, les trois écrans de l'éditeur (enterbrain, ツクール, ファミ通), écran titre, puis menu des modes</li>
+<li><strong>Écran de sélection</strong> des 34 personnages (modes ARCADE et VS), avec portraits, aperçu animé, effets de lumière et musique</li>
+<li><strong>Mode ARCADE</strong> : l'histoire de chaque personnage avec ses adversaires et ses décors, choix STORY / FIGHTING, scènes et cinématiques entre les combats, fins, écran CONTINUE? sur la dernière image du combat</li>
+<li><strong>Ordinateur</strong> : l'IA de 2D Fighter Maker est portée à partir des tables de chaque personnage (coups spéciaux, annulations, combos, garde)</li>
 <li>Combat à <strong>deux joueurs</strong> à la manette : marche, accroupi, sauts, garde, six boutons d'attaque, coups spéciaux (manipulations, charges, tours complets), projections et <strong>supers</strong> avec jauge</li>
 <li>Une grande partie du moteur d'origine est réécrite : interpréteur des scripts (conditions, annulations, effets et projectiles), physique à 100 images/s comme sur PC, collisions et zones de coups, chocs entre coups, dégâts, garde, arrêts sur image, KO et manches</li>
+<li>Combats à près de 60 images/s et en temps réel : même vitesse que sous Windows</li>
 <li><strong>Interface</strong> complète : barres de vie et de jauge, chrono, portraits, compteur de coups, annonces READY / GO / K.O. avec les voix, marques de victoire</li>
-<li>Décor animé avec ses objets et sa caméra, sons des personnages et du décor, musique en pistes audio du CD</li>
+<li>Les 31 décors animés avec leurs objets et leur caméra, sons des personnages et des décors ; les musiques sont lues en flux depuis le CD, ce qui fait passer l'image disque de 784 à 232 Mo</li>
 <li>Une image disque Saturn (BIN/CUE et CHD) est prête pour l'essai sur vraie console et sur MiSTer</li>
 </ul>
-<p>Prochaines étapes : le choix du décor, les effets restants, la cartouche RAM de 4 Mo pour garder tous les sons en mémoire, puis l'essai sur une vraie Saturn. Le jeu tourne en 320×240.</p>
+<p>Prochaines étapes : l'essai sur une vraie Saturn et les derniers écarts avec l'original. Le jeu tourne en 320×240 ; un essai en 640×480, avec les personnages en taille réelle, fonctionne déjà (42 à 48 images/s) et sera repris plus tard.</p>
 <p>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée.</p>

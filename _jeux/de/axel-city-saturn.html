@@ -20,12 +20,16 @@ captures:
 <ul>
 <li>Das Dateiformat des Spiels (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, System-<code>.kgt</code>) ist vollständig entschlüsselt: Sprites, Paletten, Sounds, Kompression und Skriptbefehle</li>
 <li>Ein Konverter wandelt diese Dateien in ein kompaktes, für das Saturn geeignetes Format um</li>
-<li><strong>Charakterauswahl</strong> mit allen 34 Figuren, Porträts und Musik, nach jedem Match geht es zurück zur Auswahl</li>
+<li>Start wie im Original: NK-Logo, die drei Bildschirme des Herausgebers (enterbrain, ツクール, ファミ通), Titelbild, dann das Modusmenü</li>
+<li><strong>Charakterauswahl</strong> mit allen 34 Figuren (Modi ARCADE und VS), Porträts, animierter Vorschau, Lichteffekten und Musik</li>
+<li><strong>ARCADE-Modus</strong>: die Geschichte jeder Figur mit ihren Gegnern und Hintergründen, Wahl STORY / FIGHTING, Szenen und Zwischensequenzen zwischen den Kämpfen, Enden, CONTINUE?-Bildschirm über dem letzten Bild des Kampfes</li>
+<li><strong>Computergegner</strong>: Die KI von 2D Fighter Maker ist anhand der Tabellen jeder Figur portiert (Spezialattacken, Abbrüche, Combos, Blocken)</li>
 <li>Kämpfe für <strong>zwei Spieler</strong> per Controller: Gehen, Ducken, Sprünge, Blocken, sechs Angriffstasten, Spezialattacken (Bewegungseingaben, Aufladen, Kreisbewegungen), Würfe und <strong>Super-Attacken</strong> mit Energieleiste</li>
 <li>Ein großer Teil der Original-Engine ist neu geschrieben: Skript-Interpreter (Bedingungen, Abbrüche, Effekte und Projektile), Physik mit 100 Bildern/s wie am PC, Kollisionen und Trefferzonen, Zusammenstöße von Angriffen, Schaden, Blocken, Trefferstopp, K.O. und Runden</li>
+<li>Kämpfe mit fast 60 Bildern/s in Echtzeit: dieselbe Geschwindigkeit wie unter Windows</li>
 <li>Vollständige <strong>Oberfläche</strong>: Lebens- und Energieleisten, Zeitanzeige, Porträts, Trefferzähler, Ansagen READY / GO / K.O. mit Stimmen, Siegmarken</li>
-<li>Animierter Hintergrund mit Objekten und Kamera, Sounds der Figuren und des Hintergrunds, Musik als CD-Audiospuren</li>
+<li>Alle 31 animierten Hintergründe mit Objekten und Kamera, Sounds der Figuren und Hintergründe; die Musik wird von der CD gestreamt, wodurch das Disc-Image von 784 auf 232 MB schrumpft</li>
 <li>Ein Saturn-Disc-Image (BIN/CUE und CHD) steht für Tests auf echter Hardware und auf dem MiSTer bereit</li>
 </ul>
-<p>Nächste Schritte: die Wahl des Hintergrunds, die restlichen Effekte, die 4-MB-RAM-Erweiterungskarte, um alle Sounds im Speicher zu halten, und dann der Test auf einem echten Saturn. Das Spiel läuft in 320×240.</p>
+<p>Nächste Schritte: der Test auf einem echten Saturn und die letzten Abweichungen vom Original. Das Spiel läuft in 320×240; ein Versuch in 640×480 mit Figuren in Originalgröße funktioniert bereits (42 bis 48 Bilder/s) und wird später wieder aufgenommen.</p>
 <p>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet.</p>

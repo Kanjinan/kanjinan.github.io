@@ -20,12 +20,16 @@ captures:
 <ul>
 <li>The game's file format (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, system <code>.kgt</code>) is fully decoded: sprites, palettes, sounds, compression and script commands</li>
 <li>A converter turns these files into a compact format suited to the Saturn</li>
-<li><strong>Character select screen</strong> with all 34 characters, portraits and music, and a return to the select screen after each match</li>
+<li>Start-up as in the original: NK logo, the publisher's three screens (enterbrain, ツクール, ファミ通), title screen, then the mode menu</li>
+<li><strong>Character select screen</strong> with all 34 characters (ARCADE and VS modes), portraits, animated preview, light effects and music</li>
+<li><strong>ARCADE mode</strong>: each character's story with its opponents and stages, STORY / FIGHTING choice, scenes and cutscenes between fights, endings, CONTINUE? screen over the last frame of the fight</li>
+<li><strong>Computer opponent</strong>: the 2D Fighter Maker AI is ported from each character's tables (special moves, cancels, combos, guard)</li>
 <li><strong>Two-player</strong> fights with the pad: walking, crouching, jumps, guard, six attack buttons, special moves (motions, charges, full circles), throws and <strong>supers</strong> with a power gauge</li>
 <li>A large part of the original engine is rewritten: script interpreter (conditions, cancels, effects and projectiles), physics at 100 frames/s as on PC, collisions and hitboxes, clashes, damage, guard, hit freeze, KO and rounds</li>
+<li>Fights run at nearly 60 frames/s in real time: the same speed as on Windows</li>
 <li>Full <strong>interface</strong>: life and gauge bars, timer, portraits, hit counter, READY / GO / K.O. announcements with voices, win marks</li>
-<li>Animated stage with its objects and camera, character and stage sounds, music as CD audio tracks</li>
+<li>All 31 animated stages with their objects and camera, character and stage sounds; music is streamed from the CD, which shrinks the disc image from 784 to 232 MB</li>
 <li>A Saturn disc image (BIN/CUE and CHD) is ready for testing on real hardware and on MiSTer</li>
 </ul>
-<p>Next steps: stage selection, the remaining effects, the 4 MB RAM cartridge to keep every sound in memory, then testing on a real Saturn. The game runs at 320×240.</p>
+<p>Next steps: testing on a real Saturn and the last differences from the original. The game runs at 320×240; a 640×480 test with full-size characters already works (42 to 48 frames/s) and will be picked up again later.</p>
 <p>As with my other ports, no data from the original game will be distributed.</p>
