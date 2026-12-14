@@ -11,16 +11,21 @@ cover: /images/jeux/axel-city-saturn/cover.png
 tags: ["2D", "Saturn", "Sega Saturn", "Pixel Art", "2D Fighter Maker"]
 captures:
   - /images/jeux/axel-city-saturn/capture-1.png
+  - /images/jeux/axel-city-saturn/capture-2.png
+  - /images/jeux/axel-city-saturn/capture-3.png
 ---
 <p><em>Axel City</em> es un juego de Windows creado con <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd). Este port hecho por fans busca hacerlo funcionar en la <strong>Sega Saturn</strong>.</p>
 <h3>Estado del port</h3>
 <p>El port ha avanzado mucho desde su inicio. El motor de 2D Fighter Maker solo existe para Windows, así que no se puede reutilizar el programa original: hay que reescribir el motor para la Saturn y hacer que lea los datos del juego.</p>
 <ul>
-<li>El formato de los archivos del juego (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) está totalmente descifrado: sprites, paletas, sonidos, compresión y comandos de los scripts</li>
+<li>El formato de los archivos del juego (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, sistema <code>.kgt</code>) está totalmente descifrado: sprites, paletas, sonidos, compresión y comandos de los scripts</li>
 <li>Un conversor transforma esos archivos en un formato compacto adaptado a la Saturn</li>
-<li>El prototipo ya enfrenta a <strong>dos personajes</strong> en un emulador de Saturn, controlados con el mando (jugador 2 en el segundo mando): caminar, agacharse, saltos, guardia, seis botones de ataque y golpes especiales (movimientos, cargas)</li>
-<li>Parte del motor original está reescrito: intérprete de scripts, física a 100 imágenes/s como en PC, colisiones y zonas de golpe, reacciones a los golpes, daño, KO, pose de victoria y rondas</li>
-<li>El escenario está listo, animado, con sus objetos y su cámara, junto con los sonidos de los personajes y del escenario</li>
+<li><strong>Pantalla de selección</strong> de los 34 personajes, con retratos y música, y vuelta a la selección después de cada combate</li>
+<li>Combates para <strong>dos jugadores</strong> con el mando: caminar, agacharse, saltos, guardia, seis botones de ataque, golpes especiales (movimientos, cargas, vueltas completas), agarres y <strong>supers</strong> con barra de energía</li>
+<li>Gran parte del motor original está reescrita: intérprete de scripts (condiciones, cancelaciones, efectos y proyectiles), física a 100 imágenes/s como en PC, colisiones y zonas de golpe, choques entre golpes, daño, guardia, congelación al golpear, KO y rondas</li>
+<li><strong>Interfaz</strong> completa: barras de vida y de energía, cronómetro, retratos, contador de golpes, anuncios READY / GO / K.O. con voces, marcas de victoria</li>
+<li>Escenario animado con sus objetos y su cámara, sonidos de los personajes y del escenario, música en pistas de audio del CD</li>
+<li>Una imagen de disco de Saturn (BIN/CUE y CHD) está lista para probarla en consola real y en MiSTer</li>
 </ul>
-<p>Próximos pasos: los comandos de script restantes (efectos, objetos, condiciones), la barra de vida, los demás personajes y escenarios, los menús y luego la prueba en una consola real. El objetivo es una imagen de 320×240 y el cartucho de expansión de RAM de 4 MB.</p>
+<p>Próximos pasos: la elección del escenario, los efectos restantes, el cartucho de RAM de 4 MB para tener todos los sonidos en memoria y luego la prueba en una Saturn real. El juego funciona a 320×240.</p>
 <p>Como en mis otros ports, no se distribuirá ningún dato del juego original.</p>

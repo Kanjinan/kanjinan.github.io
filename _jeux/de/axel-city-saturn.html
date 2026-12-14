@@ -11,16 +11,21 @@ cover: /images/jeux/axel-city-saturn/cover.png
 tags: ["2D", "Saturn", "Sega Saturn", "Pixel Art", "2D Fighter Maker"]
 captures:
   - /images/jeux/axel-city-saturn/capture-1.png
+  - /images/jeux/axel-city-saturn/capture-2.png
+  - /images/jeux/axel-city-saturn/capture-3.png
 ---
 <p><em>Axel City</em> ist ein Windows-Spiel, das mit <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd) erstellt wurde. Diese Fan-Portierung soll es auf dem <strong>Sega Saturn</strong> lauffähig machen.</p>
 <h3>Stand der Portierung</h3>
 <p>Die Portierung ist seit dem Start gut vorangekommen. Die Engine von 2D Fighter Maker gibt es nur für Windows, daher lässt sich das Originalprogramm nicht übernehmen: Die Engine muss für das Saturn neu geschrieben werden und die Spieldaten lesen.</p>
 <ul>
-<li>Das Dateiformat des Spiels (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) ist vollständig entschlüsselt: Sprites, Paletten, Sounds, Kompression und Skriptbefehle</li>
+<li>Das Dateiformat des Spiels (<code>.player</code>, <code>.stage</code>, <code>.demo</code>, System-<code>.kgt</code>) ist vollständig entschlüsselt: Sprites, Paletten, Sounds, Kompression und Skriptbefehle</li>
 <li>Ein Konverter wandelt diese Dateien in ein kompaktes, für das Saturn geeignetes Format um</li>
-<li>Im Prototyp kämpfen jetzt <strong>zwei Figuren</strong> gegeneinander in einem Saturn-Emulator, gesteuert per Controller (Spieler 2 am zweiten Controller): Gehen, Ducken, Sprünge, Blocken, sechs Angriffstasten und Spezialattacken (Bewegungseingaben, Aufladen)</li>
-<li>Ein Teil der Original-Engine ist neu geschrieben: Skript-Interpreter, Physik mit 100 Bildern/s wie am PC, Kollisionen und Trefferzonen, Trefferreaktionen, Schaden, K.O., Siegerpose und Runden</li>
-<li>Der Hintergrund ist fertig, animiert, mit seinen Objekten und der Kamera, dazu die Sounds der Figuren und des Hintergrunds</li>
+<li><strong>Charakterauswahl</strong> mit allen 34 Figuren, Porträts und Musik, nach jedem Match geht es zurück zur Auswahl</li>
+<li>Kämpfe für <strong>zwei Spieler</strong> per Controller: Gehen, Ducken, Sprünge, Blocken, sechs Angriffstasten, Spezialattacken (Bewegungseingaben, Aufladen, Kreisbewegungen), Würfe und <strong>Super-Attacken</strong> mit Energieleiste</li>
+<li>Ein großer Teil der Original-Engine ist neu geschrieben: Skript-Interpreter (Bedingungen, Abbrüche, Effekte und Projektile), Physik mit 100 Bildern/s wie am PC, Kollisionen und Trefferzonen, Zusammenstöße von Angriffen, Schaden, Blocken, Trefferstopp, K.O. und Runden</li>
+<li>Vollständige <strong>Oberfläche</strong>: Lebens- und Energieleisten, Zeitanzeige, Porträts, Trefferzähler, Ansagen READY / GO / K.O. mit Stimmen, Siegmarken</li>
+<li>Animierter Hintergrund mit Objekten und Kamera, Sounds der Figuren und des Hintergrunds, Musik als CD-Audiospuren</li>
+<li>Ein Saturn-Disc-Image (BIN/CUE und CHD) steht für Tests auf echter Hardware und auf dem MiSTer bereit</li>
 </ul>
-<p>Nächste Schritte: die restlichen Skriptbefehle (Effekte, Objekte, Bedingungen), die Lebensanzeige, die übrigen Figuren und Hintergründe, die Menüs und dann der Test auf echter Hardware. Ziel sind ein Bild von 320×240 und die 4-MB-RAM-Erweiterungskarte.</p>
+<p>Nächste Schritte: die Wahl des Hintergrunds, die restlichen Effekte, die 4-MB-RAM-Erweiterungskarte, um alle Sounds im Speicher zu halten, und dann der Test auf einem echten Saturn. Das Spiel läuft in 320×240.</p>
 <p>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet.</p>
