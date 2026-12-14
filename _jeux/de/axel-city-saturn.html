@@ -4,7 +4,7 @@ titre: "Axel City Saturn"
 title: "Axel City Saturn"
 plateforme: "Sega Saturn"
 genre: "2D-Kampfspiel"
-statut: In Entwicklung (Portierung begonnen)
+statut: In Entwicklung (spielbarer Prototyp)
 ordre: 0
 resume: "Fan-Portierung von Axel City, einem mit 2D Fighter Maker 2nd erstellten Windows-Spiel, auf das Sega Saturn: die Engine wird für die Konsole neu geschrieben."
 cover: /images/jeux/axel-city-saturn/cover.png
@@ -14,11 +14,13 @@ captures:
 ---
 <p><em>Axel City</em> ist ein Windows-Spiel, das mit <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd) erstellt wurde. Diese Fan-Portierung soll es auf dem <strong>Sega Saturn</strong> lauffähig machen.</p>
 <h3>Stand der Portierung</h3>
-<p>Die Portierung hat gerade begonnen. Die Engine von 2D Fighter Maker gibt es nur für Windows, daher lässt sich das Originalprogramm nicht übernehmen: Die Engine muss für das Saturn neu geschrieben werden und die Spieldaten lesen.</p>
+<p>Die Portierung ist seit dem Start gut vorangekommen. Die Engine von 2D Fighter Maker gibt es nur für Windows, daher lässt sich das Originalprogramm nicht übernehmen: Die Engine muss für das Saturn neu geschrieben werden und die Spieldaten lesen.</p>
 <ul>
 <li>Das Dateiformat des Spiels (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) ist vollständig entschlüsselt: Sprites, Paletten, Sounds, Kompression und Skriptbefehle</li>
 <li>Ein Konverter wandelt diese Dateien in ein kompaktes, für das Saturn geeignetes Format um</li>
-<li>Ein erster Prototyp läuft in einem Saturn-Emulator: eine Figur, animiert aus ihren Originalskripten, mit korrekt platzierten Trefferzonen (Hitboxen)</li>
+<li>Im Prototyp kämpfen jetzt <strong>zwei Figuren</strong> gegeneinander in einem Saturn-Emulator, gesteuert per Controller (Spieler 2 am zweiten Controller): Gehen, Ducken, Sprünge, Blocken, sechs Angriffstasten und Spezialattacken (Bewegungseingaben, Aufladen)</li>
+<li>Ein Teil der Original-Engine ist neu geschrieben: Skript-Interpreter, Physik mit 100 Bildern/s wie am PC, Kollisionen und Trefferzonen, Trefferreaktionen, Schaden, K.O., Siegerpose und Runden</li>
+<li>Der Hintergrund ist fertig, animiert, mit seinen Objekten und der Kamera, dazu die Sounds der Figuren und des Hintergrunds</li>
 </ul>
-<p>Nächste Schritte: Bewegung und Controller, eine zweite Figur, Hintergründe, Sounds und dann ein vollständiger Kampf. Ziel sind ein Bild von 320×240 und die 4-MB-RAM-Erweiterungskarte.</p>
+<p>Nächste Schritte: die restlichen Skriptbefehle (Effekte, Objekte, Bedingungen), die Lebensanzeige, die übrigen Figuren und Hintergründe, die Menüs und dann der Test auf echter Hardware. Ziel sind ein Bild von 320×240 und die 4-MB-RAM-Erweiterungskarte.</p>
 <p>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet.</p>

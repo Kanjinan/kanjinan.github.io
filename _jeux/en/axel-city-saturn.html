@@ -4,7 +4,7 @@ titre: "Axel City Saturn"
 title: "Axel City Saturn"
 plateforme: "Sega Saturn"
 genre: "2D fighting"
-statut: In development (port just started)
+statut: In development (playable prototype)
 ordre: 0
 resume: "Fan port of Axel City, a Windows game made with 2D Fighter Maker 2nd, to the Sega Saturn: the engine is rewritten for the console."
 cover: /images/jeux/axel-city-saturn/cover.png
@@ -14,11 +14,13 @@ captures:
 ---
 <p><em>Axel City</em> is a Windows game made with <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd). This fan port aims to run it on the <strong>Sega Saturn</strong>.</p>
 <h3>Where the port stands</h3>
-<p>The port has just started. The 2D Fighter Maker engine only exists for Windows, so the original program cannot be reused: the engine has to be rewritten for the Saturn and made to read the game's data.</p>
+<p>The port has come a long way since it began. The 2D Fighter Maker engine only exists for Windows, so the original program cannot be reused: the engine has to be rewritten for the Saturn and made to read the game's data.</p>
 <ul>
 <li>The game's file format (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) is fully decoded: sprites, palettes, sounds, compression and script commands</li>
 <li>A converter turns these files into a compact format suited to the Saturn</li>
-<li>A first prototype runs in a Saturn emulator: a character animated from its original scripts, with its hitboxes in the right place</li>
+<li>The prototype now has <strong>two characters</strong> fighting each other in a Saturn emulator, controlled with the pad (player 2 on the second controller): walking, crouching, jumps, guard, six attack buttons and special moves (motions, charges)</li>
+<li>Part of the original engine has been rewritten: script interpreter, physics at 100 frames/s as on PC, collisions and hitboxes, hit reactions, damage, KO, victory pose and rounds</li>
+<li>The stage is in place, animated, with its objects and camera, along with the character and stage sounds</li>
 </ul>
-<p>Next steps: movement and controller input, a second character, backgrounds, sounds, then a complete fight. The game will target a 320×240 picture and the 4 MB RAM expansion cartridge.</p>
+<p>Next steps: the remaining script commands (effects, objects, conditions), the life display, the other characters and stages, the menus, then testing on real hardware. The game will target a 320×240 picture and the 4 MB RAM expansion cartridge.</p>
 <p>As with my other ports, no data from the original game will be distributed.</p>

@@ -4,7 +4,7 @@ titre: "Axel City Saturn"
 title: "Axel City Saturn"
 plateforme: "Sega Saturn"
 genre: "Combat 2D"
-statut: En développement (portage débuté)
+statut: En développement (prototype jouable)
 ordre: 0
 resume: "Portage de fan d'Axel City, jeu Windows créé avec 2D Fighter Maker 2nd, sur Sega Saturn : moteur réécrit pour la console."
 cover: /images/jeux/axel-city-saturn/cover.png
@@ -14,11 +14,13 @@ captures:
 ---
 <p><em>Axel City</em> est un jeu Windows réalisé avec <strong>2D Fighter Maker 2nd</strong> (2D格闘ツクール2nd). Ce portage de fan a pour but de le faire tourner sur la <strong>Sega Saturn</strong>.</p>
 <h3>Où en est le portage</h3>
-<p>Le portage vient de commencer. Le moteur de 2D Fighter Maker n'existe que sous Windows : il n'est donc pas possible de reprendre le programme d'origine, il faut réécrire le moteur pour la Saturn et lui faire lire les données du jeu.</p>
+<p>Le portage a bien avancé depuis son lancement. Le moteur de 2D Fighter Maker n'existe que sous Windows : il n'est donc pas possible de reprendre le programme d'origine, il faut réécrire le moteur pour la Saturn et lui faire lire les données du jeu.</p>
 <ul>
 <li>Le format des fichiers du jeu (<code>.player</code>, <code>.stage</code>, <code>.demo</code>) est entièrement décodé : sprites, palettes, sons, compression et commandes des scripts</li>
 <li>Un convertisseur transforme ces fichiers en un format compact adapté à la Saturn</li>
-<li>Un premier prototype tourne dans un émulateur Saturn : un personnage animé à partir de ses scripts d'origine, avec ses zones de coups (hitbox) au bon endroit</li>
+<li>Le prototype fait maintenant s'affronter <strong>deux personnages</strong> dans un émulateur Saturn, pilotés à la manette (joueur 2 sur la deuxième manette) : marche, accroupi, sauts, garde, six boutons d'attaque et coups spéciaux (manipulations, charges)</li>
+<li>Une partie du moteur d'origine est réécrite : interpréteur des scripts, physique à 100 images/s comme sur PC, collisions et zones de coups, réactions aux coups, dégâts, KO, pose de victoire et manches</li>
+<li>Le décor est en place, animé, avec ses objets et sa caméra, ainsi que les sons des personnages et du décor</li>
 </ul>
-<p>Prochaines étapes : déplacements et manette, deuxième personnage, décors, sons, puis le déroulement complet d'un combat. Le jeu visera une image de 320×240 et la cartouche d'extension RAM de 4 Mo.</p>
+<p>Prochaines étapes : les commandes de script restantes (effets, objets, conditions), l'affichage de la vie, les autres personnages et décors, les menus, puis l'essai sur une vraie console. Le jeu visera une image de 320×240 et la cartouche d'extension RAM de 4 Mo.</p>
 <p>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée.</p>
