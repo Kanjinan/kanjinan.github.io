@@ -96,6 +96,13 @@ metal-slug-enhanced:
     es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español)."
     ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。"
 the-punisher-neo-geo:
+  - v: "0.5"
+    date: "2026-12-14"
+    fr: "Vraie console : RAM et vidéo effacées au démarrage (plus d'écran rouge après un reset) ; message clair sur AES avec BIOS MVS ; romset reconnue par CRC (anciens punisher.zip acceptés, PAL facultatives)."
+    en: "Real hardware: RAM and video memory cleared at startup (no more red screen after a reset); clear message on an AES with an MVS BIOS; romset recognised by CRC (older punisher.zip accepted, PALs optional)."
+    de: "Echte Hardware: RAM und Videospeicher beim Start gelöscht (kein roter Bildschirm mehr nach einem Reset); klare Meldung auf AES mit MVS-BIOS; ROM-Set per CRC erkannt (ältere punisher.zip akzeptiert, PALs optional)."
+    es: "Hardware real: RAM y memoria de vídeo borradas al arrancar (sin pantalla roja tras un reset); mensaje claro en AES con BIOS MVS; romset reconocido por CRC (punisher.zip antiguos aceptados, PAL opcionales)."
+    ja: "実機：起動時にRAMとビデオメモリを消去（リセット後の赤い画面を解消）。MVS BIOSのAESでは分かりやすいメッセージを表示。ROMセットをCRCで識別（古いpunisher.zipも可、PALは不要）。"
   - v: "0.4"
     date: "2026-12-12"
     fr: "Choix du personnage (Punisher ou Nick Fury) sur l'écran PRESS START, même en jouant seul ; à deux, le second joueur prend l'autre."

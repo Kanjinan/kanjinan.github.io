@@ -1,5 +1,5 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "romset": {
   "pse_26.11e": "389a99d2",
   "pse_30.11f": "68fb06ac",
@@ -38,14 +38,14 @@
    1083324
   ],
   "layout": {
-   "pal_lut": 2806400,
-   "s1_tab": 2937472,
-   "text": 2953856
+   "pal_lut": 2806596,
+   "s1_tab": 2937668,
+   "text": 2954052
   },
   "text_sym": "pun_txt_0b7802"
  },
  "sha1": {
-  "p1": "d80a93e1ee929bcf57adba6081ed410214069f62",
+  "p1": "78f6161d142c49d05fe9db65b7a130a6a47d8682",
   "s1": "c385f77b8e093276ee7f72bb7b4c1dde5128b2d5",
   "m1": "f41a28b32fd10e76477d7c0b337f0e3115fea3f2",
   "v1": "dc875643d3b2c2b3595a35097e314e555626347b",
