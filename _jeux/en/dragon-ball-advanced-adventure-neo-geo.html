@@ -6,11 +6,14 @@ plateforme: "Neo Geo (MVS/AES)"
 genre: "Action / platformer"
 statut: In development
 commentaires: true
-ordre: 1
+ordre: 0
 resume: "Fan port of Dragon Ball: Advanced Adventure (Game Boy Advance, 2004) to the Neo Geo: young Goku's adventures, rewritten in C, with the scenery and sprites converted from the cartridge."
 cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
 tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "Platformer"]
 captures:
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-12.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-13.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-14.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
@@ -32,6 +35,7 @@ captures:
 <li><strong>The characters</strong>: the game's animation format (frames, sprite pieces, palettes, collision boxes) is decoded; Goku, the enemies and the bosses use their original graphics.</li>
 <li><strong>The stages</strong>: collisions (floor, walls, slopes, platforms), exits, doors and the chapter sequence come from the cartridge data.</li>
 <li><strong>The sound</strong>: the GBA sound engine (M4A) is replayed on PC to render each piece of music, checked against the running game, then encoded as ADPCM for the Neo Geo's YM2610.</li>
+<li><strong>The text</strong>: dialogues and narrations use the French text from the cartridge, accents included, and the narration illustrations (location backgrounds and character portraits) are converted from the ROM.</li>
 </ul>
 <!--/marche--><h3>Current state</h3>
 <ul>
@@ -39,19 +43,20 @@ captures:
 <li>Goku walks, jumps (short or long jump) and chains up to three hits; he goes through doors and ends the chapter after the boss.</li>
 <li>35 types of enemies, bosses and bonus items with their original sprites.</li>
 <li>Flying stages on the Flying Nimbus: automatic scrolling, shots, enemies and bosses.</li>
-<li>Sound: 8 music tracks and 7 sound effects.</li>
-<li>Current limits: enemies and bosses have <strong>simplified behaviour</strong> (they walk or fly towards Goku), the one-on-one fights, dialogues and cutscenes are not ported yet, the start screen is a plain stage select menu and the health display is temporary.</li>
+<li><strong>New: one-on-one fights</strong> (Krillin, his grey double, then Goku's grey double): the opponent closes in, chains three attacks and a jump kick, falls on the third hit in a row, and has its own "ADV" health bar; you can't leave the stage during the fight.</li>
+<li><strong>New: dialogues and narrations</strong>, in French with a typewriter effect. Narrations show the game's illustrations (48 pictures converted) with their animations: fades, sliding portraits, shadows, even the smoke that reveals Oolong (13 animation scripts decoded). On the stage, dialogues appear in speech bubbles pointing at the speaker. They trigger when entering a stage, when the boss appears, after its defeat and at the end of a chapter.</li>
+<li>Sound: 10 music tracks and 7 sound effects.</li>
+<li>Current limits: enemies, bosses and one-on-one opponents have <strong>simplified behaviour</strong>, most sound effects are not yet played at the right moments, the start screen is a plain stage select menu and the health display is temporary.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li>The real behaviour of the enemies and bosses, taken from the original program</li>
-<li>The one-on-one fights, dialogues and cutscenes</li>
+<li>The real behaviour of the enemies, bosses and one-on-one opponents, taken from the original program</li>
 <li>The title screen and the game's interface</li>
 <li>Tests on real hardware and on MiSTer, then an in-browser ROM build tool</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>The screenshots are taken in MAME on the port (development version of 15 December): fighting and jumping in the first stage, then stages from various chapters, including a flying stage.</li>
+<li>The screenshots are taken in MAME on the port (development versions of 15 December): an illustrated narration, a dialogue with Master Roshi and the fight against Krillin, then fighting and jumping in the first stage, and stages from various chapters, including a flying stage.</li>
 <li>Fan project, not affiliated with or endorsed by Bandai Namco or Banpresto. <em>Dragon Ball</em> © Bird Studio / Shueisha, Toei Animation; <em>Dragon Ball: Advanced Adventure</em> © Bandai, Banpresto.</li>
 <li>As with my other ports, no data from the original game will be distributed: a tool will rebuild the ROM from your own copy of the GBA cartridge.</li>
 <li>A question, a comment? Let me know in the comments.</li>

@@ -6,11 +6,14 @@ plateforme: "Neo Geo (MVS/AES)"
 genre: "Action / plateforme"
 statut: En développement
 commentaires: true
-ordre: 1
+ordre: 0
 resume: "Portage de fan de Dragon Ball: Advanced Adventure (Game Boy Advance, 2004) sur Neo Geo : les aventures du jeune Goku, réécrites en C, avec les décors et les sprites convertis depuis la cartouche."
 cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
 tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "Plateforme"]
 captures:
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-12.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-13.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-14.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
   - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
@@ -32,6 +35,7 @@ captures:
 <li><strong>Les personnages</strong> : le format des animations du jeu (images, morceaux de sprites, palettes, boîtes de collision) est décodé ; Goku, les ennemis et les boss reprennent leurs images d'origine.</li>
 <li><strong>Les étapes</strong> : collisions (sol, murs, pentes, plateformes), sorties, portes et enchaînement des chapitres viennent des données de la cartouche.</li>
 <li><strong>Le son</strong> : le moteur sonore de la GBA (M4A) est rejoué sur PC pour rendre chaque musique, vérifiée contre le jeu en marche, puis encodée en ADPCM pour le YM2610 de la Neo Geo.</li>
+<li><strong>Les textes</strong> : les dialogues et les narrations reprennent les textes français de la cartouche, accents compris, et les illustrations des narrations (décors des lieux et portraits des personnages) sont converties depuis la ROM.</li>
 </ul>
 <!--/marche--><h3>État actuel</h3>
 <ul>
@@ -39,19 +43,20 @@ captures:
 <li>Goku marche, saute (saut court ou long) et enchaîne jusqu'à trois coups ; il entre dans les portes et finit le chapitre après le boss.</li>
 <li>35 types d'ennemis, de boss et de bonus avec leurs sprites d'origine.</li>
 <li>Phases de vol sur le Nuage magique : défilement automatique, tirs, ennemis et boss.</li>
-<li>Le son : 8 musiques et 7 bruitages.</li>
-<li>Limites actuelles : les ennemis et les boss ont des <strong>comportements simplifiés</strong> (ils marchent ou volent vers Goku), les combats en 1 contre 1, les dialogues et les cinématiques ne sont pas encore portés, l'écran de départ est un simple menu de choix d'étape et l'affichage des points de vie est provisoire.</li>
+<li><strong>Nouveau : les combats en 1 contre 1</strong> (Krilin, son double gris, puis le double gris de Goku) : l'adversaire s'approche, enchaîne trois attaques et un coup de pied sauté, tombe au troisième coup d'affilée, avec sa barre de vie « ADV » ; on ne peut pas quitter l'étape pendant le combat.</li>
+<li><strong>Nouveau : les dialogues et les narrations</strong>, en français avec un effet machine à écrire. Les narrations montrent les illustrations du jeu (48 images converties), avec leurs animations : fondus, portraits qui glissent, ombres, et même la fumée qui révèle Oolong (13 scripts d'animation décodés). Sur l'étape, les dialogues s'affichent dans des bulles qui pointent vers celui qui parle. Ils se déclenchent à l'entrée d'une étape, à l'apparition du boss, après sa défaite et en fin de chapitre.</li>
+<li>Le son : 10 musiques et 7 bruitages.</li>
+<li>Limites actuelles : les ennemis, les boss et les adversaires en 1 contre 1 ont des <strong>comportements simplifiés</strong>, la plupart des bruitages ne sont pas encore placés au bon endroit, l'écran de départ est un simple menu de choix d'étape et l'affichage des points de vie est provisoire.</li>
 </ul>
 <h3>Prévu</h3>
 <ul>
-<li>Les vrais comportements des ennemis et des boss, relevés dans le programme d'origine</li>
-<li>Les combats en 1 contre 1, les dialogues et les cinématiques</li>
+<li>Les vrais comportements des ennemis, des boss et des adversaires en 1 contre 1, relevés dans le programme d'origine</li>
 <li>L'écran titre et l'interface du jeu</li>
 <li>Des tests sur le vrai matériel et sur MiSTer, puis un outil de construction de la ROM dans le navigateur</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les captures sont prises dans MAME sur le portage (version de développement du 15 décembre) : combat et saut dans la première étape, puis des étapes de différents chapitres, dont une phase de vol.</li>
+<li>Les captures sont prises dans MAME sur le portage (versions de développement du 15 décembre) : une narration illustrée, un dialogue avec Tortue Géniale et le combat contre Krilin, puis le combat et le saut dans la première étape, et des étapes de différents chapitres, dont une phase de vol.</li>
 <li>Projet de fan, sans lien avec Bandai Namco ni Banpresto, ni approuvé par eux. <em>Dragon Ball</em> © Bird Studio / Shueisha, Toei Animation ; <em>Dragon Ball: Advanced Adventure</em> © Bandai, Banpresto.</li>
 <li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre copie de la cartouche GBA.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
