@@ -1,0 +1,58 @@
+---
+layout: jeu
+titre: "Dragon Ball Advanced Adventure Neo"
+title: "Dragon Ball Advanced Adventure Neo"
+plateforme: "Neo Geo (MVS/AES)"
+genre: "Action / plateforme"
+statut: En développement
+commentaires: true
+ordre: 1
+resume: "Portage de fan de Dragon Ball: Advanced Adventure (Game Boy Advance, 2004) sur Neo Geo : les aventures du jeune Goku, réécrites en C, avec les décors et les sprites convertis depuis la cartouche."
+cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
+tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "Plateforme"]
+captures:
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-4.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-5.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-6.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-7.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-8.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-9.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-10.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-11.png
+---
+<p><strong>Dragon Ball Advanced Adventure Neo : le jeune Goku sur Neo Geo (projet de fan, expérimental)</strong></p>
+<p>Un portage d'un genre nouveau sur le blog : la source n'est pas une borne d'arcade mais une cartouche <strong>Game Boy Advance</strong>. <em>Dragon Ball: Advanced Adventure</em> (Banpresto, 2004) suit les aventures de Goku enfant, de la rencontre avec Bulma jusqu'à l'affrontement avec Piccolo : un jeu d'action et de plateforme en 2D, avec des phases de vol sur le Nuage magique.</p>
+<!--marche--><h3>Comment ça marche</h3>
+<p>La GBA a un processeur ARM, la Neo Geo un 68000 : le programme d'origine ne peut pas tourner tel quel. Comme pour <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, le jeu est réécrit en C, et toutes ses données sont converties automatiquement depuis la cartouche au moment de la construction.</p>
+<ul>
+<li><strong>Les décors</strong> : la GBA affiche ses étapes avec des plans en tuiles, que la Neo Geo n'a pas. Le décor et le fond en parallaxe de chaque étape sont redessinés en colonnes de sprites Neo Geo, avec les palettes exactes.</li>
+<li><strong>Les personnages</strong> : le format des animations du jeu (images, morceaux de sprites, palettes, boîtes de collision) est décodé ; Goku, les ennemis et les boss reprennent leurs images d'origine.</li>
+<li><strong>Les étapes</strong> : collisions (sol, murs, pentes, plateformes), sorties, portes et enchaînement des chapitres viennent des données de la cartouche.</li>
+<li><strong>Le son</strong> : le moteur sonore de la GBA (M4A) est rejoué sur PC pour rendre chaque musique, vérifiée contre le jeu en marche, puis encodée en ADPCM pour le YM2610 de la Neo Geo.</li>
+</ul>
+<!--/marche--><h3>État actuel</h3>
+<ul>
+<li>Projet démarré le 15 décembre 2026. Les <strong>85 étapes</strong> du mode histoire (78 de plateforme, 7 de vol) se jouent sur la Neo Geo, et les 16 chapitres s'enchaînent jusqu'à l'écran de fin.</li>
+<li>Goku marche, saute (saut court ou long) et enchaîne jusqu'à trois coups ; il entre dans les portes et finit le chapitre après le boss.</li>
+<li>35 types d'ennemis, de boss et de bonus avec leurs sprites d'origine.</li>
+<li>Phases de vol sur le Nuage magique : défilement automatique, tirs, ennemis et boss.</li>
+<li>Le son : 8 musiques et 7 bruitages.</li>
+<li>Limites actuelles : les ennemis et les boss ont des <strong>comportements simplifiés</strong> (ils marchent ou volent vers Goku), les combats en 1 contre 1, les dialogues et les cinématiques ne sont pas encore portés, l'écran de départ est un simple menu de choix d'étape et l'affichage des points de vie est provisoire.</li>
+</ul>
+<h3>Prévu</h3>
+<ul>
+<li>Les vrais comportements des ennemis et des boss, relevés dans le programme d'origine</li>
+<li>Les combats en 1 contre 1, les dialogues et les cinématiques</li>
+<li>L'écran titre et l'interface du jeu</li>
+<li>Des tests sur le vrai matériel et sur MiSTer, puis un outil de construction de la ROM dans le navigateur</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Les captures sont prises dans MAME sur le portage (version de développement du 15 décembre) : combat et saut dans la première étape, puis des étapes de différents chapitres, dont une phase de vol.</li>
+<li>Projet de fan, sans lien avec Bandai Namco ni Banpresto, ni approuvé par eux. <em>Dragon Ball</em> © Bird Studio / Shueisha, Toei Animation ; <em>Dragon Ball: Advanced Adventure</em> © Bandai, Banpresto.</li>
+<li>Comme pour mes autres portages, aucune donnée du jeu original ne sera diffusée : un outil reconstruira la ROM à partir de votre propre copie de la cartouche GBA.</li>
+<li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
+</ul>

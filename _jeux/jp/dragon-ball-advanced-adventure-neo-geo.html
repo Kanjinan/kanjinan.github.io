@@ -1,0 +1,58 @@
+---
+layout: jeu
+titre: "Dragon Ball Advanced Adventure Neo"
+title: "Dragon Ball Advanced Adventure Neo"
+plateforme: "ネオジオ（MVS/AES）"
+genre: "アクション"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "ドラゴンボール アドバンスアドベンチャー（ゲームボーイアドバンス、2004年）のネオジオ向けファン移植。少年悟空の冒険をC言語で書き直し、背景とスプライトはカートリッジから変換しています。"
+cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
+tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "アクション"]
+captures:
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-4.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-5.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-6.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-7.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-8.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-9.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-10.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-11.png
+---
+<p><strong>Dragon Ball Advanced Adventure Neo：少年悟空がネオジオに（ファンプロジェクト・実験版）</strong></p>
+<p>このブログで初めての種類の移植です。移植元はアーケード基板ではなく<strong>ゲームボーイアドバンス</strong>のカートリッジです。『ドラゴンボール アドバンスアドベンチャー』（バンプレスト、2004年）は、ブルマとの出会いからピッコロとの対決まで、少年悟空の冒険を描く2Dアクションゲームで、筋斗雲に乗る飛行ステージもあります。</p>
+<!--marche--><h3>仕組み</h3>
+<p>GBAのCPUはARM、ネオジオは68000なので、元のプログラムはそのままでは動きません。<a href="{{ '/jp/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>と同じく、ゲームをC言語で書き直し、データはすべてビルド時にカートリッジから自動変換します。</p>
+<ul>
+<li><strong>背景</strong>：GBAはステージをタイルのBG面で描きますが、ネオジオにはBG面がありません。各ステージの背景と多重スクロールの遠景を、正確なパレットのままネオジオのスプライトの列で描き直しています。</li>
+<li><strong>キャラクター</strong>：ゲームのアニメーション形式（フレーム、スプライトの部品、パレット、当たり判定）を解析済みで、悟空・敵・ボスは元のグラフィックを使っています。</li>
+<li><strong>ステージ</strong>：当たり判定（床、壁、坂、足場）、出口、扉、チャプターの順番はカートリッジのデータから取っています。</li>
+<li><strong>サウンド</strong>：GBAのサウンドエンジン（M4A）をPC上で再現して各曲を書き出し、実際のゲームと照合したうえで、ネオジオのYM2610用にADPCMへ変換しています。</li>
+</ul>
+<!--/marche--><h3>現在の状況</h3>
+<ul>
+<li>2026年12月15日に開始。ストーリーモードの<strong>全85ステージ</strong>（アクション78、飛行7）がネオジオで遊べ、16のチャプターがエンディング画面までつながります。</li>
+<li>悟空は歩く、ジャンプ（小ジャンプ・大ジャンプ）、最大3段のコンボができ、扉に入ったり、ボスの後にチャプターを終えたりできます。</li>
+<li>元のスプライトを使った敵・ボス・アイテム35種類。</li>
+<li>筋斗雲の飛行ステージ：強制スクロール、ショット、敵とボス。</li>
+<li>サウンド：BGM 8曲と効果音7種類。</li>
+<li>現在の制限：敵とボスの<strong>動きは簡略化</strong>されています（悟空に向かって歩くか飛ぶだけ）。1対1の対戦、会話、イベントシーンは未移植で、スタート画面はステージ選択メニューのみ、体力表示も仮のものです。</li>
+</ul>
+<h3>予定</h3>
+<ul>
+<li>元のプログラムから調べた、敵とボスの本来の動き</li>
+<li>1対1の対戦、会話、イベントシーン</li>
+<li>タイトル画面とゲームのインターフェース</li>
+<li>実機とMiSTerでのテスト、その後ブラウザでROMを作るツール</li>
+</ul>
+<h3>メモ</h3>
+<ul>
+<li>画面写真はMAMEで移植版（12月15日の開発版）から撮影したものです：最初のステージでの戦闘とジャンプ、それから飛行ステージを含むいくつかのチャプターのステージ。</li>
+<li>ファンプロジェクトであり、バンダイナムコおよびバンプレストとは無関係で、承認も受けていません。『ドラゴンボール』© バードスタジオ／集英社、東映アニメーション；『ドラゴンボール アドバンスアドベンチャー』© バンダイ、バンプレスト。</li>
+<li>他の移植と同じく、元のゲームのデータは一切配布しません。ROMはご自身のGBAカートリッジのコピーからツールで作成する予定です。</li>
+<li>質問や感想はコメントでどうぞ。</li>
+</ul>
