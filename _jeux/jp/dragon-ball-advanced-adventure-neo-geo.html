@@ -2,7 +2,7 @@
 layout: jeu
 titre: "Dragon Ball Advanced Adventure Neo"
 title: "Dragon Ball Advanced Adventure Neo"
-plateforme: "ネオジオ（MVS/AES）"
+plateforme: "ネオジオ（MVS）"
 genre: "アクション"
 statut: 開発中
 commentaires: true
@@ -28,6 +28,7 @@ captures:
 ---
 <p><strong>Dragon Ball Advanced Adventure Neo：少年悟空がネオジオに（ファンプロジェクト・実験版）</strong></p>
 <p>このブログで初めての種類の移植です。移植元はアーケード基板ではなく<strong>ゲームボーイアドバンス</strong>のカートリッジです。『ドラゴンボール アドバンスアドベンチャー』（バンプレスト、2004年）は、ブルマとの出会いからピッコロとの対決まで、少年悟空の冒険を描く2Dアクションゲームで、筋斗雲に乗る飛行ステージもあります。</p>
+<p><strong>⚠ MVS専用：現状ではAES（家庭用）本体では遊べません。</strong><a href="{{ '/jp/games/the-punisher-neo-geo/' | relative_url }}">The Punisher Neo</a>と同じく、この移植はMVSマザーボードのバックアップRAMを使いますが、AES本体にはこのチップがありません。NeoSD ProのMVSモードで変わるのはBIOSだけで、ハードウェアは変わりません。本物のMVSマザーボードか、System typeをMVSに設定したMiSTerが必要です。AES版は今のところ予定していません。</p>
 <!--marche--><h3>仕組み</h3>
 <p>GBAのCPUはARM、ネオジオは68000なので、元のプログラムはそのままでは動きません。<a href="{{ '/jp/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>と同じく、ゲームをC言語で書き直し、データはすべてビルド時にカートリッジから自動変換します。</p>
 <ul>

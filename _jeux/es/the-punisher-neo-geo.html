@@ -2,7 +2,7 @@
 layout: jeu
 titre: "The Punisher Neo"
 title: "The Punisher Neo"
-plateforme: "Neo Geo (MVS/AES)"
+plateforme: "Neo Geo (MVS)"
 genre: "Beat 'em up"
 statut: Disponible (versión 0.5)
 outil_version: "0.5"
@@ -27,7 +27,8 @@ captures:
   - /images/jeux/the-punisher-neo-geo/capture-8.png
 ---
 <p><strong>The Punisher Neo: el beat 'em up de Capcom en Neo Geo (proyecto de fan)</strong></p>
-<p>Un port de fan del juego arcade <em>The Punisher</em>, el beat 'em up de Capcom basado en los cómics de Marvel (1993, CPS1 QSound), a Neo Geo (MVS/AES). Frank Castle, el Castigador, y Nick Fury, solos o a dúo, persiguen a Kingpin por todo Nueva York: puños, cuchillos, armas recogidas del suelo y granadas.</p>
+<p>Un port de fan del juego arcade <em>The Punisher</em>, el beat 'em up de Capcom basado en los cómics de Marvel (1993, CPS1 QSound), a Neo Geo (MVS). Frank Castle, el Castigador, y Nick Fury, solos o a dúo, persiguen a Kingpin por todo Nueva York: puños, cuchillos, armas recogidas del suelo y granadas.</p>
+<p><strong>⚠ Solo MVS: por ahora no se puede jugar en una consola AES.</strong> El port guarda sus datos de trabajo en la RAM de guardado (backup RAM) de la placa base MVS, un chip que la consola AES no tiene. El modo MVS del NeoSD Pro solo cambia la BIOS, no el hardware: en una AES, el juego se queda en la pantalla azul «NO MVS BACKUP RAM». Hace falta una placa base MVS real (con un cartucho NeoSD MVS, BackBit…) o un MiSTer con System type en MVS. Una versión AES exigiría rehacer a fondo la gestión de la memoria, y no está prevista por el momento.</p>
 <!--marche--><h3>Cómo funciona</h3>
 <p>No es un remake ni una recreación: <strong>el programa 68000 original se ejecuta tal cual en la Neo Geo</strong>. La placa CPS1 y la Neo Geo usan ambas un Motorola 68000, así que la lógica del juego, los enemigos, el ritmo y la dificultad siguen siendo los del arcade. Solo cambian los accesos al hardware: cada instrucción que toca los chips de vídeo, los controles o el sonido del CPS1 se redirige a una capa de traducción que reconstruye la imagen en el hardware de Neo Geo.</p>
 <p>Es la misma técnica que en mis ports de <a href="{{ '/es/juegos/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> y <a href="{{ '/es/juegos/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a>, con dos retos más: el 68000 de <em>The Punisher</em> ya funciona a 12 MHz, como el de la Neo Geo, así que no queda ningún margen para la traducción, y su programa de 1,5 MB invade la zona donde la Neo Geo tiene su RAM.</p>
@@ -45,7 +46,6 @@ captures:
 <li>Versión 0.3: todo el sonido cabe ahora en una sola ROM de sonido de 16 MB (música a 12 500 Hz en lugar de 14 000); por eso la herramienta también ofrece versiones para Darksoft y BackBit.</li>
 <li>Versión 0.4: elección del personaje (Punisher o Nick Fury) en la pantalla PRESS START, incluso jugando solo: izquierda / derecha y luego START (o A), o C + START para Nick Fury; a dos jugadores, el segundo toma el otro personaje.</li>
 <li>Versión 0.5: en hardware real, la RAM y la memoria de vídeo se borran al arrancar (se acabó la pantalla roja tras un reset o al volver al menú del NeoSD); en una consola AES con BIOS MVS (NeoSD Pro en modo MVS, Unibios), un mensaje claro sustituye a la pantalla roja; la herramienta reconoce ahora los archivos del romset por su contenido (CRC) y no por su nombre: se aceptan los <code>punisher.zip</code> de versiones antiguas de MAME o de colecciones, PAL opcionales.</li>
-<li>Solo MVS: en modo AES (consola), un mensaje pide cambiar el sistema a MVS. El modo AES no es posible por ahora, porque el port necesita la RAM de guardado de la placa base MVS. El modo MVS del NeoSD Pro en una AES no basta (cambia la BIOS, no el hardware): hace falta un cartucho MVS (NeoSD MVS, BackBit…) o el MiSTer en modo MVS.</li>
 <li>Pendiente: las ralentizaciones (alrededor del 14 % de las imágenes con retraso en partidas automáticas, el jefe Guardroid muy lento), el texto durante el combate contra Guardroid, el cartel GO hacia la izquierda, algunos textos descolocados fuera del modo de partida gratis (pantalla de continuar, selección de personaje), los créditos finales por recentrar, ciertos efectos de prioridad, la comprobación de los objetos que sueltan los enemigos, comentarios en hardware real.</li>
 </ul>
 <h3>Notas</h3>

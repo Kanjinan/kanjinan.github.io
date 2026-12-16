@@ -2,7 +2,7 @@
 layout: jeu
 titre: "The Punisher Neo"
 title: "The Punisher Neo"
-plateforme: "Neo Geo (MVS/AES)"
+plateforme: "Neo Geo (MVS)"
 genre: "Beat'em up"
 statut: Disponible (version 0.5)
 outil_version: "0.5"
@@ -27,7 +27,8 @@ captures:
   - /images/jeux/the-punisher-neo-geo/capture-8.png
 ---
 <p><strong>The Punisher Neo : le beat'em up de Capcom sur Neo Geo (projet de fan)</strong></p>
-<p>Un portage de fan du jeu arcade <em>The Punisher</em>, le beat'em up de Capcom tiré des comics Marvel (1993, CPS1 QSound), vers la Neo Geo (MVS/AES). Frank Castle, le Punisher, et Nick Fury, seuls ou à deux, remontent la piste du Caïd à travers New York : poings, couteaux, armes ramassées au sol et grenades.</p>
+<p>Un portage de fan du jeu arcade <em>The Punisher</em>, le beat'em up de Capcom tiré des comics Marvel (1993, CPS1 QSound), vers la Neo Geo (MVS). Frank Castle, le Punisher, et Nick Fury, seuls ou à deux, remontent la piste du Caïd à travers New York : poings, couteaux, armes ramassées au sol et grenades.</p>
+<p><strong>⚠ MVS seulement : pas jouable sur console AES en l'état.</strong> Le portage garde ses données de travail dans la RAM de sauvegarde de la carte mère MVS, une puce que la console AES n'a pas. Le mode MVS du NeoSD Pro ne change que le BIOS, pas le matériel : sur une AES, le jeu s'arrête sur l'écran bleu « NO MVS BACKUP RAM ». Il faut une vraie carte mère MVS (avec une cartouche NeoSD MVS, BackBit…) ou le MiSTer réglé sur System type MVS. Une version AES demanderait de revoir en profondeur la gestion de la mémoire, ce qui n'est pas prévu pour le moment.</p>
 <!--marche--><h3>Comment ça marche</h3>
 <p>Ce n'est ni un remake ni une recréation : <strong>le programme 68000 d'origine tourne tel quel sur la Neo Geo</strong>. La carte CPS1 et la Neo Geo ont toutes deux un Motorola 68000 ; la logique du jeu, les ennemis, le rythme et la difficulté restent donc ceux de l'arcade. Seuls les accès au matériel changent : chaque instruction qui touche aux puces vidéo, aux commandes ou au son du CPS1 est redirigée vers une couche de traduction qui reconstruit l'image sur le matériel Neo Geo.</p>
 <p>C'est la même technique que pour mes portages de <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Ghouls'n Ghosts</a> et de <a href="{{ '/jeux/un-squadron-neo-geo/' | relative_url }}">U.N. Squadron</a>. Avec deux défis de plus : le 68000 de <em>The Punisher</em> tourne déjà à 12 MHz, comme celui de la Neo Geo, donc sans aucune marge pour la traduction, et son programme de 1,5 Mo déborde sur la zone où la Neo Geo place sa RAM.</p>
@@ -45,7 +46,6 @@ captures:
 <li>Version 0.3 : tout le son tient désormais dans une seule ROM son de 16 Mo (musiques à 12 500 Hz au lieu de 14 000) ; l'outil fournit donc aussi les versions Darksoft et BackBit.</li>
 <li>Version 0.4 : choix du personnage (Punisher ou Nick Fury) sur l'écran PRESS START, même en jouant seul : gauche / droite puis START (ou A), ou C + START pour Nick Fury ; à deux, le second joueur prend l'autre personnage.</li>
 <li>Version 0.5 : sur vraie console, RAM et vidéo effacées au démarrage (plus d'écran rouge après un reset ou un retour au menu NeoSD) ; sur une console AES avec un BIOS MVS (NeoSD Pro en mode MVS, Unibios), un message clair remplace l'écran rouge ; l'outil reconnaît maintenant les fichiers de la romset par leur contenu (CRC) et non plus par leurs noms : les <code>punisher.zip</code> d'anciennes versions de MAME ou de collections sont acceptés, PAL facultatives.</li>
-<li>MVS seulement : en mode AES (console), un message demande de passer le système en MVS. Le mode AES n'est pas possible pour l'instant, car le portage a besoin de la RAM de sauvegarde de la carte mère MVS. Le mode MVS du NeoSD Pro sur une AES ne suffit pas (il change le BIOS, pas le matériel) : il faut une carte MVS (NeoSD MVS, BackBit…) ou le MiSTer en mode MVS.</li>
 <li>Reste à faire : les ralentissements (environ 14 % des images en retard en parties automatiques, boss Guardroid très lent), le texte pendant le combat contre Guardroid, le panneau GO vers la gauche, quelques textes décalés hors partie gratuite (écran de continue, choix du personnage), le générique de fin à recentrer, certains effets de priorité, la vérification des bonus lâchés par les ennemis, des retours sur vrai matériel.</li>
 </ul>
 <h3>Notes</h3>

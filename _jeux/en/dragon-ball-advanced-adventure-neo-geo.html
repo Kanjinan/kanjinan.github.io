@@ -2,7 +2,7 @@
 layout: jeu
 titre: "Dragon Ball Advanced Adventure Neo"
 title: "Dragon Ball Advanced Adventure Neo"
-plateforme: "Neo Geo (MVS/AES)"
+plateforme: "Neo Geo (MVS)"
 genre: "Action / platformer"
 statut: In development
 commentaires: true
@@ -28,6 +28,7 @@ captures:
 ---
 <p><strong>Dragon Ball Advanced Adventure Neo: young Goku on the Neo Geo (fan project, experimental)</strong></p>
 <p>A new kind of port on the blog: the source is not an arcade board but a <strong>Game Boy Advance</strong> cartridge. <em>Dragon Ball: Advanced Adventure</em> (Banpresto, 2004) follows the adventures of Goku as a child, from meeting Bulma up to the showdown with Piccolo: a 2D action platformer, with flying stages on the Flying Nimbus.</p>
+<p><strong>⚠ MVS only: not playable on an AES console for now.</strong> Like <a href="{{ '/en/games/the-punisher-neo-geo/' | relative_url }}">The Punisher Neo</a>, this port relies on the MVS motherboard's backup RAM, a chip the AES console doesn't have; the NeoSD Pro's MVS mode only switches the BIOS, not the hardware. You'll need a real MVS motherboard or a MiSTer with System type set to MVS. An AES version isn't planned at the moment.</p>
 <!--marche--><h3>How it works</h3>
 <p>The GBA has an ARM processor, the Neo Geo a 68000: the original program cannot run as it is. As with <a href="{{ '/en/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, the game is rewritten in C, and all of its data is converted automatically from the cartridge at build time.</p>
 <ul>
