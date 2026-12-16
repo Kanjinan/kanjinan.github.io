@@ -11,10 +11,10 @@ daimakaimura-neo-geo:
 in-the-hunt-neo-geo:
   neosd: test
   mister: ok
-  darksoft: test
+  darksoft: ok
   backbit: test
   mame: ok
-  aes: test
+  aes: ok
 legend-of-hero-tonma-neo-geo:
   neosd: test
   mister: ok
