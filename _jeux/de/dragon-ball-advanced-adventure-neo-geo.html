@@ -8,23 +8,25 @@ statut: In Entwicklung
 commentaires: true
 ordre: 0
 resume: "Fan-Portierung von Dragon Ball: Advanced Adventure (Game Boy Advance, 2004) für das Neo Geo: die Abenteuer des jungen Goku, in C neu geschrieben, mit Kulissen und Sprites aus dem Modul umgewandelt."
-cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
+cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1216.png
 tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "Jump 'n' Run"]
 captures:
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-12.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-13.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-14.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-4.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-5.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-6.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-7.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-8.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-9.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-10.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-1.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-2.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-3.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-4.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-5.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-6.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-7.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-8.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-9.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-10.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-12.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-13.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-14.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-15.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-16.png
 ---
 <p><strong>Dragon Ball Advanced Adventure Neo: der junge Goku auf dem Neo Geo (Fan-Projekt, experimentell)</strong></p>
 <p>Eine neue Art von Portierung auf dem Blog: Die Quelle ist kein Arcade-Automat, sondern ein <strong>Game Boy Advance</strong>-Modul. <em>Dragon Ball: Advanced Adventure</em> (Banpresto, 2004) erzählt die Abenteuer des kleinen Goku, von der Begegnung mit Bulma bis zum Kampf gegen Piccolo: ein 2D-Action-Jump-'n'-Run mit Flugabschnitten auf der Jindujun-Wolke.</p>
@@ -36,28 +38,32 @@ captures:
 <li><strong>Die Figuren</strong>: Das Animationsformat des Spiels (Bilder, Sprite-Teile, Paletten, Kollisionsboxen) ist entschlüsselt; Goku, die Gegner und die Bosse verwenden ihre Originalgrafiken.</li>
 <li><strong>Die Abschnitte</strong>: Kollisionen (Boden, Wände, Schrägen, Plattformen), Ausgänge, Türen und die Abfolge der Kapitel stammen aus den Daten des Moduls.</li>
 <li><strong>Der Ton</strong>: Die Sound-Engine des GBA (M4A) wird auf dem PC nachgespielt, um jede Musik zu erzeugen, am laufenden Spiel überprüft und dann als ADPCM für den YM2610 des Neo Geo kodiert.</li>
-<li><strong>Die Texte</strong>: Dialoge und Erzählungen verwenden die französischen Texte des Moduls, mit Akzenten, und die Illustrationen der Erzählungen (Hintergründe der Orte und Porträts der Figuren) werden aus der ROM umgewandelt.</li>
+<li><strong>Die Texte</strong>: Dialoge und Erzählungen verwenden die Texte des Moduls in allen 5 Sprachen (Englisch, Deutsch, Französisch, Spanisch, Italienisch), und die Illustrationen der Erzählungen (Hintergründe der Orte und Porträts der Figuren) werden aus der ROM umgewandelt.</li>
+<li><strong>Bildschirme und Menüs</strong>: Startbildschirme, Intro, Titelbildschirm, Menüs und HUD werden aus der ROM umgewandelt und Bild für Bild mit dem GBA-Spiel im Emulator verglichen.</li>
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Projekt begonnen am 15. Dezember 2026. Alle <strong>85 Abschnitte</strong> des Story-Modus (78 Jump-'n'-Run-, 7 Flugabschnitte) sind auf dem Neo Geo spielbar, und die 16 Kapitel folgen bis zum Abspann aufeinander.</li>
-<li>Goku läuft, springt (kurzer oder langer Sprung) und schlägt bis zu drei Treffer hintereinander; er geht durch Türen und beendet das Kapitel nach dem Boss.</li>
-<li>35 Arten von Gegnern, Bossen und Boni mit ihren Original-Sprites.</li>
+<li><strong>Neu: Das Spiel startet wie auf dem GBA</strong>: Sprachwahl, Logos, Intro, Titelbildschirm (sein Hintergrund füllt jetzt den ganzen Bildschirm), dann die Menüs des Spiels: 3 Spielstände (Spielzeit, Schwierigkeit, Kapitel …) im batteriegepufferten RAM des MVS, Wahl der Schwierigkeit (wirkt auf Schaden und Lebenspunkte), Spielmenü, OPTIONEN und LINK-MODUS (der auf ein Kabel wartet, das das Neo Geo nicht hat).</li>
+<li><strong>Neu: die 5 Sprachen des Moduls</strong> (Englisch, Deutsch, Französisch, Spanisch, Italienisch) für Texte, Menüs und Titelbildschirm.</li>
+<li><strong>Neu: das HUD des GBA</strong>: Porträt, Lebensleiste in farbigen Schichten, Punktestand, das Schriftzeichen „武“ und seine Leiste. Dazu Schadens- und Punktezahlen, der „HITS“-Zähler und der Pausenbildschirm.</li>
+<li>Goku läuft, springt und schlägt bis zu drei Treffer hintereinander. <strong>Neu: der Spezialangriff mit dem Zauberstab</strong> (Knopf C), der ein Segment der Leiste kostet; sie lädt sich durch ausgeteilte und erhaltene Treffer auf. In den ersten Kapiteln trägt Goku wie auf dem GBA seinen blauen Anzug.</li>
+<li>35 Arten von Gegnern, Bossen und Boni mit ihren Original-Sprites. <strong>Neu: das echte Verhalten</strong>, aus dem Originalprogramm übernommen, für die Flugsaurier, die Wildschwein-Soldaten und fünf Bosse (den Bären, Yamchu, Murasaki und seine Brüder, Sergeant Metallic und Buyon).</li>
 <li>Flugabschnitte auf der Jindujun-Wolke: automatisches Scrollen, Schüsse, Gegner und Bosse.</li>
-<li><strong>Neu: die Eins-gegen-eins-Kämpfe</strong> (Krillin, sein grauer Doppelgänger, dann Gokus grauer Doppelgänger): Der Gegner kommt näher, schlägt drei Angriffe und einen Sprungtritt, fällt beim dritten Treffer in Folge und hat seine eigene „ADV“-Lebensleiste; während des Kampfes kann man den Abschnitt nicht verlassen.</li>
-<li><strong>Neu: Dialoge und Erzählungen</strong>, auf Französisch mit Schreibmaschineneffekt. Die Erzählungen zeigen die Illustrationen des Spiels (48 umgewandelte Bilder) mit ihren Animationen: Überblendungen, gleitende Porträts, Schatten und sogar der Rauch, der Oolong enthüllt (13 entschlüsselte Animationsskripte). Im Abschnitt erscheinen die Dialoge in Sprechblasen, die auf den Sprecher zeigen. Sie starten beim Betreten eines Abschnitts, beim Erscheinen des Bosses, nach seiner Niederlage und am Ende eines Kapitels.</li>
-<li>Ton: 10 Musikstücke und 7 Soundeffekte.</li>
-<li>Aktuelle Grenzen: Gegner, Bosse und Gegner im Eins-gegen-eins haben ein <strong>vereinfachtes Verhalten</strong>, die meisten Soundeffekte erklingen noch nicht an der richtigen Stelle, der Startbildschirm ist ein einfaches Menü zur Abschnittswahl und die Lebensanzeige ist vorläufig.</li>
+<li>Eins-gegen-eins-Kämpfe in den Abschnitten (Krillin, sein grauer Doppelgänger, Gokus grauer Doppelgänger). <strong>Neu: die Kapitel, die der GBA als Eins-gegen-eins spielt</strong> (21. Turnier: Giran, Nam, Jackie Chun; Tao Pai Pai; Großvater Son-Gohan bei Uranai Baba; 22. Turnier: Chao-Zu, Krillin, Tenshinhan; Oberteufel Piccolo), jedes in seiner eigenen Kulisse, mit den 11 Kämpfern des GBA, und der <strong>Eins-gegen-eins-Modus</strong> des Menüs: Goku oder Krillin, Stärke, Zeit, „Gegen“-Bildschirm und Turnierarena.</li>
+<li>Dialoge und Erzählungen mit Schreibmaschineneffekt, animierte Illustrationen des Spiels (48 Bilder, 13 Animationsskripte) und Sprechblasen, die auf den Sprecher zeigen.</li>
+<li>Ton: 11 Musikstücke und 11 Soundeffekte.</li>
+<li>Aktuelle Grenzen: die übrigen Gegner und Bosse, die Flugabschnitte und der Eins-gegen-eins-Gegner haben noch ein <strong>vereinfachtes Verhalten</strong>; ein Teil der Soundeffekte erklingt nicht an der richtigen Stelle; die Verfolgungsjagd hinter Quitt her ist nicht portiert; Intro und Menüs behalten die Bildschirmgröße des GBA, mittig.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Das echte Verhalten der Gegner, Bosse und Eins-gegen-eins-Gegner, aus dem Originalprogramm übernommen</li>
-<li>Der Titelbildschirm und die Spieloberfläche</li>
+<li>Das echte Verhalten der übrigen Gegner und Bosse sowie die Original-KI der Eins-gegen-eins-Kämpfe</li>
+<li>Das Intro im Vollbild</li>
 <li>Tests auf echter Hardware und auf MiSTer, danach ein Werkzeug zum Erstellen der ROM im Browser</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Bilder wurden in MAME von der Portierung aufgenommen (Entwicklungsversionen vom 15. Dezember): eine illustrierte Erzählung, ein Dialog mit Muten-Roshi und der Kampf gegen Krillin, dann Kampf und Sprung im ersten Abschnitt sowie Abschnitte aus verschiedenen Kapiteln, darunter ein Flugabschnitt.</li>
+<li>Die Bilder wurden in MAME von der Portierung aufgenommen (Entwicklungsversion vom 16. Dezember, Sprache Französisch): Titelbildschirm, Sprachwahl, Intro, Menüs, ein Kampf im ersten Abschnitt mit „HITS“-Zähler und Spezialangriff, ein Roboter-Boss der Red-Ribbon-Armee, ein Flugabschnitt, Gokus grauer Doppelgänger, das 22. Turnier und der Eins-gegen-eins-Modus.</li>
 <li>Fan-Projekt, ohne Verbindung zu Bandai Namco oder Banpresto und nicht von ihnen genehmigt. <em>Dragon Ball</em> © Bird Studio / Shueisha, Toei Animation; <em>Dragon Ball: Advanced Adventure</em> © Bandai, Banpresto.</li>
 <li>Wie bei meinen anderen Portierungen werden keine Daten des Originalspiels verbreitet: Ein Werkzeug wird die ROM aus deiner eigenen Kopie des GBA-Moduls erstellen.</li>
 <li>Eine Frage, eine Anmerkung? Schreib es mir in die Kommentare.</li>

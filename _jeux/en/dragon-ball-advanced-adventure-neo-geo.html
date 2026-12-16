@@ -8,23 +8,25 @@ statut: In development
 commentaires: true
 ordre: 0
 resume: "Fan port of Dragon Ball: Advanced Adventure (Game Boy Advance, 2004) to the Neo Geo: young Goku's adventures, rewritten in C, with the scenery and sprites converted from the cartridge."
-cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
+cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1216.png
 tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "Platformer"]
 captures:
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-12.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-13.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-14.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-4.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-5.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-6.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-7.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-8.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-9.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-10.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-1.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-2.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-3.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-4.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-5.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-6.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-7.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-8.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-9.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-10.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-12.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-13.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-14.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-15.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-16.png
 ---
 <p><strong>Dragon Ball Advanced Adventure Neo: young Goku on the Neo Geo (fan project, experimental)</strong></p>
 <p>A new kind of port on the blog: the source is not an arcade board but a <strong>Game Boy Advance</strong> cartridge. <em>Dragon Ball: Advanced Adventure</em> (Banpresto, 2004) follows the adventures of Goku as a child, from meeting Bulma up to the showdown with Piccolo: a 2D action platformer, with flying stages on the Flying Nimbus.</p>
@@ -36,28 +38,32 @@ captures:
 <li><strong>The characters</strong>: the game's animation format (frames, sprite pieces, palettes, collision boxes) is decoded; Goku, the enemies and the bosses use their original graphics.</li>
 <li><strong>The stages</strong>: collisions (floor, walls, slopes, platforms), exits, doors and the chapter sequence come from the cartridge data.</li>
 <li><strong>The sound</strong>: the GBA sound engine (M4A) is replayed on PC to render each piece of music, checked against the running game, then encoded as ADPCM for the Neo Geo's YM2610.</li>
-<li><strong>The text</strong>: dialogues and narrations use the French text from the cartridge, accents included, and the narration illustrations (location backgrounds and character portraits) are converted from the ROM.</li>
+<li><strong>The text</strong>: dialogues and narrations use the cartridge's text in all 5 of its languages (English, German, French, Spanish, Italian), and the narration illustrations (location backgrounds and character portraits) are converted from the ROM.</li>
+<li><strong>The screens and menus</strong>: boot screens, intro, title screen, menus and HUD are converted from the ROM and compared frame by frame with the GBA game running in an emulator.</li>
 </ul>
 <!--/marche--><h3>Current state</h3>
 <ul>
 <li>Project started on 15 December 2026. All <strong>85 stages</strong> of the story mode (78 platform stages, 7 flying stages) play on the Neo Geo, and the 16 chapters follow one another up to the ending screen.</li>
-<li>Goku walks, jumps (short or long jump) and chains up to three hits; he goes through doors and ends the chapter after the boss.</li>
-<li>35 types of enemies, bosses and bonus items with their original sprites.</li>
+<li><strong>New: the game starts as on the GBA</strong>: language select, logos, intro, title screen (its background now fills the whole screen), then the game's menus: 3 save slots (play time, difficulty, chapter…) kept in the MVS backup RAM, difficulty choice (which affects damage and health), GAME MENU, OPTIONS and LINK MODE (which waits for a cable the Neo Geo doesn't have).</li>
+<li><strong>New: the cartridge's 5 languages</strong> (English, German, French, Spanish, Italian), for the text, the menus and the title screen.</li>
+<li><strong>New: the GBA HUD</strong>: portrait, health bar in coloured layers, score, the "武" kanji and its gauge. Added to that: damage and score numbers, the "HITS" counter and the pause screen.</li>
+<li>Goku walks, jumps and chains up to three hits. <strong>New: the Power Pole special attack</strong> (C button), which uses one segment of the gauge, refilled by hits given and taken; Goku wears his blue outfit in the first chapters, as on the GBA.</li>
+<li>35 types of enemies, bosses and bonus items with their original sprites. <strong>New: the real behaviour</strong>, taken from the original program, for the pterodactyls, the boar soldiers and five bosses (the Bear, Yamcha, Murasaki and his brothers, Sergeant Metallic and Buyon).</li>
 <li>Flying stages on the Flying Nimbus: automatic scrolling, shots, enemies and bosses.</li>
-<li><strong>New: one-on-one fights</strong> (Krillin, his grey double, then Goku's grey double): the opponent closes in, chains three attacks and a jump kick, falls on the third hit in a row, and has its own "ADV" health bar; you can't leave the stage during the fight.</li>
-<li><strong>New: dialogues and narrations</strong>, in French with a typewriter effect. Narrations show the game's illustrations (48 pictures converted) with their animations: fades, sliding portraits, shadows, even the smoke that reveals Oolong (13 animation scripts decoded). On the stage, dialogues appear in speech bubbles pointing at the speaker. They trigger when entering a stage, when the boss appears, after its defeat and at the end of a chapter.</li>
-<li>Sound: 10 music tracks and 7 sound effects.</li>
-<li>Current limits: enemies, bosses and one-on-one opponents have <strong>simplified behaviour</strong>, most sound effects are not yet played at the right moments, the start screen is a plain stage select menu and the health display is temporary.</li>
+<li>One-on-one fights inside stages (Krillin, his grey double, Goku's grey double). <strong>New: the chapters the GBA plays as one-on-one fights</strong> (21st Tournament: Giran, Nam, Jackie Chun; Tao Pai Pai; Grandpa Gohan at Fortuneteller Baba's; 22nd Tournament: Chiaotzu, Krillin, Tien; King Piccolo), each in its own setting, with the GBA's 11 fighters, and the menu's <strong>ONE-ON-ONE mode</strong>: Goku or Krillin, POWER, TIME, "VS" screen and tournament arena.</li>
+<li>Dialogues and narrations with a typewriter effect, the game's animated illustrations (48 pictures, 13 animation scripts) and speech bubbles pointing at the speaker.</li>
+<li>Sound: 11 music tracks and 11 sound effects.</li>
+<li>Current limits: the other enemies and bosses, the flying stages and the one-on-one opponent still have <strong>simplified behaviour</strong>; some sound effects are not played at the right moments; the chase after Korin is not ported; the intro and the menus keep the GBA screen size, centred.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li>The real behaviour of the enemies, bosses and one-on-one opponents, taken from the original program</li>
-<li>The title screen and the game's interface</li>
+<li>The real behaviour of the other enemies and bosses, and the original AI of the one-on-one fights</li>
+<li>A full-screen intro</li>
 <li>Tests on real hardware and on MiSTer, then an in-browser ROM build tool</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>The screenshots are taken in MAME on the port (development versions of 15 December): an illustrated narration, a dialogue with Master Roshi and the fight against Krillin, then fighting and jumping in the first stage, and stages from various chapters, including a flying stage.</li>
+<li>The screenshots are taken in MAME on the port (development version of 16 December, French language): title screen, language select, intro, menus, a fight in the first stage with the "HITS" counter and the special attack, a Red Ribbon robot boss, a flying stage, Goku's grey double, the 22nd Tournament and the ONE-ON-ONE mode.</li>
 <li>Fan project, not affiliated with or endorsed by Bandai Namco or Banpresto. <em>Dragon Ball</em> © Bird Studio / Shueisha, Toei Animation; <em>Dragon Ball: Advanced Adventure</em> © Bandai, Banpresto.</li>
 <li>As with my other ports, no data from the original game will be distributed: a tool will rebuild the ROM from your own copy of the GBA cartridge.</li>
 <li>A question, a comment? Let me know in the comments.</li>

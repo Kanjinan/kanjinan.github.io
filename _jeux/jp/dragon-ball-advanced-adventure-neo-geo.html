@@ -8,23 +8,25 @@ statut: 開発中
 commentaires: true
 ordre: 0
 resume: "ドラゴンボール アドバンスアドベンチャー（ゲームボーイアドバンス、2004年）のネオジオ向けファン移植。少年悟空の冒険をC言語で書き直し、背景とスプライトはカートリッジから変換しています。"
-cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1215.png
+cover: /images/jeux/dragon-ball-advanced-adventure-neo-geo/cover-1216.png
 tags: ["2D", "GBA", "Banpresto", "neogeo", "Pixel Art", "アクション"]
 captures:
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-12.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-13.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-14.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-1.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-2.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-3.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-4.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-5.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-6.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-7.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-8.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-9.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-10.png
-  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1215-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-1.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-2.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-3.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-4.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-5.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-6.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-7.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-8.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-9.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-10.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-11.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-12.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-13.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-14.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-15.png
+  - /images/jeux/dragon-ball-advanced-adventure-neo-geo/portage-1216-16.png
 ---
 <p><strong>Dragon Ball Advanced Adventure Neo：少年悟空がネオジオに（ファンプロジェクト・実験版）</strong></p>
 <p>このブログで初めての種類の移植です。移植元はアーケード基板ではなく<strong>ゲームボーイアドバンス</strong>のカートリッジです。『ドラゴンボール アドバンスアドベンチャー』（バンプレスト、2004年）は、ブルマとの出会いからピッコロとの対決まで、少年悟空の冒険を描く2Dアクションゲームで、筋斗雲に乗る飛行ステージもあります。</p>
@@ -36,28 +38,32 @@ captures:
 <li><strong>キャラクター</strong>：ゲームのアニメーション形式（フレーム、スプライトの部品、パレット、当たり判定）を解析済みで、悟空・敵・ボスは元のグラフィックを使っています。</li>
 <li><strong>ステージ</strong>：当たり判定（床、壁、坂、足場）、出口、扉、チャプターの順番はカートリッジのデータから取っています。</li>
 <li><strong>サウンド</strong>：GBAのサウンドエンジン（M4A）をPC上で再現して各曲を書き出し、実際のゲームと照合したうえで、ネオジオのYM2610用にADPCMへ変換しています。</li>
-<li><strong>テキスト</strong>：会話とナレーションはカートリッジのフランス語テキストを（アクセント記号も含めて）使い、ナレーションのイラスト（場所の背景とキャラクターの肖像）はROMから変換しています。</li>
+<li><strong>テキスト</strong>：会話とナレーションはカートリッジの5言語（英語、ドイツ語、フランス語、スペイン語、イタリア語）のテキストをそのまま使い、ナレーションのイラスト（場所の背景とキャラクターの肖像）はROMから変換しています。</li>
+<li><strong>画面とメニュー</strong>：起動画面、オープニング、タイトル画面、メニュー、HUDはROMから変換し、エミュレーターで動かしたGBA版と1フレームずつ比較しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
 <li>2026年12月15日に開始。ストーリーモードの<strong>全85ステージ</strong>（アクション78、飛行7）がネオジオで遊べ、16のチャプターがエンディング画面までつながります。</li>
-<li>悟空は歩く、ジャンプ（小ジャンプ・大ジャンプ）、最大3段のコンボができ、扉に入ったり、ボスの後にチャプターを終えたりできます。</li>
-<li>元のスプライトを使った敵・ボス・アイテム35種類。</li>
+<li><strong>新要素：GBA版と同じ起動の流れ</strong>：言語選択、ロゴ、オープニング、タイトル画面（背景は全画面に拡張）、そしてゲームのメニュー：MVSのバックアップRAMに保存される3つのセーブデータ（プレイ時間、難易度、チャプターなど）、難易度選択（ダメージと体力に反映）、ゲームメニュー、オプション、通信モード（ネオジオにはないケーブルを待つ画面）。</li>
+<li><strong>新要素：カートリッジの5言語</strong>（英語、ドイツ語、フランス語、スペイン語、イタリア語）に対応。テキスト、メニュー、タイトル画面が切り替わります。</li>
+<li><strong>新要素：GBA版のHUD</strong>：肖像、色の層で表す体力ゲージ、スコア、「武」の文字とそのゲージ。さらにダメージと得点の数字、「HITS」カウンター、ポーズ画面。</li>
+<li>悟空は歩く、ジャンプ、最大3段のコンボができます。<strong>新要素：如意棒の必殺技</strong>（Cボタン）。ゲージを1段使い、ゲージは攻撃を当てたり受けたりすると溜まります。GBA版と同じく、最初のチャプターでは青い道着を着ています。</li>
+<li>元のスプライトを使った敵・ボス・アイテム35種類。<strong>新要素：元のプログラムから調べた本来の動き</strong>を、翼竜、イノシシの兵士、5体のボス（クマ、ヤムチャ、ムラサキとその兄弟、メタリック軍曹、ブヨン）で再現。</li>
 <li>筋斗雲の飛行ステージ：強制スクロール、ショット、敵とボス。</li>
-<li><strong>新要素：1対1の対戦</strong>（クリリン、その灰色の分身、そして悟空の灰色の分身）：相手は近づいて3つの攻撃と飛び蹴りを繰り出し、3連続で攻撃を受けると倒れ、専用の「ADV」体力ゲージを持ちます。対戦中はステージから出られません。</li>
-<li><strong>新要素：会話とナレーション</strong>。フランス語で、タイプライター風に表示されます。ナレーションではゲームのイラスト（48枚を変換）がアニメーション付きで表示されます：フェード、スライドする肖像、影、さらにウーロンが正体を現す煙まで（アニメーションスクリプト13本を解析）。ステージ上の会話は、話し手を指す吹き出しで表示されます。ステージ開始時、ボス登場時、ボス撃破後、チャプターの終わりに始まります。</li>
-<li>サウンド：BGM 10曲と効果音7種類。</li>
-<li>現在の制限：敵、ボス、1対1の相手の<strong>動きは簡略化</strong>されています。効果音の多くはまだ正しい場面で鳴らず、スタート画面はステージ選択メニューのみ、体力表示も仮のものです。</li>
+<li>ステージ内の1対1の対戦（クリリン、その灰色の分身、悟空の灰色の分身）。<strong>新要素：GBA版で1対1の対戦として遊ぶチャプター</strong>（第21回天下一武道会：ギラン、ナム、ジャッキー・チュン；桃白白；占いババの館での孫悟飯；第22回天下一武道会：餃子、クリリン、天津飯；ピッコロ大魔王）をそれぞれの背景で、GBA版の11人の格闘家とともに収録。さらにメニューの<strong>1対1モード</strong>：悟空かクリリン、ちから、タイム、「VS」画面、天下一武道会の会場。</li>
+<li>タイプライター風の会話とナレーション、ゲームのアニメーション付きイラスト（48枚、アニメーションスクリプト13本）、話し手を指す吹き出し。</li>
+<li>サウンド：BGM 11曲と効果音11種類。</li>
+<li>現在の制限：その他の敵とボス、飛行ステージ、1対1の相手の<strong>動きはまだ簡略化</strong>されています。効果音の一部はまだ正しい場面で鳴りません。カリン様を追いかけるミニゲームは未移植です。オープニングとメニューはGBAの画面サイズのまま中央に表示されます。</li>
 </ul>
 <h3>予定</h3>
 <ul>
-<li>元のプログラムから調べた、敵、ボス、1対1の相手の本来の動き</li>
-<li>タイトル画面とゲームのインターフェース</li>
+<li>その他の敵とボスの本来の動き、1対1の対戦の本来のAI</li>
+<li>オープニングの全画面化</li>
 <li>実機とMiSTerでのテスト、その後ブラウザでROMを作るツール</li>
 </ul>
 <h3>メモ</h3>
 <ul>
-<li>画面写真はMAMEで移植版（12月15日の開発版）から撮影したものです：イラスト付きのナレーション、亀仙人との会話、クリリンとの対戦、それから最初のステージでの戦闘とジャンプ、飛行ステージを含むいくつかのチャプターのステージ。</li>
+<li>画面写真はMAMEで移植版（12月16日の開発版、フランス語設定）から撮影したものです：タイトル画面、言語選択、オープニング、メニュー、最初のステージでの「HITS」カウンターと必殺技、レッドリボン軍のロボットのボス、飛行ステージ、悟空の灰色の分身、第22回天下一武道会、1対1モード。</li>
 <li>ファンプロジェクトであり、バンダイナムコおよびバンプレストとは無関係で、承認も受けていません。『ドラゴンボール』© バードスタジオ／集英社、東映アニメーション；『ドラゴンボール アドバンスアドベンチャー』© バンダイ、バンプレスト。</li>
 <li>他の移植と同じく、元のゲームのデータは一切配布しません。ROMはご自身のGBAカートリッジのコピーからツールで作成する予定です。</li>
 <li>質問や感想はコメントでどうぞ。</li>

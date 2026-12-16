@@ -1,6 +1,6 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
-{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible, sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 <div class="filtres" role="group" aria-label="{{ t.filter_label }}">
@@ -23,12 +23,12 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   {% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
   {% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
   {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% elsif j.plateforme contains "Saturn" or j.plateforme contains "サターン" %}{% assign plat = "saturn" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
-  <div class="card" data-etat="{% if j.outil_version %}dispo{% else %}dev{% endif %}" data-plat="{{ plat }}" data-maj="{{ maj }}">
+  <div class="card" data-etat="{% if j.outil_version or j.disponible %}dispo{% else %}dev{% endif %}" data-plat="{{ plat }}" data-maj="{{ maj }}">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">
       <span class="card-platform">{{ j.plateforme }}</span>
       <a class="card-link" href="{{ j.url | relative_url }}"><strong>{{ j.titre }}</strong></a>
-      <span class="badges">{% if j.outil_version %}<span class="badge ok">{{ t.badge_available }} · v{{ j.outil_version }}</span>{% else %}<span class="badge dev">{{ t.badge_dev }}</span>{% endif %}<span class="badge new" hidden>{{ t.badge_new }}</span></span>
+      <span class="badges">{% if j.outil_version %}<span class="badge ok">{{ t.badge_available }} · v{{ j.outil_version }}</span>{% elsif j.disponible %}<span class="badge ok">{{ t.badge_available }}</span>{% else %}<span class="badge dev">{{ t.badge_dev }}</span>{% endif %}<span class="badge new" hidden>{{ t.badge_new }}</span></span>
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
