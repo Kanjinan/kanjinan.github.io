@@ -29,6 +29,7 @@ fr:
   genre: Genre
   status: Statut
   download_clicks: clics sur Télécharger
+  download_itch: Télécharger sur itch.io
   post_one: billet de devlog
   post_many: billets de devlog
   last_on: dernier le
@@ -184,6 +185,7 @@ en:
   genre: Genre
   status: Status
   download_clicks: Download clicks
+  download_itch: Download on itch.io
   post_one: devlog post
   post_many: devlog posts
   last_on: latest on
@@ -339,6 +341,7 @@ de:
   genre: Genre
   status: Status
   download_clicks: Klicks auf Download
+  download_itch: Auf itch.io herunterladen
   post_one: Devlog-Beitrag
   post_many: Devlog-Beiträge
   last_on: zuletzt am
@@ -494,6 +497,7 @@ es:
   genre: Género
   status: Estado
   download_clicks: clics en Descargar
+  download_itch: Descargar en itch.io
   post_one: entrada del devlog
   post_many: entradas del devlog
   last_on: la última el
@@ -649,6 +653,7 @@ ja:
   genre: ジャンル
   status: 状態
   download_clicks: ダウンロードのクリック数
+  download_itch: itch.ioでダウンロード
   post_one: 件の開発日誌
   post_many: 件の開発日誌
   last_on: 最新：
