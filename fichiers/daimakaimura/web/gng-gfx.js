@@ -79,6 +79,7 @@ const FLAME_DATA = [0x57118, 0x5741c, 0x57720], FLAME_COL0 = 18;
 const FIRE_TILE = FLAME_TILE + 48 * 3;
 const FIRE_FLOOR = 0x56aac, FIRE_FLOOR_STEP = 0xc4, FIRE_EDGE = 0x56f52, FIRE_EDGE_STEP = 0x24, FIRE_EDGE2 = 0x57038;
 const FIRE_COUNT = 6 * 12 + 6 * 2 + 6 * 2;
+const FONT13_SRC = 0x5f20, FONT13_COLS = [0, 2, 3, 4, 6, 7, 8, 9];
 const EDGE_W = 16, S1_FIRST = 0x2000, S1_COUNT = 0x800;
 const FLIP_FIRST = 0x2480, FLIP_END = 0x2500, FLIP_KEEP = new Set([0x202c, 0x2420]);
 const PRIO_MASKS = 0x54386, PRIO_LEVELS = 4, LEVEL_HDR = 0x89b58, LEVEL_MAPS = 0x8c508, S2_BLOCKS = 0xa1088;
@@ -268,13 +269,24 @@ export function buildGfx(roms, prg, logo) {
   // couleurs Neo Geo, logo, masque du bord, calque de premier plan
   const nLogo = logo.length / 256;
   const edgeTile = nTiles + nLogo;
-  const prio = buildPrio(prg, t16, edgeTile + 1);
-  const total = edgeTile + 1 + prio.count;
+  const fontTile = edgeTile + 1;
+  const prioTile = fontTile + 64;
+  const prio = buildPrio(prg, t16, prioTile);
+  const total = prioTile + prio.count;
   const neo = new Uint8Array(total * 256);
   for (let i = 0; i < tiles.length; i++) neo[i] = (tiles[i] + 1) & 15;
   neo.set(logo, nTiles * 256);
   for (let y = 0; y < 16; y++) for (let x = 0; x < EDGE_W; x++) neo[edgeTile * 256 + y * 16 + x] = 1;
-  for (let i = 0; i < prio.px.length; i++) neo[(edgeTile + 1) * 256 + i] = (prio.px[i] + 1) & 15;
+  // police des textes en sprites en proportions arcade (build_gfx.py FONT13) :
+  // colonne i de la lettre (0-7) recopiee en FONT13_COLS[i]
+  for (let k = 0; k < 64; k++) {
+    const src = (FONT13_SRC + k) * 256, dst = (fontTile + k) * 256;
+    let wide = false;
+    for (let y = 0; y < 16 && !wide; y++) for (let x = 8; x < 16; x++) if (neo[src + y * 16 + x]) { wide = true; break; }
+    if (wide) neo.copyWithin(dst, src, src + 256);
+    else for (let y = 0; y < 16; y++) for (let i = 0; i < 8; i++) neo[dst + y * 16 + FONT13_COLS[i]] = neo[src + y * 16 + i];
+  }
+  for (let i = 0; i < prio.px.length; i++) neo[prioTile * 256 + i] = (prio.px[i] + 1) & 15;
   check(total * 64 <= CROM_SIZE, "C ROM trop petite");
   const c1 = new Uint8Array(CROM_SIZE), c2 = new Uint8Array(CROM_SIZE);
   encodeTiles(neo, total, c1, c2);

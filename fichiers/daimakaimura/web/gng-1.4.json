@@ -29,14 +29,14 @@
  },
  "prg_sha1": "11258cb4911f0d1f57816dd83e312fe5416eb51c",
  "layout": {
-  "pal_lut": 1119000,
-  "s1_flip": 1250072,
-  "prio_tab": 1258264
+  "pal_lut": 1119428,
+  "s1_flip": 1250500,
+  "prio_tab": 1258692
  },
  "sha1": {
-  "p1": "865f509bd780d45ba4eb07e4734131995dda33ef",
-  "c1": "730b44e4da03cc314f400002f3c95562e938002b",
-  "c2": "74acb57e3f7c2f4056b721de3a39a0ccdaae3d4f",
+  "p1": "1dbeff4831384c4fe088066fe1164a184a20c4b3",
+  "c1": "f372c5739af269afd737f5201de5f632a55a1994",
+  "c2": "55aaf2fbc7ac304d00f6aec100eca80b271a38d7",
   "s1": "f51857dcd82b2d760cab010b9484eadd3a1cd50d",
   "m1": "5de418603fdfe179236d5f6467e1f67189ae5c7e",
   "v1": "a10875a78e47d8d58fedf1cfb76556de3954bb7a"
