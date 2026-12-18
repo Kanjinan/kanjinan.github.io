@@ -1,0 +1,19 @@
+---
+title: "Ghouls'n Ghosts NEO 1.4: Arcade-Proportionen und ein einfacheres Menü"
+layout: post
+date: 2026-12-18 14:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-18-v14"
+---
+<p><em>Ghouls'n Ghosts NEO</em> ist meine Fan-Portierung des Arcade-Spiels von Capcom (1988, CPS1) auf das Neo Geo, spielbar auf dem MVS wie auf der AES-Konsole. Der originale 68000-Code läuft fast unverändert: Jeder Zugriff auf die CPS1-Hardware wird abgefangen und auf das Neo Geo übertragen (Hintergründe aus Sprite-Spalten, Paletten und Sprites in Echtzeit umgewandelt, Musik und Soundeffekte vom Automaten aufgenommen und als ADPCM abgespielt). Alle sechs Stages sind bis zum Ende des Spiels spielbar.</p>
+<p>Version 1.4 wird direkt im Browser erstellt, auf der <a href="{{ '/de/spiele/daimakaimura-neo-geo/' | relative_url }}">Spielseite</a>, aus eurem Romset <code>ghouls.zip</code>. Nur das Programm-ROM (P1) ändert sich: Erstellt euer ROM einfach neu.</p>
+<h3>Neu in 1.4</h3>
+<ul>
+<li><strong>Die Proportionen des Automaten</strong>: Ein Tester fand das Bild „kurz und dick“. Der Arcade-Bildschirm ist 384 px breit, der des Neo Geo 320: Bisher wurde das Bild beschnitten, und jedes Pixel wirkte etwas zu breit. Die neue Einstellung SCREEN im Optionsmenü bietet den Modus ARCADE (Standard): die volle Breite des Originalbilds mit den richtigen Proportionen, auf allen Bildschirmen (Intro, Titel, Spiel, Karte, Ende). Texte und HUD behalten ihre Größe, da sich die Textebene des Neo Geo nicht verkleinern lässt. Der Modus NEO GEO behält die alte Darstellung.</li>
+<li><strong>Die versteckte Truhe in Stage 1 ist zurück</strong>: Springt man zu Beginn der Stage ganz links, erscheint eine Truhe. Die in 1.3 für Röhrenfernseher eingeführte Begrenzung verhinderte das; jetzt erscheint sie in beiden Bildschirmmodi wieder.</li>
+<li><strong>Einfacheres Optionsmenü</strong>: Schwierigkeit, Start-Stage und Bildschirm. Das Spiel startet von selbst, wenn man 10 Sekunden lang nichts drückt. Sprache und Leben werden im Menü des MVS-BIOS eingestellt (auf AES: Englisch, 3 Leben); die Tasten sind fest (A Schuss, B Sprung).</li>
+<li><strong>CPU-Anzeige</strong>: Im Spiel blendet Taste D die Prozessorlast (CPU) und die höchste Anzahl Sprites auf einer Zeile (SPR, Grenze des Neo Geo: 96) ein oder aus. Praktisch, um mir einen Ruckler zu beschreiben.</li>
+<li>Die Umwandlung der Sprites arbeitet in vollen Szenen etwas weniger.</li>
+<li>Die Signatur auf dem Titelbildschirm steht jetzt mittig unter „(C) CAPCOM 1988“.</li>
+</ul>
+<p>Der Modus ARCADE zeigt ein paar Sprites mehr pro Zeile: Wenn in einer vollen Szene etwas verschwindet oder flackert, probiert den Modus NEO GEO und sagt es mir in den Kommentaren. Eure Rückmeldungen auf echter Hardware wie auf MiSTer sind immer willkommen!</p>

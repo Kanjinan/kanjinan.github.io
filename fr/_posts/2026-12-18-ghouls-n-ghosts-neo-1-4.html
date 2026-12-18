@@ -1,0 +1,19 @@
+---
+title: "Ghouls'n Ghosts NEO 1.4 : les proportions de l'arcade et un menu simplifié"
+layout: post
+date: 2026-12-18 14:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-18-v14"
+---
+<p><em>Ghouls'n Ghosts NEO</em> est mon portage de fan du jeu arcade de Capcom (1988, CPS1) sur Neo Geo, jouable sur MVS comme sur console AES. Le code 68000 d'origine tourne presque tel quel : chaque accès au matériel CPS1 est intercepté et traduit vers la Neo Geo (décors en colonnes de sprites, palettes et sprites convertis en temps réel, musiques et bruitages enregistrés depuis l'arcade et joués en ADPCM). Les six stages sont jouables jusqu'à la fin du jeu.</p>
+<p>La version 1.4 se construit directement dans le navigateur, sur la <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">page du jeu</a>, à partir de votre romset <code>ghouls.zip</code>. Seule la ROM du programme (P1) change : reconstruisez simplement votre ROM.</p>
+<h3>Nouveau dans la 1.4</h3>
+<ul>
+<li><strong>Les proportions de l'arcade</strong> : un testeur trouvait l'image « courte et grosse ». L'écran de l'arcade fait 384 px de large et celui de la Neo Geo 320 : jusqu'ici, l'image était recadrée, et chaque pixel paraissait un peu trop large. Le nouveau réglage ÉCRAN du menu d'options propose le mode ARCADE (par défaut) : toute la largeur de l'image d'origine, aux bonnes proportions, sur tous les écrans (intro, titre, partie, carte, fin). Les textes et le HUD gardent leur taille, la couche de texte de la Neo Geo ne pouvant pas être réduite. Le mode NEO GEO garde l'ancien affichage.</li>
+<li><strong>Le coffre caché du stage 1 est de retour</strong> : en sautant tout à gauche au début du stage, un coffre apparaît. La butée ajoutée en 1.3 pour les écrans cathodiques l'empêchait d'apparaître ; il sort de nouveau dans les deux modes d'écran.</li>
+<li><strong>Menu d'options simplifié</strong> : difficulté, stage de départ et écran. La partie démarre toute seule après 10 secondes sans toucher à la manette. La langue et les vies se règlent dans le menu du BIOS MVS (en AES : anglais, 3 vies) ; les boutons sont fixes (A tir, B saut).</li>
+<li><strong>Affichage CPU</strong> : en partie, le bouton D affiche ou masque la charge du processeur (CPU) et le plus grand nombre de sprites sur une même ligne (SPR, limite de la Neo Geo : 96). Pratique pour me décrire un ralentissement.</li>
+<li>La conversion des sprites travaille un peu moins dans les scènes chargées.</li>
+<li>La signature de l'écran titre est centrée sous « (C) CAPCOM 1988 ».</li>
+</ul>
+<p>Le mode ARCADE affiche un peu plus de sprites par ligne : si des éléments disparaissent ou clignotent dans une scène chargée, essayez le mode NEO GEO et dites-le-moi dans les commentaires. Vos retours sur vrai matériel comme sur MiSTer sont toujours les bienvenus !</p>

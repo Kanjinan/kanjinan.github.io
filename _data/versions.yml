@@ -1,6 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
 daimakaimura-neo-geo:
+  - v: "1.4"
+    date: "2026-12-18"
+    fr: "Réglage ÉCRAN : mode ARCADE (toute l'image de l'arcade à ses proportions d'origine, par défaut) ou NEO GEO ; coffre caché du stage 1 retrouvé ; menu d'options simplifié avec départ automatique ; affichage CPU / sprites par ligne avec le bouton D."
+    en: "SCREEN setting: ARCADE mode (the whole arcade picture in its original proportions, default) or NEO GEO; stage 1 hidden chest restored; simpler options menu with auto-start; CPU / sprites-per-line display on button D."
+    de: "Einstellung SCREEN: Modus ARCADE (das ganze Arcade-Bild in Originalproportionen, Standard) oder NEO GEO; versteckte Truhe in Stage 1 wieder da; einfacheres Optionsmenü mit automatischem Start; CPU-/Sprites-pro-Zeile-Anzeige auf Taste D."
+    es: "Ajuste SCREEN: modo ARCADE (toda la imagen del arcade con sus proporciones originales, por defecto) o NEO GEO; vuelve el cofre escondido del nivel 1; menú de opciones más sencillo con inicio automático; indicador de CPU / sprites por línea con el botón D."
+    ja: "SCREEN設定：ARCADEモード（アーケードの画面全体を元の縦横比で表示、初期設定）またはNEO GEOモード。ステージ1の隠し宝箱が復活。自動スタート付きの簡素なオプションメニュー。DボタンでCPU／1ラインあたりのスプライト数を表示。"
   - v: "1.3"
     date: "2026-12-13"
     fr: "Corrections sur vraie console (gels avec écran rouge, bandes jaunes après START GAME) et sur écran cathodique (Arthur ne sort plus de l'écran à gauche, défilement de la carte des stages), démo de l'intro réparée en mode AES."
