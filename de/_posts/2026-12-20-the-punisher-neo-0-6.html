@@ -1,0 +1,19 @@
+---
+title: "The Punisher Neo 0.6: halb so viele Ruckler"
+layout: post
+date: 2026-12-20 18:45:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-20-v06"
+---
+<p><em>The Punisher Neo</em> ist meine Fan-Portierung von Capcoms Beat 'em up nach den Marvel-Comics (1993, CPS1 QSound) auf das Neo Geo MVS. Es ist weder ein Remake noch eine Nachbildung: Das ursprüngliche 68000-Programm läuft unverändert, und jeder Zugriff auf die CPS1-Hardware (Video, Steuerung, Sound) wird auf das Neo Geo übersetzt. Das ganze Spiel ist allein oder zu zweit spielbar, als Frank Castle oder Nick Fury. Die Testversion 0.6 wird direkt in Ihrem Browser auf der <a href="{{ '/de/spiele/the-punisher-neo-geo/' | relative_url }}">Spielseite</a> erstellt, aus Ihrem eigenen MAME-Romset <code>punisher.zip</code> und <code>qsound.zip</code>: Es werden keine Daten des Originalspiels verbreitet.</p>
+<p><strong>⚠ Nur MVS:</strong> Die Portierung legt ihre Arbeitsdaten im Backup-RAM der MVS-Hauptplatine ab, den die AES-Konsole nicht hat. Auf einer AES (auch mit einem NeoSD Pro im MVS-Modus) bleibt das Spiel auf dem blauen Bildschirm „NO MVS BACKUP RAM“ stehen. Nötig ist eine MVS-Hauptplatine oder ein MiSTer mit System type MVS.</p>
+<h3>Neu in 0.6</h3>
+<p>Da der 68000 von <em>The Punisher</em> schon mit 12 MHz läuft, genauso schnell wie der des Neo Geo, zählt jeder in der Übersetzung gesparte Takt. Bei 8 automatischen Partien zu je 12 000 Bildern in MAME sinkt der Anteil verspäteter Bilder von 14,7 % auf 6,6 %: etwa halb so viele Ruckler im Kampf.</p>
+<ul>
+<li>Das Aufblitzen der Kulisse bei Treffern kostete im Kampf etwa 15 % der Zeit: Paletten werden nicht mehr neu berechnet, wenn sich die Helligkeit nicht ändert, und nur die auf dem Bildschirm sichtbaren (9 bis 16 von 64) werden umgewandelt</li>
+<li>Ein falscher Überlauf im Sprite-Cache ließ bei jedem Bild alles neu umwandeln, sobald der Spieler seinen Platz genau ausfüllte: behoben</li>
+<li>Ein Gegner, der am Listenanfang erscheint oder verschwindet, erzwingt nicht mehr die Neuumwandlung aller anderen</li>
+<li>Die Grenze von 96 Sprites pro Zeile des Neo Geo wird mit einer schnellen Summe geprüft; der vollständige Durchlauf läuft nur, wenn wirklich Sprites ausgeblendet werden müssen</li>
+<li>Diverse Abkürzungen: Sortieren der Objekte, HUD-Zeit, Kulissenabfragen für Kollisionen, unveränderte Kulissenblöcke</li>
+</ul>
+<p>Jede Optimierung wurde in MAME geprüft: Das Bild mit den Caches ist identisch mit dem einer vollständigen Neuumwandlung. Ihre Rückmeldungen zu MVS und MiSTer sind in den Kommentaren willkommen!</p>

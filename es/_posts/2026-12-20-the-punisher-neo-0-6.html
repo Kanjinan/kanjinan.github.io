@@ -1,0 +1,19 @@
+---
+title: "The Punisher Neo 0.6: la mitad de ralentizaciones"
+layout: post
+date: 2026-12-20 18:45:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-20-v06"
+---
+<p><em>The Punisher Neo</em> es mi port de fan del beat 'em up de Capcom basado en los cómics de Marvel (1993, CPS1 QSound) a Neo Geo MVS. No es un remake ni una recreación: el programa 68000 original funciona tal cual, y cada acceso al hardware del CPS1 (vídeo, mandos, sonido) se traduce a la Neo Geo. El juego completo se puede jugar a uno o dos jugadores, con Frank Castle o Nick Fury. La versión de prueba 0.6 se construye directamente en tu navegador en la <a href="{{ '/es/juegos/the-punisher-neo-geo/' | relative_url }}">página del juego</a>, a partir de tu propio romset de MAME <code>punisher.zip</code> y de <code>qsound.zip</code>: no se distribuye ningún dato del juego original.</p>
+<p><strong>⚠ Solo MVS:</strong> el port guarda sus datos de trabajo en la RAM de respaldo de la placa base MVS, que la consola AES no tiene. En una AES (incluso con un NeoSD Pro en modo MVS), el juego se detiene en la pantalla azul «NO MVS BACKUP RAM». Hace falta una placa base MVS o un MiSTer con System type MVS.</p>
+<h3>Novedades de la 0.6</h3>
+<p>Como el 68000 de <em>The Punisher</em> ya funciona a 12 MHz, tan rápido como el de la Neo Geo, cada ciclo ahorrado en la traducción cuenta. En 8 partidas automáticas de 12 000 imágenes en MAME, la proporción de imágenes con retraso baja del 14,7 % al 6,6 %: aproximadamente la mitad de ralentizaciones en los combates.</p>
+<ul>
+<li>El destello del decorado en los golpes costaba cerca del 15 % del tiempo en combate: las paletas ya no se recalculan cuando el brillo no cambia, y solo se convierten las visibles en pantalla (de 9 a 16 de 64)</li>
+<li>Un falso desbordamiento de la caché de sprites hacía reconvertirlo todo en cada imagen en cuanto el jugador llenaba exactamente su hueco: corregido</li>
+<li>Un enemigo que aparece o desaparece al principio de la lista ya no obliga a reconvertir todos los demás</li>
+<li>El límite de 96 sprites por línea de la Neo Geo se comprueba con una suma rápida; la pasada completa solo se hace cuando de verdad hay que ocultar sprites</li>
+<li>Varios atajos: orden de los objetos, cronómetro del HUD, lecturas del decorado para las colisiones, bloques de decorado sin cambios</li>
+</ul>
+<p>Cada optimización se ha comprobado en MAME: la imagen obtenida con las cachés es idéntica a la de una reconversión completa. ¡Tus comentarios sobre MVS y MiSTer son bienvenidos!</p>

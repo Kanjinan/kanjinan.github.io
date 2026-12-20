@@ -117,6 +117,13 @@ metal-slug-enhanced:
     es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español)."
     ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。"
 the-punisher-neo-geo:
+  - v: "0.6"
+    date: "2026-12-20"
+    fr: "Environ deux fois moins de ralentissements en combat (images en retard : 14,7 % -> 6,6 %) : flash du décor allégé, cache des sprites corrigé, limite de 96 sprites par ligne vérifiée plus vite."
+    en: "About half as much slowdown in fights (late frames: 14.7% -> 6.6%): lighter scenery flash, fixed sprite cache, faster check of the 96-sprites-per-line limit."
+    de: "Etwa halb so viele Ruckler im Kampf (verspätete Bilder: 14,7 % -> 6,6 %): leichteres Aufblitzen der Kulisse, korrigierter Sprite-Cache, schnellere Prüfung der Grenze von 96 Sprites pro Zeile."
+    es: "Aproximadamente la mitad de ralentizaciones en los combates (imágenes con retraso: 14,7 % -> 6,6 %): destello del decorado aligerado, caché de sprites corregida, comprobación más rápida del límite de 96 sprites por línea."
+    ja: "戦闘中の処理落ちが約半分に（遅れたフレーム：14.7%→6.6%）：背景フラッシュの軽量化、スプライトキャッシュの修正、1ライン96スプライト制限の高速な確認。"
   - v: "0.5"
     date: "2026-12-14"
     fr: "Vraie console : RAM et vidéo effacées au démarrage (plus d'écran rouge après un reset) ; message clair sur AES avec BIOS MVS ; romset reconnue par CRC (anciens punisher.zip acceptés, PAL facultatives)."
