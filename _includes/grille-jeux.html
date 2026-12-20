@@ -3,13 +3,7 @@
 {% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux et accueil) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
-<div class="filtres" role="group" aria-label="{{ t.filter_label }}">
-  <button type="button" data-f="plat" data-v="all" aria-pressed="true">{{ t.filter_all_platforms }}</button>
-  <button type="button" data-f="plat" data-v="neogeo" aria-pressed="false">Neo Geo</button>
-  <button type="button" data-f="plat" data-v="md" aria-pressed="false">Mega Drive</button>
-  <button type="button" data-f="plat" data-v="saturn" aria-pressed="false">Saturn</button>
-</div>
-<p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
+{% include filtre-plateformes.html %}
 {% endif %}
 {% assign hn = include.titre | default: "h2" %}
 {% assign groupes = "dispo,dev" | split: "," %}
@@ -27,7 +21,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   {% assign hist = site.data.versions[j.slug] %}
   {% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
   {% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
-  {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% elsif j.plateforme contains "Saturn" or j.plateforme contains "サターン" %}{% assign plat = "saturn" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
+  {% include plateforme-jeu.html jeu=j %}
   <div class="card" data-etat="{{ e }}" data-plat="{{ plat }}" data-maj="{{ maj }}">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">

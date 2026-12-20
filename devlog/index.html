@@ -7,4 +7,4 @@ lang: fr
 <h1>Devlog</h1>
 <p class="intro">Le journal de développement de tous mes jeux, du plus récent au plus ancien.</p>
 {% assign billets = site.posts | where: "lang", page.lang %}
-{% include liste-billets.html billets=billets %}
+{% include liste-billets.html billets=billets filtres=true %}

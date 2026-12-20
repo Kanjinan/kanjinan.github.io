@@ -1,11 +1,33 @@
 {% assign t = site.data.i18n[page.lang] %}
+{% comment %}Paramètre filtres=true (devlog) : filtre par plateforme du jeu de chaque billet.{% endcomment %}
+{% if include.filtres %}{% include filtre-plateformes.html %}{% endif %}
 <ul class="posts">
 {% for post in include.billets %}
   {% assign jeu = site.jeux | where: "slug", post.jeu | where: "lang", page.lang | first %}
-  <li>
+  {% assign plat = "" %}{% if jeu %}{% include plateforme-jeu.html jeu=jeu %}{% endif %}
+  <li data-plat="{{ plat }}">
     <span class="meta">{{ post.date | date: t.date_format }}{% if jeu %} · {{ jeu.titre }}{% endif %}</span>
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
     <div class="excerpt">{% if page.lang == "ja" %}{{ post.content | strip_html | strip_newlines | truncate: 90 }}{% else %}{{ post.content | strip_html | truncatewords: 28 }}{% endif %}</div>
   </li>
 {% endfor %}
 </ul>
+{% if include.filtres %}
+<script>
+(function () {
+  var bar = document.querySelector('.filtres');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-f]');
+    if (!b) return;
+    bar.querySelectorAll('button[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var n = 0;
+    document.querySelectorAll('.posts li').forEach(function (li) {
+      var ok = b.dataset.v === 'all' || li.dataset.plat === b.dataset.v;
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    document.querySelector('.filtres-vide').hidden = n > 0;
+  });
+})();
+</script>
+{% endif %}

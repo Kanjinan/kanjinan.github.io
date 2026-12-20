@@ -1,0 +1,9 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% comment %}Barre de filtre par plateforme (page Jeux, accueil, devlog) : chaque élément filtré porte data-plat (neogeo, md, saturn), voir plateforme-jeu.html.{% endcomment %}
+<div class="filtres" role="group" aria-label="{{ t.filter_label }}">
+  <button type="button" data-f="plat" data-v="all" aria-pressed="true">{{ t.filter_all_platforms }}</button>
+  <button type="button" data-f="plat" data-v="neogeo" aria-pressed="false">Neo Geo</button>
+  <button type="button" data-f="plat" data-v="md" aria-pressed="false">Mega Drive</button>
+  <button type="button" data-f="plat" data-v="saturn" aria-pressed="false">Saturn</button>
+</div>
+<p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
