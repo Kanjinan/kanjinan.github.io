@@ -4,6 +4,7 @@ ref: home
 ---
 {% assign t = site.data.i18n[page.lang] %}
 {% assign billets = site.posts | where: "lang", page.lang %}
+{% include fond-accueil.html %}
 <section class="hero">
   <h1 class="sr-only">{{ site.title }}</h1>
   <p>{{ t.description }}</p>

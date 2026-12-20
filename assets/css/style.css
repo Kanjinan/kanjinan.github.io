@@ -242,3 +242,13 @@ details.historique li { margin: 10px 0; }
 .wb-report textarea { width: 100%; margin-top: 8px; font: .8rem/1.4 monospace; }
 .groupe-titre { margin: 1.6em 0 .7em; }
 :not(.groupe-jeux) + .groupe-jeux .groupe-titre { margin-top: .4em; }
+
+/* Fond de l'accueil : jaquettes floutées sous un voile sombre */
+.fond-accueil { position: fixed; inset: -60px; z-index: -1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); overflow: hidden; pointer-events: none; filter: blur(22px) saturate(1.2); }
+.fond-accueil img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.fond-accueil img:nth-child(n+31) { display: none; }
+.fond-accueil::after { content: ""; position: fixed; inset: 0; background: rgba(214,210,202,.74); }
+@media (prefers-color-scheme: dark) { .fond-accueil::after { background: rgba(10,11,14,.78); } }
+body:has(.fond-accueil) { background: #d9d6cf; }
+@media (prefers-color-scheme: dark) { body:has(.fond-accueil) { background: #08090c; } }
+body:has(.fond-accueil) .site-header { background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }

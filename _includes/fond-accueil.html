@@ -1,0 +1,3 @@
+{% comment %}Fond de l'accueil : mosaïque des jaquettes, floutée et assombrie (style .fond-accueil), derrière le contenu.{% endcomment %}
+{% assign couv = site.jeux | where: "lang", page.lang | sort: "ordre" %}
+<div class="fond-accueil" aria-hidden="true">{% for j in couv %}<img src="{{ j.cover | relative_url }}" alt="">{% endfor %}{% for j in couv %}<img src="{{ j.cover | relative_url }}" alt="">{% endfor %}</div>
