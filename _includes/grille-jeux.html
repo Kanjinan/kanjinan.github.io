@@ -1,29 +1,37 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
-{% comment %}Paramètre filtres=true : barre de filtres (page Jeux). Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Paramètre filtres=true (page Jeux) : jeux regroupés en deux sections « Disponibles » puis « En développement », avec filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 <div class="filtres" role="group" aria-label="{{ t.filter_label }}">
-  <button type="button" data-f="etat" data-v="all" aria-pressed="true">{{ t.filter_all }}</button>
-  <button type="button" data-f="etat" data-v="dispo" aria-pressed="false">{{ t.filter_available }}</button>
-  <button type="button" data-f="etat" data-v="dev" aria-pressed="false">{{ t.filter_dev }}</button>
-  <span class="filtres-sep" aria-hidden="true"></span>
   <button type="button" data-f="plat" data-v="all" aria-pressed="true">{{ t.filter_all_platforms }}</button>
   <button type="button" data-f="plat" data-v="neogeo" aria-pressed="false">Neo Geo</button>
   <button type="button" data-f="plat" data-v="md" aria-pressed="false">Mega Drive</button>
   <button type="button" data-f="plat" data-v="saturn" aria-pressed="false">Saturn</button>
 </div>
 <p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
+{% assign groupes = "dispo,dev" | split: "," %}
+{% else %}
+{% assign groupes = "tous" | split: "," %}
+{% endif %}
+{% for g in groupes %}
+{% if g != "tous" %}
+{% assign nb = 0 %}{% for j in liste %}{% if j.outil_version or j.disponible %}{% assign e = "dispo" %}{% else %}{% assign e = "dev" %}{% endif %}{% if e == g %}{% assign nb = nb | plus: 1 %}{% endif %}{% endfor %}
+{% if nb == 0 %}{% continue %}{% endif %}
+<section class="groupe-jeux" data-groupe="{{ g }}">
+<h2>{% if g == "dispo" %}{{ t.filter_available }}{% else %}{{ t.filter_dev }}{% endif %} <span class="meta">({{ nb }})</span></h2>
 {% endif %}
 <div class="grid">
   {% for j in liste %}
+  {% if j.outil_version or j.disponible %}{% assign e = "dispo" %}{% else %}{% assign e = "dev" %}{% endif %}
+  {% if g != "tous" and e != g %}{% continue %}{% endif %}
   {% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
   {% assign versions = site.jeux | where: "slug", j.slug | map: "url" | join: "|" %}
   {% assign hist = site.data.versions[j.slug] %}
   {% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
   {% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
   {% if j.plateforme contains "Mega" or j.plateforme contains "メガ" %}{% assign plat = "md" %}{% elsif j.plateforme contains "Saturn" or j.plateforme contains "サターン" %}{% assign plat = "saturn" %}{% else %}{% assign plat = "neogeo" %}{% endif %}
-  <div class="card" data-etat="{% if j.outil_version or j.disponible %}dispo{% else %}dev{% endif %}" data-plat="{{ plat }}" data-maj="{{ maj }}">
+  <div class="card" data-etat="{{ e }}" data-plat="{{ plat }}" data-maj="{{ maj }}">
     <img src="{{ j.cover | relative_url }}" alt="" loading="lazy">
     <div class="card-body">
       <span class="card-platform">{{ j.plateforme }}</span>
@@ -39,6 +47,8 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   </div>
   {% endfor %}
 </div>
+{% if g != "tous" %}</section>{% endif %}
+{% endfor %}
 <script>
 (function () {
   // Badge « Nouveau » : dernière version ou dernier billet de moins de 14 jours
@@ -49,7 +59,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   });
   var bar = document.querySelector('.filtres');
   if (!bar) return;
-  var choix = { etat: 'all', plat: 'all' };
+  var choix = { plat: 'all' };
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]');
     if (!b) return;
@@ -57,9 +67,15 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
     bar.querySelectorAll('button[data-f="' + b.dataset.f + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     var n = 0;
     document.querySelectorAll('.grid .card').forEach(function (c) {
-      var ok = (choix.etat === 'all' || c.dataset.etat === choix.etat) && (choix.plat === 'all' || c.dataset.plat === choix.plat);
+      var ok = choix.plat === 'all' || c.dataset.plat === choix.plat;
       c.hidden = !ok;
       if (ok) n++;
+    });
+    // Une section dont aucun jeu ne correspond est masquée, et son compteur suit le filtre
+    document.querySelectorAll('.groupe-jeux').forEach(function (sec) {
+      var k = sec.querySelectorAll('.card:not([hidden])').length;
+      sec.hidden = k === 0;
+      sec.querySelector('h2 .meta').textContent = '(' + k + ')';
     });
     document.querySelector('.filtres-vide').hidden = n > 0;
   });
