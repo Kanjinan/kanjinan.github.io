@@ -1,6 +1,6 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
-{% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux et accueil) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 <div class="filtres" role="group" aria-label="{{ t.filter_label }}">
