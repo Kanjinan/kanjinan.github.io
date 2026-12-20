@@ -240,5 +240,5 @@ details.historique li { margin: 10px 0; }
 .suivre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 32px 0; padding: 14px 18px; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .suivre .button { padding: 4px 16px; }
 .wb-report textarea { width: 100%; margin-top: 8px; font: .8rem/1.4 monospace; }
-.groupe-jeux h2 { margin: 1.6em 0 .7em; }
-.groupe-jeux:first-of-type h2 { margin-top: .4em; }
+.groupe-titre { margin: 1.6em 0 .7em; }
+:not(.groupe-jeux) + .groupe-jeux .groupe-titre { margin-top: .4em; }

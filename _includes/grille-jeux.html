@@ -1,6 +1,6 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
-{% comment %}Paramètre filtres=true (page Jeux) : jeux regroupés en deux sections « Disponibles » puis « En développement », avec filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 <div class="filtres" role="group" aria-label="{{ t.filter_label }}">
@@ -10,21 +10,18 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   <button type="button" data-f="plat" data-v="saturn" aria-pressed="false">Saturn</button>
 </div>
 <p class="filtres-vide meta" hidden>{{ t.filter_none }}</p>
-{% assign groupes = "dispo,dev" | split: "," %}
-{% else %}
-{% assign groupes = "tous" | split: "," %}
 {% endif %}
+{% assign hn = include.titre | default: "h2" %}
+{% assign groupes = "dispo,dev" | split: "," %}
 {% for g in groupes %}
-{% if g != "tous" %}
 {% assign nb = 0 %}{% for j in liste %}{% if j.outil_version or j.disponible %}{% assign e = "dispo" %}{% else %}{% assign e = "dev" %}{% endif %}{% if e == g %}{% assign nb = nb | plus: 1 %}{% endif %}{% endfor %}
 {% if nb == 0 %}{% continue %}{% endif %}
 <section class="groupe-jeux" data-groupe="{{ g }}">
-<h2>{% if g == "dispo" %}{{ t.filter_available }}{% else %}{{ t.filter_dev }}{% endif %} <span class="meta">({{ nb }})</span></h2>
-{% endif %}
+<{{ hn }} class="groupe-titre">{% if g == "dispo" %}{{ t.filter_available }}{% else %}{{ t.filter_dev }}{% endif %} <span class="meta">({{ nb }})</span></{{ hn }}>
 <div class="grid">
   {% for j in liste %}
   {% if j.outil_version or j.disponible %}{% assign e = "dispo" %}{% else %}{% assign e = "dev" %}{% endif %}
-  {% if g != "tous" and e != g %}{% continue %}{% endif %}
+  {% if e != g %}{% continue %}{% endif %}
   {% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
   {% assign versions = site.jeux | where: "slug", j.slug | map: "url" | join: "|" %}
   {% assign hist = site.data.versions[j.slug] %}
@@ -47,7 +44,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
   </div>
   {% endfor %}
 </div>
-{% if g != "tous" %}</section>{% endif %}
+</section>
 {% endfor %}
 <script>
 (function () {
@@ -75,7 +72,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
     document.querySelectorAll('.groupe-jeux').forEach(function (sec) {
       var k = sec.querySelectorAll('.card:not([hidden])').length;
       sec.hidden = k === 0;
-      sec.querySelector('h2 .meta').textContent = '(' + k + ')';
+      sec.querySelector('.groupe-titre .meta').textContent = '(' + k + ')';
     });
     document.querySelector('.filtres-vide').hidden = n > 0;
   });

@@ -10,7 +10,7 @@ ref: home
 </section>
 
 <h2>{{ t.my_games }}</h2>
-{% include grille-jeux.html %}
+{% include grille-jeux.html titre="h3" %}
 
 <h2>{{ t.latest_posts }}</h2>
 {% assign derniers = billets | slice: 0, 4 %}
