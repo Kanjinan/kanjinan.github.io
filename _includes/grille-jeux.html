@@ -1,5 +1,17 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign liste = site.jeux | where: "lang", page.lang | sort: "ordre" %}
+{% comment %}Tri par date de mise à jour (dernière version de _data/versions.yml ou dernier billet du jeu), la plus récente d'abord ; à date égale ou sans date, champ ordre. Clé « date|999-ordre|slug » triée puis inversée.{% endcomment %}
+{% assign cles = "" | split: "" %}
+{% for j in liste %}
+{% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
+{% assign hist = site.data.versions[j.slug] %}
+{% assign maj = billets_jeu.first.date | date: "%Y-%m-%d" | default: "" %}
+{% if hist and hist.first.date > maj %}{% assign maj = hist.first.date %}{% endif %}
+{% assign inv = 999 | minus: j.ordre | prepend: "00" | slice: -3, 3 %}
+{% assign cle = maj | default: "0000-00-00" | append: "|" | append: inv | append: "|" | append: j.slug %}
+{% assign cles = cles | push: cle %}
+{% endfor %}
+{% assign cles = cles | sort | reverse %}
 {% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux et accueil) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
@@ -13,7 +25,8 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 <section class="groupe-jeux" data-groupe="{{ g }}">
 <{{ hn }} class="groupe-titre">{% if g == "dispo" %}{{ t.filter_available }}{% else %}{{ t.filter_dev }}{% endif %} <span class="meta">({{ nb }})</span></{{ hn }}>
 <div class="grid">
-  {% for j in liste %}
+  {% for cle in cles %}
+  {% assign slug_j = cle | split: "|" | last %}{% assign j = liste | where: "slug", slug_j | first %}
   {% if j.outil_version or j.disponible %}{% assign e = "dispo" %}{% else %}{% assign e = "dev" %}{% endif %}
   {% if e != g %}{% continue %}{% endif %}
   {% assign billets_jeu = site.posts | where: "jeu", j.slug | where: "lang", page.lang %}
