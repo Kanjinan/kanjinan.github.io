@@ -109,7 +109,7 @@ fr:
   badge_test: Version de test
   badge_dev: En développement
   badge_new: Nouveau
-  versions_title: Historique des versions
+  versions_title: Nouveautés de la dernière version
   versions_current: actuelle
   follow_title: Suivre les nouvelles versions
   follow_text: Abonnez-vous au flux RSS du devlog pour être prévenu de chaque nouvelle version.
@@ -265,7 +265,7 @@ en:
   badge_test: Test version
   badge_dev: In development
   badge_new: New
-  versions_title: Version history
+  versions_title: What's new in the latest version
   versions_current: current
   follow_title: Follow new releases
   follow_text: Subscribe to the devlog's RSS feed to hear about every new version.
@@ -421,7 +421,7 @@ de:
   badge_test: Testversion
   badge_dev: In Entwicklung
   badge_new: Neu
-  versions_title: Versionsverlauf
+  versions_title: Neu in der aktuellen Version
   versions_current: aktuell
   follow_title: Neue Versionen verfolgen
   follow_text: Abonniere den RSS-Feed des Devlogs, um von jeder neuen Version zu erfahren.
@@ -577,7 +577,7 @@ es:
   badge_test: Versión de prueba
   badge_dev: En desarrollo
   badge_new: Nuevo
-  versions_title: Historial de versiones
+  versions_title: Novedades de la última versión
   versions_current: actual
   follow_title: Seguir las nuevas versiones
   follow_text: Suscríbete al feed RSS del devlog para enterarte de cada nueva versión.
@@ -733,7 +733,7 @@ ja:
   badge_test: テスト版
   badge_dev: 開発中
   badge_new: NEW
-  versions_title: バージョン履歴
+  versions_title: 最新バージョンの新機能
   versions_current: 最新
   follow_title: 新バージョンをチェック
   follow_text: 開発ブログのRSSフィードを購読すると、新しいバージョンが出るたびにお知らせが届きます。
