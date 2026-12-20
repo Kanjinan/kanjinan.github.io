@@ -1,0 +1,19 @@
+---
+title: "Ghouls'n Ghosts NEO 1.5: desplazamiento fluido y proporciones de pantalla CRT"
+layout: post
+date: 2026-12-20 16:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-20-v15"
+---
+<p><em>Ghouls'n Ghosts NEO</em> es mi port de fan del juego arcade de Capcom (1988, CPS1) a la Neo Geo, jugable tanto en MVS como en la consola AES. El código 68000 original funciona casi sin cambios: cada acceso al hardware CPS1 se intercepta y se traduce a la Neo Geo (fondos hechos con columnas de sprites, paletas y sprites convertidos en tiempo real, música y efectos grabados del arcade y reproducidos en ADPCM). Los seis niveles se pueden jugar hasta el final del juego.</p>
+<p>La versión 1.5 se construye directamente en el navegador, en la <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">página del juego</a>, a partir de tu romset <code>ghouls.zip</code>. Solo cambia la ROM del programa (P1): basta con volver a construir tu ROM.</p>
+<h3>Novedades de la 1.5</h3>
+<ul>
+<li><strong>Un desplazamiento realmente fluido</strong>: algunos testers veían el cementerio del nivel 1 «poco fluido» aunque el juego iba a 59-60 imágenes/s. De vez en cuando el juego se saltaba una imagen y luego recuperaba dos de golpe: el decorado se quedaba quieto una imagen y después avanzaba 4 píxeles. Esas imágenes repetidas han desaparecido, en los dos modos de pantalla.</li>
+<li><strong>Modo ARCADE: desplazamiento regular</strong>: al reducir la imagen, el decorado se quedaba a veces quieto una imagen de cada tres. Ahora avanza a un ritmo regular.</li>
+<li><strong>Modo ARCADE: proporciones de una pantalla CRT</strong>: en una misma pantalla CRT, el píxel de la Neo Geo es más ancho que el del CPS1 (6 MHz frente a 8 MHz). La imagen del arcade (384 px) se reduce ahora a 288 px en lugar de 312, con una fina franja negra a cada lado: Arthur y los decorados recuperan sus proporciones exactas.</li>
+<li><strong>Modo ARCADE: el HUD en su sitio del arcade</strong>: puntuaciones, tiempo, arma y vidas vuelven a su posición horizontal original; el HUD superior baja una fila para que no se corte en una pantalla CRT.</li>
+<li><strong>Modo ARCADE: sin tope a la izquierda</strong>: Arthur llega hasta el borde de la imagen, como en el arcade, y los objetos (por ejemplo, las lanzas lanzadas hacia la izquierda) salen de la imagen en lugar de desaparecer antes del borde.</li>
+<li>Menos ralentizaciones en las escenas cargadas: la conversión de los sprites se hace más a menudo en los tiempos muertos del juego, fuera del vblank.</li>
+</ul>
+<p>Restos conocidos del modo ARCADE: algunas líneas del texto final se salen un poco por la franja negra derecha, y el relámpago de la escena final también aparece ahí. ¡Vuestros comentarios en hardware real y en MiSTer siempre son bienvenidos!</p>

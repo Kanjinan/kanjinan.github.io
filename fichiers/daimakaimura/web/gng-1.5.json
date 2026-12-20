@@ -1,5 +1,5 @@
 {
- "version": "1.4",
+ "version": "1.5",
  "romset": {
   "dme_29.10h": "166a58a2",
   "dme_30.10j": "7ac8407a",
@@ -29,12 +29,12 @@
  },
  "prg_sha1": "11258cb4911f0d1f57816dd83e312fe5416eb51c",
  "layout": {
-  "pal_lut": 1119428,
-  "s1_flip": 1250500,
-  "prio_tab": 1258692
+  "pal_lut": 1121164,
+  "s1_flip": 1252236,
+  "prio_tab": 1260428
  },
  "sha1": {
-  "p1": "1dbeff4831384c4fe088066fe1164a184a20c4b3",
+  "p1": "b474088d7093ec4f27bc8ee324549db0a12782bd",
   "c1": "f372c5739af269afd737f5201de5f632a55a1994",
   "c2": "55aaf2fbc7ac304d00f6aec100eca80b271a38d7",
   "s1": "f51857dcd82b2d760cab010b9484eadd3a1cd50d",

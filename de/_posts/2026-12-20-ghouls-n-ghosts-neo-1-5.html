@@ -1,0 +1,19 @@
+---
+title: "Ghouls'n Ghosts NEO 1.5: flüssiger Bildlauf und Röhren-Proportionen"
+layout: post
+date: 2026-12-20 16:00:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-20-v15"
+---
+<p><em>Ghouls'n Ghosts NEO</em> ist meine Fan-Portierung des Arcade-Spiels von Capcom (1988, CPS1) auf das Neo Geo, spielbar auf dem MVS wie auf der AES-Konsole. Der originale 68000-Code läuft fast unverändert: Jeder Zugriff auf die CPS1-Hardware wird abgefangen und auf das Neo Geo übertragen (Hintergründe aus Sprite-Spalten, Paletten und Sprites in Echtzeit umgewandelt, Musik und Soundeffekte vom Automaten aufgenommen und als ADPCM abgespielt). Alle sechs Stages sind bis zum Ende des Spiels spielbar.</p>
+<p>Version 1.5 wird direkt im Browser gebaut, auf der <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">Spielseite</a>, aus eurem Romset <code>ghouls.zip</code>. Nur das Programm-ROM (P1) ändert sich: baut euer ROM einfach neu.</p>
+<h3>Neu in 1.5</h3>
+<ul>
+<li><strong>Wirklich flüssiger Bildlauf</strong>: Tester fanden den Friedhof in Stage 1 „nicht flüssig“, obwohl das Spiel mit 59-60 Bildern/s lief. Ab und zu ließ das Spiel ein Bild aus und holte dann zwei auf einmal nach: Der Hintergrund stand ein Bild lang still und sprang dann 4 Pixel weiter. Diese doppelten Bilder sind verschwunden, in beiden Bildschirmmodi.</li>
+<li><strong>Modus ARCADE: gleichmäßiger Bildlauf</strong>: Durch das Verkleinern stand der Hintergrund zeitweise jedes dritte Bild still. Jetzt bewegt er sich gleichmäßig.</li>
+<li><strong>Modus ARCADE: Proportionen eines Röhrenbildschirms</strong>: Auf demselben Röhrenbildschirm ist ein Neo-Geo-Pixel breiter als ein CPS1-Pixel (6 MHz gegenüber 8 MHz). Das Arcade-Bild (384 px) wird jetzt auf 288 statt 312 px verkleinert, mit einem schmalen schwarzen Rand auf jeder Seite: Arthur und die Hintergründe haben wieder ihre exakten Proportionen.</li>
+<li><strong>Modus ARCADE: das HUD an der Arcade-Position</strong>: Punkte, Zeit, Waffe und Leben stehen wieder an ihrer ursprünglichen waagerechten Position; das obere HUD rückt eine Zeile nach unten, damit es auf Röhrenbildschirmen nicht abgeschnitten wird.</li>
+<li><strong>Modus ARCADE: keine Sperre mehr am linken Rand</strong>: Arthur läuft wie in der Arcade bis an den Bildrand, und Objekte (etwa nach links geworfene Lanzen) verlassen das Bild, statt vor dem Rand zu verschwinden.</li>
+<li>Weniger Ruckler in vollen Szenen: Die Sprite-Umwandlung läuft öfter in den Leerlaufzeiten des Spiels, außerhalb des VBlank.</li>
+</ul>
+<p>Bekannte Reste im Modus ARCADE: Einige Textzeilen des Abspanns ragen leicht in den rechten schwarzen Rand, und der Blitz der Schlussszene ist dort ebenfalls zu sehen. Eure Rückmeldungen von echter Hardware und MiSTer sind in den Kommentaren immer willkommen!</p>

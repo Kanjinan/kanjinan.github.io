@@ -1,6 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
 daimakaimura-neo-geo:
+  - v: "1.5"
+    date: "2026-12-20"
+    fr: "Défilement fluide (plus d'images répétées au stage 1) ; mode ARCADE aux proportions d'un écran cathodique (image réduite à 288 px, fines bandes noires), défilement régulier, HUD aux positions de l'arcade, plus de butée à gauche ; moins de ralentissements dans les scènes chargées."
+    en: "Smooth scrolling (no more repeated frames in stage 1); ARCADE mode with CRT proportions (picture scaled to 288 px, thin black bands), steady scrolling, HUD at the arcade positions, no more left-edge stop; less slowdown in busy scenes."
+    de: "Flüssiger Bildlauf (keine doppelten Bilder mehr in Stage 1); Modus ARCADE mit Proportionen eines Röhrenbildschirms (Bild auf 288 px verkleinert, schmale schwarze Ränder), gleichmäßiger Bildlauf, HUD an den Arcade-Positionen, keine Sperre mehr am linken Rand; weniger Ruckler in vollen Szenen."
+    es: "Desplazamiento fluido (sin imágenes repetidas en el nivel 1); modo ARCADE con proporciones de pantalla CRT (imagen reducida a 288 px, finas franjas negras), desplazamiento regular, HUD en las posiciones del arcade, sin tope a la izquierda; menos ralentizaciones en las escenas cargadas."
+    ja: "なめらかなスクロール（ステージ1の重複フレームを解消）。ARCADEモードをブラウン管での縦横比に（画面を288pxに縮小、左右に細い黒帯）、一定のスクロール、アーケードと同じ位置のHUD、左端の壁を撤去。混み合った場面での処理落ちを軽減。"
   - v: "1.4"
     date: "2026-12-18"
     fr: "Réglage ÉCRAN : mode ARCADE (toute l'image de l'arcade à ses proportions d'origine, par défaut) ou NEO GEO ; coffre caché du stage 1 retrouvé ; menu d'options simplifié avec départ automatique ; affichage CPU / sprites par ligne avec le bouton D."
