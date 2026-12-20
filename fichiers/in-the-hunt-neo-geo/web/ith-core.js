@@ -10,7 +10,7 @@ const m92 = (f) => new URL("../../web/m92/" + f, import.meta.url);
 
 export function build(files, ctx) {
   const P = {
-    base: import.meta.url, manifest: "ith-1.4.json", game: "ithneo", set: "inthunt",
+    base: import.meta.url, manifest: "ith-1.5.json", game: "ithneo", set: "inthunt",
     label: "In The Hunt (MAME inthunt, World) + neogeo.zip", neoTitle: "In The Hunt", neoName: "In The Hunt.neo",
     zipTitle: "In The Hunt NEO", description: "In The Hunt (Neo Geo port)", ngh: 0x077a, loadProgram,
     mameJs: m92("mame-m92.js"), mameWasm: m92("mame-m92.wasm"),
@@ -33,7 +33,7 @@ export function build(files, ctx) {
       return { p1, want, c1, c2, s1 };
     },
   };
-  return fetch(new URL("ith-1.4.json", import.meta.url)).then((r) => r.json()).then((man) => {
+  return fetch(new URL("ith-1.5.json", import.meta.url)).then((r) => r.json()).then((man) => {
     P.extraRoms = { "sfix.sfix": man.sfix };
     return buildPort(files, ctx, P);
   });

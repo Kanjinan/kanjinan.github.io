@@ -4,8 +4,8 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot 'em up"
-statut: Available (version 1.4)
-outil_version: "1.4"
+statut: Available (version 1.5)
+outil_version: "1.5"
 outil_romset: inthunt.zip
 outil_web_engine: /fichiers/in-the-hunt-neo-geo/web/ith-core.js
 outil_web_accept: ".zip"
@@ -32,7 +32,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, version 1.4)</strong></p>
+<p><strong>In The Hunt Neo: Irem's underwater shoot 'em up on the Neo Geo (fan project, version 1.5)</strong></p>
 <p>A fan port of the arcade game <em>In The Hunt</em> (<em>Kaitei Daisensō</em> in Japan), Irem's side-scrolling shooter (1993, M92 board), to the Neo Geo (MVS/AES), written in C with ngdevkit. At the helm of the Granvia submarine, you take on the D.A.S. army on the surface, along the seabed and through underwater caves, with torpedoes forward, missiles upward and sinking depth charges.</p>
 <!--marche--><h3>How it works</h3>
 <p>The M92 does not use the same CPU as the Neo Geo (it has a NEC V33), so the original program cannot run as-is. As with my <a href="{{ '/en/games/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a> port, on the same board, the game is rewritten in C for the 68000 by reading the V33 code and tracing the original frame by frame in MAME: movement, camera, weapons, trajectories and enemy spawn scripts are taken from the arcade game rather than redone by eye, then compared with the original on replayed sessions.</p>
@@ -54,7 +54,7 @@ captures:
 </ul>
 <h3>Still to do</h3>
 <ul>
-<li>Speed in the busiest sections: several bosses (stages 1, 2 and 6), stage 2 and the stage 5 giant drop to 30-45 fps at times, even in SPEED mode. The next version will gain a little (optimised sprite upload), but the display is the limiting factor</li>
+<li>Speed in the busiest sections: version 1.5 gains 10 to 25% more frames (stage 2 in SPEED mode: from 37 to 46 fps), but several bosses and the stage 5 giant still drop below 60 fps at times</li>
 <li>The chosen difficulty doesn't apply yet to the stage 1 ship, the nozzles or the stage 1 boss</li>
 <li>Feedback on MVS: the game works on MiSTer and, according to a tester, on an AES console with the Darksoft MultiAES cartridge (with lots of slowdown, see above); feedback on MVS is welcome</li>
 </ul>

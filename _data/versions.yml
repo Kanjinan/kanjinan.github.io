@@ -44,6 +44,13 @@ daimakaimura-neo-geo:
     es: "Primera versión."
     ja: "最初のバージョン。"
 in-the-hunt-neo-geo:
+  - v: "1.5"
+    date: "2026-12-20"
+    fr: "Jeu plus fluide dans les passages chargés (10 à 25 % d'images en plus, stage 2 de 37 à 46 images/s), tirs qui ne se perdent plus pendant les ralentissements, duel final au même rythme, démarrage propre sur vraie console (mémoire vidéo et palettes effacées)."
+    en: "Smoother play in busy sections (10 to 25% more frames, stage 2 from 37 to 46 fps), shots no longer lost during slowdown, final duel with the same pacing, clean start on real hardware (video memory and palettes cleared)."
+    de: "Flüssigeres Spiel in vollen Passagen (10 bis 25 % mehr Bilder, Stage 2 von 37 auf 46 Bilder/s), keine verlorenen Schüsse mehr bei Rucklern, finales Duell im selben Takt, sauberer Start auf echter Hardware (Videospeicher und Paletten gelöscht)."
+    es: "Juego más fluido en los pasajes cargados (entre un 10 y un 25 % más de imágenes, nivel 2 de 37 a 46 imágenes/s), disparos que ya no se pierden durante las ralentizaciones, duelo final al mismo ritmo, arranque limpio en el hardware real (memoria de vídeo y paletas borradas)."
+    ja: "混み合う場面がよりなめらかに（フレーム数10〜25%向上、ステージ2は37→46fps）、処理落ち中に弾が出ない問題を修正、最後の決闘も同じ処理に、実機での起動をきれいに（ビデオメモリとパレットを消去）。"
   - v: "1.4"
     date: "2026-12-03"
     fr: "Réglages dans le menu du BIOS MVS (soft DIP), tours trouées au stage 2, tous les sons de l'original, écrans lisibles en entier sur téléviseur, finitions des stages 3 et 4."

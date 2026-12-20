@@ -4,8 +4,8 @@ titre: "In The Hunt Neo"
 title: "In The Hunt Neo"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Shoot 'em up"
-statut: Disponible (versión 1.4)
-outil_version: "1.4"
+statut: Disponible (versión 1.5)
+outil_version: "1.5"
 outil_romset: inthunt.zip
 outil_web_engine: /fichiers/in-the-hunt-neo-geo/web/ith-core.js
 outil_web_accept: ".zip"
@@ -32,7 +32,7 @@ captures:
   - /images/jeux/in-the-hunt-neo-geo/capture-13.png
   - /images/jeux/in-the-hunt-neo-geo/capture-14.png
 ---
-<p><strong>In The Hunt Neo: el shoot 'em up submarino de Irem en Neo Geo (proyecto de fan, versión 1.4)</strong></p>
+<p><strong>In The Hunt Neo: el shoot 'em up submarino de Irem en Neo Geo (proyecto de fan, versión 1.5)</strong></p>
 <p>Un port de fan del arcade <em>In The Hunt</em> (<em>Kaitei Daisensō</em> en Japón), el shoot 'em up de desplazamiento horizontal de Irem (1993, placa M92), para Neo Geo (MVS/AES), escrito en C con ngdevkit. Al mando del submarino Granvia, te enfrentas al ejército del D.A.S. en la superficie, en el fondo del mar y en grutas submarinas, con torpedos hacia delante, misiles hacia arriba y cargas de profundidad que se hunden.</p>
 <!--marche--><h3>Cómo funciona</h3>
 <p>La M92 no usa el mismo procesador que la Neo Geo (lleva un NEC V33), así que el programa original no puede ejecutarse tal cual. Como en mi port de <a href="{{ '/es/juegos/undercover-cops-neo-geo/' | relative_url }}">Undercover Cops</a>, de la misma placa, el juego se reescribe en C para el 68000 leyendo el código V33 y siguiendo el original fotograma a fotograma en MAME: los movimientos, la cámara, los disparos, las trayectorias y los scripts de aparición de los enemigos se toman del arcade, no se rehacen a ojo, y luego se comparan con el original en partidas repetidas.</p>
@@ -54,7 +54,7 @@ captures:
 </ul>
 <h3>Por hacer</h3>
 <ul>
-<li>La velocidad en los pasajes más cargados: varios jefes (niveles 1, 2 y 6), el nivel 2 y el gigante del nivel 5 bajan por momentos a 30-45 imágenes/s, incluso en modo SPEED. La próxima versión ganará un poco (envío de sprites optimizado), pero lo que limita es la imagen</li>
+<li>La velocidad en los pasajes más cargados: la versión 1.5 gana entre un 10 y un 25 % de imágenes (nivel 2 en modo SPEED: de 37 a 46 imágenes/s), pero varios jefes y el gigante del nivel 5 siguen bajando por momentos de las 60 imágenes/s</li>
 <li>La dificultad elegida todavía no se aplica al barco del nivel 1, a las toberas ni al jefe del nivel 1</li>
 <li>Comentarios en MVS: el juego funciona en MiSTer y, según un probador, en consola AES con el cartucho Darksoft MultiAES (con muchas ralentizaciones, ver arriba); tus comentarios en MVS son bienvenidos</li>
 </ul>

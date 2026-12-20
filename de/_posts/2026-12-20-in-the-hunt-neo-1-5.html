@@ -1,0 +1,20 @@
+---
+title: "In The Hunt Neo 1.5: flüssigeres Spiel in vollen Passagen"
+layout: post
+date: 2026-12-20 18:30:00 +0000
+jeu: in-the-hunt-neo-geo
+ref: "ithneo-2026-12-20-v15"
+---
+<p><em>In The Hunt Neo</em> ist meine Fan-Portierung von Irems Unterwasser-Shoot 'em up (1993, M92-Platine) auf das Neo Geo, spielbar auf MVS wie auf der AES-Konsole. Das ursprüngliche Programm für einen NEC V33 wird vollständig in C für den 68000 neu geschrieben, indem ich dem Code folge und jede Szene in MAME mit dem Arcade-Spiel vergleiche. Version 1.5 wird direkt in Ihrem Browser auf der <a href="{{ '/de/spiele/in-the-hunt-neo-geo/' | relative_url }}">Spielseite</a> erstellt, aus Ihrem eigenen MAME-Romset <code>inthunt.zip</code> und dem BIOS <code>neogeo.zip</code>: Es werden keine Daten des Originalspiels verbreitet.</p>
+<h3>Stand der Portierung</h3>
+<p>Das ganze Spiel ist portiert: alle sechs Stages mit ihren Bossen, alle Waffen, der Originalsound, der STAGE-CLEAR-Bildschirm, CONTINUE, die Bestenliste, die Demos des Titelbildschirms, das Spiel zu zweit und seine beiden Enden, einschließlich des finalen Duells. Ein OPTIONS-Bildschirm (und das Menü des MVS-BIOS) legt Leben, Start-Stage, Schwierigkeit, Münzmodus (auch FREE PLAY) und den SPEED-Modus fest, der jeden zweiten gewöhnlichen Gegner weglässt, damit das Spiel flüssiger läuft.</p>
+<h3>Neu in 1.5</h3>
+<ul>
+<li>Kein Leerlauf mehr: Brauchte ein Bild mehr als einen Bildaufbau zur Berechnung, wartete das Spiel tatenlos auf den nächsten (etwa 20 % der Zeit gingen verloren). Jetzt wird das nächste Bild sofort berechnet und die Anzeige folgt so bald wie möglich, ohne zusätzliches Tearing</li>
+<li>Ergebnis in MAME, Stages von Anfang bis Ende mit Dauerfeuer gespielt (SPEED-Modus): Stage 1 von 46 auf 51 Bilder/s, Stage 2 von 37 auf 46, Stage 3 von 41 auf 47, Stage 6 von 49 auf 54; im ARCADE-Modus steigt Stage 2 von 38 auf 46 Bilder/s</li>
+<li>Schüsse gehen nicht mehr verloren, wenn das Spiel langsamer wird: Ein Tastendruck wurde nur während eines Bildaufbaus erkannt und konnte untergehen</li>
+<li>Das finale Duell nutzt denselben Takt</li>
+<li>Sauberer Start auf echter Hardware: Videospeicher und Paletten werden beim Start gelöscht (keine Reste des vorherigen Bildes mehr nach einem Reset oder der Rückkehr ins NeoSD-Menü)</li>
+<li>Etwas schnellere Sprite-Übertragung</li>
+</ul>
+<p>Bei sehr vollem Bildschirm gibt es weiterhin Ruckler, vor allem bei einigen Bossen. Laut einem Tester läuft das Spiel auf einer AES-Konsole mit dem Darksoft-MultiAES-Modul; Ihre Rückmeldungen zu MVS, NeoSD und MiSTer sind in den Kommentaren willkommen!</p>
