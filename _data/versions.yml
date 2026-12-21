@@ -104,11 +104,11 @@ legend-of-hero-tonma-neo-geo:
 metal-slug-enhanced:
   - v: "1.0"
     date: "2026-11-14"
-    fr: "Première version : écran START / OPTION (arme de départ, munitions, grenades, vies, chrono, mission de départ, tutoriel en espagnol)."
-    en: "First release: START / OPTION screen (starting weapon, ammo, grenades, lives, timer, starting mission, Spanish tutorial)."
-    de: "Erste Version: START-/OPTION-Bildschirm (Startwaffe, Munition, Granaten, Leben, Zeit, Startmission, spanisches Tutorial)."
-    es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español)."
-    ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。"
+    fr: "Première version : écran START / OPTION (arme de départ, munitions, grenades, vies, chrono, mission de départ, tutoriel en espagnol). Option BLOOD (sang activé ou non) ; menus BOMBS et TIME simplifiés."
+    en: "First release: START / OPTION screen (starting weapon, ammo, grenades, lives, timer, starting mission, Spanish tutorial). BLOOD option (blood on or off); simpler BOMBS and TIME menus."
+    de: "Erste Version: START-/OPTION-Bildschirm (Startwaffe, Munition, Granaten, Leben, Zeit, Startmission, spanisches Tutorial). Option BLOOD (Blut an oder aus); vereinfachte Menüs BOMBS und TIME."
+    es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español). Opción BLOOD (sangre activada o no); menús BOMBS y TIME simplificados."
+    ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。BLOODオプション（流血表現のオン／オフ）、BOMBSとTIMEのメニューを簡略化。"
 the-punisher-neo-geo:
   - v: "0.6"
     date: "2026-12-20"
