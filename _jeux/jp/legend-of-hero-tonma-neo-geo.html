@@ -6,11 +6,7 @@ plateforme: "Neo Geo (MVS/AES)"
 genre: "アクション"
 statut: 公開中（バージョン1.1）
 outil_version: "1.1"
-outil_romset: loht.zip
-outil_web_engine: /fichiers/legend-of-hero-tonma-neo-geo/web/loht-core.js
-outil_web_accept: ".zip"
-outil_web_romset: "loht.zip + neogeo.zip"
-outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
+itch: https://nicoklem.itch.io/legend-of-hero-tonma-neo
 commentaires: true
 ordre: 4
 resume: "『レジェンド・オブ・ヒーロー トンマ』（アイレム、1989年）のネオジオへのファン移植。オリジナルのV30プログラムを68000のコードに再コンパイルします。"
@@ -34,7 +30,7 @@ captures:
 <!--marche--><h3>仕組み</h3>
 <p>このゲームはアイレムのM72基板で動作し、CPUはNEC V30（8086系）です。ネオジオのCPUは68000なので、両者は同じ言葉を話しません。</p>
 <ul>
-<li><strong>オリジナルのプログラムを再コンパイル</strong>：ROMの作成時に、トランスレーターがゲームのV30命令を一つずつ68000のコードに変換します。この変換は、このページのツールがお使いのパソコン上で行います。そのため、ゲームロジック、敵、ステージ、難易度はアーケード版のままです。私にとって新しい手法です。同じ系統のCPUを使うアイレム基板の<a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>は、C言語で書き直しました。</li>
+<li><strong>オリジナルのプログラムを再コンパイル</strong>：ROMの作成時に、トランスレーターがゲームのV30命令を一つずつ68000のコードに変換します。そのため、ゲームロジック、敵、ステージ、難易度はアーケード版のままです。私にとって新しい手法です。同じ系統のCPUを使うアイレム基板の<a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>は、C言語で書き直しました。</li>
 <li><strong>画面</strong>：M72の2枚の背景面をネオジオのスプライトの列として描き直し、その上にゲームのスプライトを重ねます。ゲームのすべてのグラフィック（背景とスプライト）が色の欠けなしで2MBに収まります。</li>
 <li><strong>フレームレート</strong>：アーケード版は毎秒55フレーム、ネオジオは59フレームです。ゲームはアーケード版と同じ本来のペースで進みます（フレーム落ちは約0.2％で、黒い画面や静止画面のときだけ。プレイ中はありません）。</li>
 </ul>
@@ -57,6 +53,6 @@ captures:
 <ul>
 <li>スクリーンショットは移植版（12月10日夜のバージョン）をMAMEで撮影したものです：タイトル画面、デモモード、全7ステージの各場面、OPTIONS画面。</li>
 <li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>Legend of Hero Tonma</em>』© アイレム。</li>
-<li>これまでの移植と同じく、オリジナルのゲームデータは一切配布しません。上のツールが、お手持ちのMAME ROMセット（<code>loht.zip</code>、ワールド版）とBIOS（<code>neogeo.zip</code>）からROMを再構築します。プログラムの変換、ファイルからのグラフィック変換、MAMEでのサウンド録音まで、すべてブラウザ内で行います。</li>
+<li>ゲームは<a href="https://nicoklem.itch.io/legend-of-hero-tonma-neo">私のitch.ioページ</a>でダウンロードできます。システムごとにzipファイルがあります（NeoSD / MiSTer、Darksoft、BackBit、MAME）。</li>
 <li>ご質問やご意見はコメント欄へどうぞ。</li>
 </ul>

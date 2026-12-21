@@ -265,3 +265,5 @@ body:has(.fond-accueil) .site-header { background: color-mix(in srgb, var(--surf
 /* Accueil : phrase de présentation en noir (en blanc en thème sombre, où le noir serait illisible) */
 .hero p { color: #000; }
 @media (prefers-color-scheme: dark) { .hero p { color: #fff; } }
+
+.avis-itch { padding: 10px 14px; border: 2px solid var(--accent); border-radius: 8px; background: var(--surface); }

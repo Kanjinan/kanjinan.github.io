@@ -7,11 +7,11 @@ ref: files
 
 {% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil_version" %}
 {% if outils.size > 0 %}
-<h2>Outils pour créer les ROMs</h2>
-<p class="intro">Pour les portages et les ROM hacks, les ROMs ne sont pas téléchargeables : un outil les construit directement dans votre navigateur, sur la page de chaque jeu, à partir de <strong>vos propres fichiers du jeu original</strong> (romset MAME, disquettes ou CD). Il ne contient aucune donnée du jeu original, et aucun fichier n'est envoyé sur Internet.</p>
+<h2>Télécharger les jeux</h2>
+<p class="intro">Les portages et les ROM hacks se téléchargent sur <a href="https://nicoklem.itch.io/">ma page itch.io</a>, en archives zip prêtes à l'emploi. Le lien est aussi sur la page de chaque jeu.</p>
 <ul class="files">
 {% for j in outils %}
-  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }} · construire dans le navigateur</span></li>
+  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }}{% if j.itch %} · <a href="{{ j.itch }}">itch.io</a>{% endif %}</span></li>
 {% endfor %}
 </ul>
 {% endif %}

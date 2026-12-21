@@ -1,0 +1,13 @@
+{% comment %}Téléchargement d'un portage : les builds (zip par système) sont sur itch.io (champ itch de la fiche).{% endcomment %}
+{% assign t = site.data.i18n[page.lang] %}
+<section class="outil">
+  <h2>⬇ {{ t.dl_title }}</h2>
+  <p>{{ t.dl_text }}</p>
+  <p><a class="button" href="{{ page.itch }}" data-goatcounter-click="telechargement-{{ page.slug }}" data-goatcounter-title="Téléchargement {{ page.titre }} {{ page.outil_version }}">{{ t.download_itch }} (v{{ page.outil_version }})</a></p>
+  {% include versions.html %}
+  <div class="faq">
+    <h3>❓ {{ t.faq_title }}</h3>
+    {% for f in t.faq %}<details><summary>{{ f.q }}</summary>{{ f.a }}</details>
+    {% endfor %}
+  </div>
+</section>

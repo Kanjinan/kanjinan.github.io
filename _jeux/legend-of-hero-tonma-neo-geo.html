@@ -6,11 +6,7 @@ plateforme: "Neo Geo (MVS/AES)"
 genre: "Action / plates-formes"
 statut: Disponible (version 1.1)
 outil_version: "1.1"
-outil_romset: loht.zip
-outil_web_engine: /fichiers/legend-of-hero-tonma-neo-geo/web/loht-core.js
-outil_web_accept: ".zip"
-outil_web_romset: "loht.zip + neogeo.zip"
-outil_web_sources: /fichiers/web/cps1/sources/LISEZMOI-SOURCES.txt
+itch: https://nicoklem.itch.io/legend-of-hero-tonma-neo
 commentaires: true
 ordre: 4
 resume: "Portage de fan de Legend of Hero Tonma (Irem, 1989) sur Neo Geo : le programme V30 d'origine est recompilé en code 68000."
@@ -34,7 +30,7 @@ captures:
 <!--marche--><h3>Comment ça marche</h3>
 <p>Le jeu tourne sur la carte M72 d'Irem, avec un processeur NEC V30 (de la famille du 8086). La Neo Geo a un 68000 : les deux ne parlent pas la même langue.</p>
 <ul>
-<li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, au moment de construire la ROM : c'est l'outil de cette page qui s'en charge, sur votre ordinateur. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
+<li><strong>Le programme d'origine est recompilé</strong> : un traducteur transforme chaque instruction V30 du jeu en code 68000, une fois pour toutes, au moment de construire la ROM. La logique du jeu, les ennemis, les niveaux et la difficulté restent donc ceux de l'arcade. C'est une approche nouvelle pour moi : <a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>, sur une carte Irem de la même famille de processeur, avait été réécrit en C.</li>
 <li><strong>L'image</strong> : les deux plans de décor de la M72 sont redessinés en colonnes de sprites Neo Geo, avec les sprites du jeu par-dessus. Tous les graphismes du jeu (décors et sprites) tiennent en 2 Mo, sans perte de couleur.</li>
 <li><strong>La cadence</strong> : l'arcade tourne à 55 images par seconde, la Neo Geo à 59 ; le jeu avance à son propre rythme, comme sur la borne (environ 0,2 % de trames perdues, seulement sur des écrans noirs ou fixes ; aucune en jeu).</li>
 </ul>
@@ -57,6 +53,6 @@ captures:
 <ul>
 <li>Les captures sont prises dans MAME sur le portage (version du 10 décembre au soir) : écran titre, mode démo, un passage de chacun des 7 niveaux, puis l'écran OPTIONS.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Legend of Hero Tonma</em> © Irem.</li>
-<li>Comme pour mes autres portages, aucune donnée du jeu original n'est diffusée : l'outil ci-dessus reconstruit les ROM à partir de votre propre romset MAME (<code>loht.zip</code>, version mondiale) et du BIOS <code>neogeo.zip</code> ; le programme est traduit, les graphismes sont convertis depuis vos fichiers et le son est enregistré dans votre MAME, le tout dans le navigateur.</li>
+<li>Le jeu se télécharge sur <a href="https://nicoklem.itch.io/legend-of-hero-tonma-neo">ma page itch.io</a> : une archive zip par système (NeoSD / MiSTer, Darksoft, BackBit, MAME).</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

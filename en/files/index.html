@@ -7,11 +7,11 @@ ref: files
 
 {% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil_version" %}
 {% if outils.size > 0 %}
-<h2>Tools to build the ROMs</h2>
-<p class="intro">For the ports and ROM hacks, the ROMs are not available for download: a tool builds them right in your browser, on each game's page, from <strong>your own files of the original game</strong> (MAME romset, disks or CD). It contains no data from the original game, and no file is sent over the Internet.</p>
+<h2>Download the games</h2>
+<p class="intro">The ports and ROM hacks can be downloaded from <a href="https://nicoklem.itch.io/">my itch.io page</a> as ready-to-use zip archives. The link is also on each game's page.</p>
 <ul class="files">
 {% for j in outils %}
-  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }} · build in your browser</span></li>
+  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }}{% if j.itch %} · <a href="{{ j.itch }}">itch.io</a>{% endif %}</span></li>
 {% endfor %}
 </ul>
 {% endif %}

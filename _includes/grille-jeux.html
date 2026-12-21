@@ -12,7 +12,7 @@
 {% assign cles = cles | push: cle %}
 {% endfor %}
 {% assign cles = cles | sort | reverse %}
-{% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux et accueil) : filtre par plateforme. Badges : constructeur disponible (ou champ disponible: true pour un jeu sans outil), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
+{% comment %}Jeux toujours regroupés en deux sections « Disponibles » puis « En développement » (titres en h2, ou au niveau donné par titre=, ex. h3 sur l'accueil). Paramètre filtres=true (page Jeux et accueil) : filtre par plateforme. Badges : version disponible (outil_version, ou champ disponible: true pour un jeu sans numéro de version), sinon « En développement » ; « Nouveau » affiché par le script si la dernière
 version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
 {% if include.filtres %}
 {% include filtre-plateformes.html %}
@@ -44,7 +44,7 @@ version ou le dernier billet a moins de 14 jours (data-maj).{% endcomment %}
       <span class="card-text">{{ j.resume }}</span>
       <span class="card-stats">
         <span class="vues" data-gc-path="{{ versions }}" hidden>👁 <span class="n"></span></span>
-        {% if j.outil_version %}<span class="vues" data-gc-path="outil-web-{{ j.slug }}|outil-{{ j.slug }}" hidden title="{{ t.downloads }}">⬇ <span class="n"></span></span>{% endif %}
+        {% if j.outil_version or j.itch %}<span class="vues" data-gc-path="telechargement-{{ j.slug }}|outil-web-{{ j.slug }}|outil-{{ j.slug }}" hidden title="{{ t.downloads }}">⬇ <span class="n"></span></span>{% endif %}
         {% if billets_jeu.size > 0 %}<span>📝 {{ t.devlog_of }} {{ billets_jeu.first.date | date: t.date_format }}</span>{% endif %}
       </span>
     </div>

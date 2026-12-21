@@ -8,11 +8,11 @@ ref: files
 
 {% assign outils = site.jeux | where: "lang", page.lang | where_exp: "j", "j.outil_version" %}
 {% if outils.size > 0 %}
-<h2>ROMをビルドするツール</h2>
-<p class="intro">移植作品とROMハックのROMはダウンロードできません。各ゲームのページにあるツールが、ブラウザ上で直接、<strong>ご自身でお持ちの元のゲームのファイル</strong>（MAME用ROMセット、ディスク、CD）からROMをビルドします。ツールには元のゲームのデータは含まれておらず、ファイルがインターネットに送信されることもありません。</p>
+<h2>ゲームのダウンロード</h2>
+<p class="intro">移植作品とROMハックは、<a href="https://nicoklem.itch.io/">私のitch.ioページ</a>からすぐ使えるzipファイルでダウンロードできます。リンクは各ゲームのページにもあります。</p>
 <ul class="files">
 {% for j in outils %}
-  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }} · ブラウザでビルド</span></li>
+  <li><a href="{{ j.url | relative_url }}">{{ j.titre }}</a> <span class="meta">· v{{ j.outil_version }}{% if j.itch %} · <a href="{{ j.itch }}">itch.io</a>{% endif %}</span></li>
 {% endfor %}
 </ul>
 {% endif %}
