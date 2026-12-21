@@ -102,13 +102,6 @@ legend-of-hero-tonma-neo-geo:
     es: "Primera versión: el juego completo (7 niveles, sonido, 2 jugadores, OPTIONS), construido en el navegador."
     ja: "最初のバージョン：ゲーム全体（全7面、サウンド、2人プレイ、OPTIONS）をブラウザで作成。"
 metal-slug-enhanced:
-  - v: "1.1"
-    date: "2026-11-18"
-    fr: "Option BLOOD (sang activé ou non) à la place de KEEP ARMS ; menus BOMBS et TIME simplifiés."
-    en: "BLOOD option (blood on or off) replacing KEEP ARMS; simpler BOMBS and TIME menus."
-    de: "Option BLOOD (Blut an oder aus) statt KEEP ARMS; vereinfachte Menüs BOMBS und TIME."
-    es: "Opción BLOOD (sangre activada o no) en lugar de KEEP ARMS; menús BOMBS y TIME simplificados."
-    ja: "KEEP ARMSに代わりBLOODオプション（流血表現のオン／オフ）を追加、BOMBSとTIMEのメニューを簡略化。"
   - v: "1.0"
     date: "2026-11-14"
     fr: "Première version : écran START / OPTION (arme de départ, munitions, grenades, vies, chrono, mission de départ, tutoriel en espagnol)."
