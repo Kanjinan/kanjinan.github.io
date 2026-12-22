@@ -7,18 +7,18 @@ genre: "シューティング"
 statut: 開発中
 commentaires: true
 ordre: 1
-resume: "R-TYPE LEO（アイレム、1992年）のネオジオ向けファン移植。最初の一歩として、ステージ1の背景全体が3面でスクロールします。"
-cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+resume: "R-TYPE LEO（アイレム、1992年）のネオジオ向けファン移植。ステージ1はボスまで通してプレイできます。"
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222b.png
 tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-8.png
 ---
 <p><strong>R-Type Leo Neo：1992年のアイレム製R-TYPEをネオジオへ（ファンプロジェクト、開発中）</strong></p>
 <p>新しい移植作品は『<em>R-TYPE LEO</em>』（アイレム、1992年）です。2人同時プレイができる横スクロールシューティングで、自機にはほかのR-TYPEのフォースの代わりに、2基のサイ・ビットが付き従います。</p>
@@ -27,25 +27,28 @@ captures:
 <ul>
 <li><strong>背景</strong>：M92はネオジオにないタイルの背景面を3枚表示します。動作中のゲームからステージを再構成し、ネオジオのスプライトの列として描き直しています。</li>
 <li><strong>スクロール</strong>：各面はアーケード版で測定した元の速度（1フレームあたり0.5、0.375、0.25ピクセル）を保ち、奥行きを出しています。</li>
+<li><strong>敵</strong>：軌道、グラフィック、耐久力をアーケード版から取り出し、ネオジオで再生しています。自機を狙う弾と追尾してくる敵機は、自機の位置に応じてその場で計算しています。</li>
 <li><strong>検証</strong>：ステージの同じ場面で撮った移植版とアーケード版の画像を、スクリプトで比較しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
 <li>2026年12月22日に開始。</li>
-<li>ステージ1の背景全体が、冒頭からボスまで3面でスクロールし、その後最初に戻ります。</li>
-<li>まだゲームではなく、見るだけのデモです。自機、敵、HUD、サウンドはありません。Aボタンで一時停止、Bで早送り、Cで最初に戻ります。</li>
-<li>現在の制限：敵がまだいないため、ワームが残骸に開ける穴は最初から開いた状態です。</li>
+<li><strong>ステージ1を通してプレイできます</strong>。冒頭からボスまで進むと、最初に戻ります。3面の背景、敵の編隊、残骸から飛び出すワーム、機雷とレーザーの地帯、小惑星、中ボス、ボスまで入っています。</li>
+<li>自機はオリジナルと同じように移動し、傾きます。武器は基本ショットのみで、残機は3、なくなるとGAME OVERです。</li>
+<li>操作：ジョイスティックで移動、Aでショット、STARTで一時停止。テスト用に、Cで背景の早送り、Dで最初に戻ります。</li>
+<li>現在の制限：アイテムとほかの武器、HUD（スコアと残機は表示されません）、サウンドはまだありません。ワームが残骸に開ける穴は、出てくる前から見えています。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>自機とショット</li>
-<li>敵、ボス、HUD</li>
+<li>アイテム、ほかの武器、サイ・ビット</li>
+<li>HUD</li>
 <li>音楽と効果音</li>
-<li>残りのステージ</li>
+<li>残りのステージと2人プレイ</li>
+<li>実機とMiSTerでのテスト</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットは移植版（12月22日の開発版）をMAMEで撮影したものです。</li>
+<li>スクリーンショットは移植版（12月22日夜の開発版）をMAMEで撮影したもので、自機を無敵にした自動テストプレイ中の画面です。</li>
 <li>現時点でダウンロードはありません。</li>
 <li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>R-TYPE LEO</em>』© アイレム。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>

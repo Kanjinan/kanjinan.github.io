@@ -7,18 +7,18 @@ genre: "Shoot 'em up"
 statut: In development
 commentaires: true
 ordre: 1
-resume: "Fan port of R-Type Leo (Irem, 1992) to the Neo Geo. First step: the whole stage 1 background scrolls, on three layers."
-cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+resume: "Fan port of R-Type Leo (Irem, 1992) to the Neo Geo. Stage 1 is already playable from start to finish, boss included."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222b.png
 tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-8.png
 ---
 <p><strong>R-Type Leo Neo: Irem's 1992 R-Type on the Neo Geo (fan project, in development)</strong></p>
 <p>A new port: <em>R-Type Leo</em> (Irem, 1992), a horizontal shoot 'em up for up to two simultaneous players, where your ship is escorted by two satellites, the Psy Bits, instead of the Force from the other R-Type games.</p>
@@ -27,25 +27,28 @@ captures:
 <ul>
 <li><strong>Background</strong>: the M92 displays three tile layers, which the Neo Geo lacks. The stage is rebuilt from the running game, then redrawn as columns of Neo Geo sprites.</li>
 <li><strong>Scrolling</strong>: each layer keeps its original speed, measured on the arcade version (0.5, 0.375 and 0.25 pixels per frame), which creates the sense of depth.</li>
+<li><strong>Enemies</strong>: their paths, graphics and hit points are taken from the arcade version, then played back by the Neo Geo. Aimed shots and the craft that chase the player are computed live from the ship's position.</li>
 <li><strong>Checking</strong>: a script compares pictures from the port with arcade ones taken at the same points of the stage.</li>
 </ul>
 <!--/marche--><h3>Current status</h3>
 <ul>
 <li>Project started on 22 December 2026.</li>
-<li>The whole stage 1 background scrolls on its three layers, from the opening to the boss, then starts over.</li>
-<li>It is a demo to watch, not a game yet: no ship, enemies, HUD or sound. Button A pauses, B fast-forwards, C goes back to the start.</li>
-<li>Current limitation: the holes that the worms tear in the wrecks are already open, since the enemies are not there yet.</li>
+<li><strong>Stage 1 is playable in full</strong>, from the opening to the boss, then starts over: three-layer background, enemy waves, worms bursting out of the wrecks, a field of mines and lasers, asteroids, mid-boss and boss.</li>
+<li>The ship moves and tilts as in the original, with its basic shot; 3 lives, then GAME OVER.</li>
+<li>Controls: joystick for the ship, A to shoot, START to pause. For testing, C fast-forwards the scenery and D goes back to the start.</li>
+<li>Current limitations: no bonus items or other weapons yet, no HUD (score and lives are not displayed), no sound. The holes that the worms tear in the wrecks are visible before they come out.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li>The ship and its shots</li>
-<li>The enemies, the boss and the HUD</li>
+<li>Bonus items, the other weapons and the Psy Bits</li>
+<li>The HUD</li>
 <li>Music and sound effects</li>
-<li>The other stages</li>
+<li>The other stages and the two-player mode</li>
+<li>Tests on real hardware and on MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Screenshots are taken in MAME from the port (development build from 22 December).</li>
+<li>Screenshots are taken in MAME from the port (development build from the evening of 22 December), during automatic test games in which the ship is invincible.</li>
 <li>No download for now.</li>
 <li>Fan project, not affiliated with or endorsed by Irem. <em>R-Type Leo</em> © Irem.</li>
 <li>A question or a remark? Tell me in the comments.</li>

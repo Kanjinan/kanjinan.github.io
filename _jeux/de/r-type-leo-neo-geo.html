@@ -7,18 +7,18 @@ genre: "Shoot 'em up"
 statut: In Entwicklung
 commentaires: true
 ordre: 1
-resume: "Fan-Portierung von R-Type Leo (Irem, 1992) für das Neo Geo. Erster Schritt: Der ganze Hintergrund von Stage 1 scrollt auf drei Ebenen."
-cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+resume: "Fan-Portierung von R-Type Leo (Irem, 1992) für das Neo Geo. Stage 1 ist bereits komplett spielbar, einschließlich Boss."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222b.png
 tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222b-8.png
 ---
 <p><strong>R-Type Leo Neo: Irems R-Type von 1992 auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
 <p>Eine neue Portierung: <em>R-Type Leo</em> (Irem, 1992), ein horizontales Shoot 'em up für bis zu zwei Spieler gleichzeitig, in dem das Schiff statt der Force der anderen R-Type-Spiele von zwei Satelliten begleitet wird, den Psy Bits.</p>
@@ -27,25 +27,28 @@ captures:
 <ul>
 <li><strong>Hintergrund</strong>: Die M92 zeigt drei Ebenen aus Kacheln, die das Neo Geo nicht hat. Die Stage wird aus dem laufenden Spiel rekonstruiert und dann als Spalten von Neo-Geo-Sprites neu gezeichnet.</li>
 <li><strong>Scrolling</strong>: Jede Ebene behält ihre Originalgeschwindigkeit, gemessen an der Arcade-Fassung (0,5, 0,375 und 0,25 Pixel pro Bild); so entsteht die Tiefenwirkung.</li>
+<li><strong>Gegner</strong>: Ihre Flugbahnen, Bilder und Trefferpunkte werden der Arcade-Fassung entnommen und vom Neo Geo wiedergegeben. Gezielte Schüsse und die Verfolger werden dagegen live anhand der Position des Schiffs berechnet.</li>
 <li><strong>Kontrolle</strong>: Ein Skript vergleicht Bilder der Portierung mit Arcade-Bildern von denselben Stellen der Stage.</li>
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Projektstart am 22. Dezember 2026.</li>
-<li>Der ganze Hintergrund von Stage 1 scrollt auf seinen drei Ebenen, vom Anfang bis zum Boss, und beginnt dann von vorn.</li>
-<li>Es ist eine Demo zum Anschauen, noch kein Spiel: kein Schiff, keine Gegner, kein HUD, kein Ton. Taste A pausiert, B spult vor, C springt an den Anfang.</li>
-<li>Aktuelle Einschränkung: Die Löcher, die die Würmer in die Wracks reißen, sind bereits offen, da es noch keine Gegner gibt.</li>
+<li><strong>Stage 1 ist komplett spielbar</strong>, vom Anfang bis zum Boss, und beginnt dann von vorn: Hintergrund auf drei Ebenen, Gegnerwellen, Würmer, die aus den Wracks hervorbrechen, ein Feld aus Minen und Lasern, Asteroiden, Zwischenboss und Boss.</li>
+<li>Das Schiff bewegt und neigt sich wie im Original und hat seinen Basisschuss; 3 Leben, dann GAME OVER.</li>
+<li>Steuerung: Joystick für das Schiff, A zum Schießen, START für Pause. Zum Testen spult C die Landschaft vor, D springt an den Anfang.</li>
+<li>Aktuelle Einschränkungen: noch keine Bonus-Items und keine weiteren Waffen, kein HUD (Punkte und Leben werden nicht angezeigt), kein Ton. Die Löcher, die die Würmer in die Wracks reißen, sind schon vor ihrem Erscheinen zu sehen.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Das Schiff und seine Schüsse</li>
-<li>Die Gegner, der Boss und das HUD</li>
+<li>Bonus-Items, die weiteren Waffen und die Psy Bits</li>
+<li>Das HUD</li>
 <li>Musik und Soundeffekte</li>
-<li>Die anderen Stages</li>
+<li>Die anderen Stages und der Zwei-Spieler-Modus</li>
+<li>Tests auf echter Hardware und auf dem MiSTer</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom 22. Dezember).</li>
+<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom Abend des 22. Dezember), aus automatischen Testspielen, in denen das Schiff unverwundbar ist.</li>
 <li>Vorerst kein Download.</li>
 <li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>R-Type Leo</em> © Irem.</li>
 <li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
