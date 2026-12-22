@@ -1,0 +1,52 @@
+---
+layout: jeu
+titre: "R-Type Leo Neo"
+title: "R-Type Leo Neo"
+plateforme: "ネオジオ"
+genre: "シューティング"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "R-TYPE LEO（アイレム、1992年）のネオジオ向けファン移植。最初の一歩として、ステージ1の背景全体が3面でスクロールします。"
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+---
+<p><strong>R-Type Leo Neo：1992年のアイレム製R-TYPEをネオジオへ（ファンプロジェクト、開発中）</strong></p>
+<p>新しい移植作品は『<em>R-TYPE LEO</em>』（アイレム、1992年）です。2人同時プレイができる横スクロールシューティングで、自機にはほかのR-TYPEのフォースの代わりに、2基のサイ・ビットが付き従います。</p>
+<!--marche--><h3>仕組み</h3>
+<p>このゲームは<a href="{{ '/jp/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>と同じアイレムのM92基板で動作します。MAMEで動作中のゲームから挙動を測定し、ネオジオの68000向けにC言語で書き直しています。</p>
+<ul>
+<li><strong>背景</strong>：M92はネオジオにないタイルの背景面を3枚表示します。動作中のゲームからステージを再構成し、ネオジオのスプライトの列として描き直しています。</li>
+<li><strong>スクロール</strong>：各面はアーケード版で測定した元の速度（1フレームあたり0.5、0.375、0.25ピクセル）を保ち、奥行きを出しています。</li>
+<li><strong>検証</strong>：ステージの同じ場面で撮った移植版とアーケード版の画像を、スクリプトで比較しています。</li>
+</ul>
+<!--/marche--><h3>現在の状況</h3>
+<ul>
+<li>2026年12月22日に開始。</li>
+<li>ステージ1の背景全体が、冒頭からボスまで3面でスクロールし、その後最初に戻ります。</li>
+<li>まだゲームではなく、見るだけのデモです。自機、敵、HUD、サウンドはありません。Aボタンで一時停止、Bで早送り、Cで最初に戻ります。</li>
+<li>現在の制限：敵がまだいないため、ワームが残骸に開ける穴は最初から開いた状態です。</li>
+</ul>
+<h3>今後の予定</h3>
+<ul>
+<li>自機とショット</li>
+<li>敵、ボス、HUD</li>
+<li>音楽と効果音</li>
+<li>残りのステージ</li>
+</ul>
+<h3>備考</h3>
+<ul>
+<li>スクリーンショットは移植版（12月22日の開発版）をMAMEで撮影したものです。</li>
+<li>現時点でダウンロードはありません。</li>
+<li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>R-TYPE LEO</em>』© アイレム。</li>
+<li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
+</ul>

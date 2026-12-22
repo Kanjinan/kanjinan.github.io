@@ -1,0 +1,49 @@
+---
+layout: jeu
+titre: "Dragon Breed Neo"
+title: "Dragon Breed Neo"
+plateforme: "ネオジオ"
+genre: "シューティング"
+statut: 開発中
+commentaires: true
+ordre: 2
+resume: "ドラゴンブリード（アイレム、1989年）のネオジオ向けファン移植。元のプログラムは68000向けに変換済みですが、ネオジオの画面にはまだ何も表示されません。"
+cover: /images/jeux/dragon-breed-neo-geo/cover-1222.png
+tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-1.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-2.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-3.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-4.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-5.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-6.png
+---
+<p><strong>Dragon Breed Neo：アイレムのドラゴンをネオジオへ（ファンプロジェクト、開発初期）</strong></p>
+<p>新しい移植作品は『<em>ドラゴンブリード</em>』（アイレム、1989年）です。ドラゴンに乗って戦う横スクロールシューティングで、自機の動きに合わせてしなる長い胴体が武器にも盾にもなり、主人公はドラゴンから降りて戦うこともできます。</p>
+<!--marche--><h3>仕組み</h3>
+<p>このゲームはアイレムのM81基板で動作し、CPUはNEC V30（8086系）です。<a href="{{ '/jp/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>と同じく、元のプログラムを書き直すのではなく、ネオジオの68000向けに1命令ずつ自動変換しています。</p>
+<ul>
+<li><strong>コードの特定</strong>：MAMEでボットにゲームをプレイさせ、実行されたアドレスを記録して、プログラムとデータを区別します。</li>
+<li><strong>画面</strong>：アーケード版の2枚のタイル背景面は、ネオジオのスプライトの列に置き換える予定です。</li>
+<li><strong>画面サイズ</strong>：アーケード版は384×256ピクセル・毎秒55フレーム、ネオジオは320×224・59フレームなので、表示範囲と速度の調整が必要です。</li>
+</ul>
+<p><strong>⚠ 下の画像はMAMEで撮影したオリジナルのアーケード版です。移植版はまだ何も表示できません。</strong></p>
+<!--/marche--><h3>現在の状況</h3>
+<ul>
+<li>2026年12月22日に開始。</li>
+<li>アーケード版のプログラムを68000のコードに変換し、アセンブルできるところまで来ました。</li>
+<li>ネオジオではまだ何も動きません。画面表示、操作、サウンド、ROMの最終的なリンクが残っています。</li>
+</ul>
+<h3>今後の予定</h3>
+<ul>
+<li>ドラゴンブリード固有のプログラム調整を終える</li>
+<li>背景、スプライト、色、操作を実装し、ネオジオで最初の画面を出す</li>
+<li>音楽と効果音</li>
+</ul>
+<h3>備考</h3>
+<ul>
+<li>このページの画像は、カバーを含めてすべてアーケード版です。移植版の画面が出るようになり次第、差し替えます。</li>
+<li>現時点でダウンロードはありません。</li>
+<li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>ドラゴンブリード</em>』© アイレム。</li>
+<li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
+</ul>

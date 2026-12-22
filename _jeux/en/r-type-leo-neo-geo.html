@@ -1,0 +1,52 @@
+---
+layout: jeu
+titre: "R-Type Leo Neo"
+title: "R-Type Leo Neo"
+plateforme: "Neo Geo"
+genre: "Shoot 'em up"
+statut: In development
+commentaires: true
+ordre: 1
+resume: "Fan port of R-Type Leo (Irem, 1992) to the Neo Geo. First step: the whole stage 1 background scrolls, on three layers."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+---
+<p><strong>R-Type Leo Neo: Irem's 1992 R-Type on the Neo Geo (fan project, in development)</strong></p>
+<p>A new port: <em>R-Type Leo</em> (Irem, 1992), a horizontal shoot 'em up for up to two simultaneous players, where your ship is escorted by two satellites, the Psy Bits, instead of the Force from the other R-Type games.</p>
+<!--marche--><h3>How it works</h3>
+<p>The game runs on Irem's M92 board, the same one as <a href="{{ '/en/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>. It is being rewritten in C for the Neo Geo's 68000, with its behaviour measured from the game running in MAME.</p>
+<ul>
+<li><strong>Background</strong>: the M92 displays three tile layers, which the Neo Geo lacks. The stage is rebuilt from the running game, then redrawn as columns of Neo Geo sprites.</li>
+<li><strong>Scrolling</strong>: each layer keeps its original speed, measured on the arcade version (0.5, 0.375 and 0.25 pixels per frame), which creates the sense of depth.</li>
+<li><strong>Checking</strong>: a script compares pictures from the port with arcade ones taken at the same points of the stage.</li>
+</ul>
+<!--/marche--><h3>Current status</h3>
+<ul>
+<li>Project started on 22 December 2026.</li>
+<li>The whole stage 1 background scrolls on its three layers, from the opening to the boss, then starts over.</li>
+<li>It is a demo to watch, not a game yet: no ship, enemies, HUD or sound. Button A pauses, B fast-forwards, C goes back to the start.</li>
+<li>Current limitation: the holes that the worms tear in the wrecks are already open, since the enemies are not there yet.</li>
+</ul>
+<h3>Planned</h3>
+<ul>
+<li>The ship and its shots</li>
+<li>The enemies, the boss and the HUD</li>
+<li>Music and sound effects</li>
+<li>The other stages</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Screenshots are taken in MAME from the port (development build from 22 December).</li>
+<li>No download for now.</li>
+<li>Fan project, not affiliated with or endorsed by Irem. <em>R-Type Leo</em> © Irem.</li>
+<li>A question or a remark? Tell me in the comments.</li>
+</ul>

@@ -1,0 +1,49 @@
+---
+layout: jeu
+titre: "Dragon Breed Neo"
+title: "Dragon Breed Neo"
+plateforme: "Neo Geo"
+genre: "Shoot 'em up"
+statut: En desarrollo
+commentaires: true
+ordre: 2
+resume: "Port de fan de Dragon Breed (Irem, 1989) a Neo Geo. El programa original está traducido para el 68000; todavía no se ve nada en la consola."
+cover: /images/jeux/dragon-breed-neo-geo/cover-1222.png
+tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-1.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-2.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-3.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-4.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-5.png
+  - /images/jeux/dragon-breed-neo-geo/arcade-1222-6.png
+---
+<p><strong>Dragon Breed Neo: el dragón de Irem en Neo Geo (proyecto de fan, en sus comienzos)</strong></p>
+<p>Un nuevo port: <em>Dragon Breed</em> (Irem, 1989), un shoot 'em up horizontal en el que montas un dragón. Su largo cuerpo sigue cada uno de tus movimientos y sirve a la vez de arma y de escudo, y el héroe puede bajarse para luchar a pie.</p>
+<!--marche--><h3>Cómo funciona</h3>
+<p>El juego funciona en la placa M81 de Irem, con un procesador NEC V30 (de la familia del 8086). Como en <a href="{{ '/es/juegos/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>, el programa original no se reescribe: se traduce automáticamente, instrucción por instrucción, al 68000 de la Neo Geo.</p>
+<ul>
+<li><strong>Encontrar el código</strong>: un bot juega en MAME mientras se anotan las direcciones ejecutadas, lo que permite separar el programa de los datos.</li>
+<li><strong>Imagen</strong>: los dos planos de fondo de tiles del arcade se convertirán en columnas de sprites de Neo Geo.</li>
+<li><strong>Pantalla</strong>: el arcade muestra 384 × 256 píxeles a 55 imágenes por segundo y la Neo Geo 320 × 224 a 59; habrá que adaptar el encuadre y el ritmo.</li>
+</ul>
+<p><strong>⚠ Las imágenes de abajo son del juego arcade original en MAME, no del port, que todavía no muestra nada.</strong></p>
+<!--/marche--><h3>Estado actual</h3>
+<ul>
+<li>Proyecto iniciado el 22 de diciembre de 2026.</li>
+<li>El programa del arcade está traducido a código 68000 y el resultado se ensambla.</li>
+<li>Todavía no funciona nada en Neo Geo: faltan la imagen, los controles, el sonido y el enlazado final de la ROM.</li>
+</ul>
+<h3>Previsto</h3>
+<ul>
+<li>Terminar las adaptaciones del programa propias de Dragon Breed</li>
+<li>Fondos, sprites, colores y controles, para ver una primera imagen en Neo Geo</li>
+<li>La música y los efectos de sonido</li>
+</ul>
+<h3>Notas</h3>
+<ul>
+<li>Todas las imágenes de esta página, incluida la portada, muestran la versión arcade. Se sustituirán en cuanto el port muestre algo.</li>
+<li>Sin descarga por ahora.</li>
+<li>Proyecto de fan, sin relación con Irem ni aprobado por Irem. <em>Dragon Breed</em> © Irem.</li>
+<li>¿Una pregunta o un comentario? Dímelo en los comentarios.</li>
+</ul>

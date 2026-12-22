@@ -1,0 +1,52 @@
+---
+layout: jeu
+titre: "R-Type Leo Neo"
+title: "R-Type Leo Neo"
+plateforme: "Neo Geo"
+genre: "Shoot 'em up"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von R-Type Leo (Irem, 1992) für das Neo Geo. Erster Schritt: Der ganze Hintergrund von Stage 1 scrollt auf drei Ebenen."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222.png
+tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222-8.png
+---
+<p><strong>R-Type Leo Neo: Irems R-Type von 1992 auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
+<p>Eine neue Portierung: <em>R-Type Leo</em> (Irem, 1992), ein horizontales Shoot 'em up für bis zu zwei Spieler gleichzeitig, in dem das Schiff statt der Force der anderen R-Type-Spiele von zwei Satelliten begleitet wird, den Psy Bits.</p>
+<!--marche--><h3>So funktioniert es</h3>
+<p>Das Spiel läuft auf Irems M92-Platine, derselben wie bei <a href="{{ '/de/spiele/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>. Es wird für den 68000 des Neo Geo in C neu geschrieben; sein Verhalten wird am laufenden Spiel in MAME gemessen.</p>
+<ul>
+<li><strong>Hintergrund</strong>: Die M92 zeigt drei Ebenen aus Kacheln, die das Neo Geo nicht hat. Die Stage wird aus dem laufenden Spiel rekonstruiert und dann als Spalten von Neo-Geo-Sprites neu gezeichnet.</li>
+<li><strong>Scrolling</strong>: Jede Ebene behält ihre Originalgeschwindigkeit, gemessen an der Arcade-Fassung (0,5, 0,375 und 0,25 Pixel pro Bild); so entsteht die Tiefenwirkung.</li>
+<li><strong>Kontrolle</strong>: Ein Skript vergleicht Bilder der Portierung mit Arcade-Bildern von denselben Stellen der Stage.</li>
+</ul>
+<!--/marche--><h3>Aktueller Stand</h3>
+<ul>
+<li>Projektstart am 22. Dezember 2026.</li>
+<li>Der ganze Hintergrund von Stage 1 scrollt auf seinen drei Ebenen, vom Anfang bis zum Boss, und beginnt dann von vorn.</li>
+<li>Es ist eine Demo zum Anschauen, noch kein Spiel: kein Schiff, keine Gegner, kein HUD, kein Ton. Taste A pausiert, B spult vor, C springt an den Anfang.</li>
+<li>Aktuelle Einschränkung: Die Löcher, die die Würmer in die Wracks reißen, sind bereits offen, da es noch keine Gegner gibt.</li>
+</ul>
+<h3>Geplant</h3>
+<ul>
+<li>Das Schiff und seine Schüsse</li>
+<li>Die Gegner, der Boss und das HUD</li>
+<li>Musik und Soundeffekte</li>
+<li>Die anderen Stages</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom 22. Dezember).</li>
+<li>Vorerst kein Download.</li>
+<li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>R-Type Leo</em> © Irem.</li>
+<li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
+</ul>
