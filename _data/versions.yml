@@ -1,6 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
 daimakaimura-neo-geo:
+  - v: "1.6"
+    date: "2026-12-22"
+    fr: "Moins de ralentissements : environ deux fois moins d'images perdues dans les parties de test avec Arthur invincible (22 % → 10 % au stage 3, 22 % → 4 % contre Loki). La seconde moitié du stage 2, la fin du stage 4 et l'orage du stage 1 restent les passages les plus lourds."
+    en: "Less slowdown: about half as many dropped frames in test games with Arthur invincible (22% → 10% in stage 3, 22% → 4% against Loki). The second half of stage 2, the end of stage 4 and the stage 1 storm remain the heaviest sections."
+    de: "Weniger Ruckler: etwa halb so viele verlorene Bilder in den Testspielen mit unverwundbarem Arthur (22 % → 10 % in Stage 3, 22 % → 4 % gegen Loki). Die zweite Hälfte von Stage 2, das Ende von Stage 4 und das Gewitter in Stage 1 bleiben die aufwendigsten Passagen."
+    es: "Menos ralentizaciones: cerca de la mitad de imágenes perdidas en las partidas de prueba con Arthur invencible (22 % → 10 % en el nivel 3, 22 % → 4 % contra Loki). La segunda mitad del nivel 2, el final del nivel 4 y la tormenta del nivel 1 siguen siendo los pasajes más pesados."
+    ja: "処理落ちを軽減：アーサー無敵のテストプレイでのコマ落ちが約半分に（ステージ3で22％→10％、ルシファー戦で22％→4％）。ステージ2の後半、ステージ4の終盤、ステージ1の嵐は、引き続き最も重い場面です。"
   - v: "1.5"
     date: "2026-12-20"
     fr: "Défilement fluide (plus d'images répétées au stage 1) ; mode ARCADE aux proportions d'un écran cathodique (image réduite à 288 px, fines bandes noires), défilement régulier, HUD aux positions de l'arcade, plus de butée à gauche ; moins de ralentissements dans les scènes chargées."

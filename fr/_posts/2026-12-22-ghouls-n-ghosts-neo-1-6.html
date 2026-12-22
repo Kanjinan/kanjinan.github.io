@@ -1,0 +1,26 @@
+---
+title: "Ghouls'n Ghosts NEO 1.6 : moins de ralentissements"
+layout: post
+date: 2026-12-22 20:25:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-22-v16"
+---
+<p><em>Ghouls'n Ghosts NEO</em> est mon portage de fan du jeu arcade de Capcom (1988, CPS1) sur Neo Geo, jouable sur MVS comme sur console AES. Le code 68000 d'origine tourne presque tel quel : chaque accès au matériel CPS1 est intercepté et traduit vers la Neo Geo (décors en colonnes de sprites, palettes et sprites convertis en temps réel, musiques et bruitages enregistrés depuis l'arcade et joués en ADPCM). Les six stages sont jouables jusqu'à la fin du jeu. Tous les détails sont sur la <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">page du jeu</a>.</p>
+<h3>Nouveau dans la 1.6</h3>
+<p>Cette version ne change rien au jeu lui-même : tout le travail porte sur la vitesse. Quand la Neo Geo n'a pas le temps de tout calculer, une image est perdue et le jeu ralentit. Voici la part d'images perdues, mesurée dans MAME par un robot qui joue les mêmes passages avec les deux versions :</p>
+<table>
+<tr><th>Passage</th><th>1.5</th><th>1.6</th></tr>
+<tr><td>Moyenne de 11 points de départ</td><td>6,3 %</td><td>3,3 %</td></tr>
+<tr><td>Stage 1</td><td>1,2 %</td><td>0,3 %</td></tr>
+<tr><td>Stage 3</td><td>22 %</td><td>10 %</td></tr>
+<tr><td>Combat contre Loki</td><td>22 %</td><td>4 %</td></tr>
+</table>
+<p>Ces mesures sont faites avec Arthur invincible. Sans invincibilité, la moyenne passe de 8,5 % à 6,6 %, et la seconde moitié du stage 2 de 13,7 % à 11,3 %.</p>
+<ul>
+<li>La conversion des sprites prend un chemin plus court pour les plus courants : leur position est lue dans des tables préparées à l'avance</li>
+<li>Seuls les groupes de sprites qui ont changé sont renvoyés à la puce graphique</li>
+<li>Quand le décor défile, seules les nouvelles colonnes et rangées sont examinées, et non plus toute la fenêtre</li>
+</ul>
+<h3>Rappel : la 1.5, deux jours plus tôt</h3>
+<p>La version 1.5 avait supprimé les images répétées du défilement au stage 1, et donné au mode ARCADE les proportions d'un écran cathodique, avec le HUD à la place de l'arcade.</p>
+<p>Les passages les plus lourds restent la seconde moitié du stage 2, la fin du stage 4 et l'orage du stage 1. La 1.6 n'a pas encore été testée sur console ni sur MiSTer : vos retours sont les bienvenus dans les commentaires !</p>
