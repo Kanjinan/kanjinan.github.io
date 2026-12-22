@@ -7,18 +7,20 @@ genre: "Shoot 'em up"
 statut: En desarrollo
 commentaires: true
 ordre: 1
-resume: "Port de fan de R-Type Leo (Irem, 1992) a Neo Geo. La fase 1 ya se puede jugar entera, jefe incluido."
-cover: /images/jeux/r-type-leo-neo-geo/cover-1222b.png
+resume: "Port de fan de R-Type Leo (Irem, 1992) a Neo Geo. Ya están las seis fases, con las armas, los Psy Bits, la música y el final."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-1.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-2.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-3.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-4.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-5.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-6.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-7.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-9.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-10.png
 ---
 <p><strong>R-Type Leo Neo: el R-Type de Irem de 1992 en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
 <p>Un nuevo port: <em>R-Type Leo</em> (Irem, 1992), un shoot 'em up horizontal para dos jugadores simultáneos, en el que la nave va acompañada de dos satélites, los Psy Bits, en lugar de la Force de los demás R-Type.</p>
@@ -28,22 +30,22 @@ captures:
 <li><strong>El fondo</strong>: la M92 muestra tres planos de tiles, que la Neo Geo no tiene. La fase se reconstruye a partir del juego en marcha y se redibuja como columnas de sprites de Neo Geo.</li>
 <li><strong>El desplazamiento</strong>: cada plano conserva su velocidad original, medida en el arcade (0,5, 0,375 y 0,25 píxeles por imagen), lo que da la sensación de profundidad.</li>
 <li><strong>Los enemigos</strong>: sus trayectorias, sus imágenes y sus puntos de vida se toman del arcade y la Neo Geo los reproduce. Los disparos apuntados y las naves que persiguen al jugador se calculan en directo según la posición de la nave.</li>
+<li><strong>El sonido</strong>: la música y los efectos se graban del arcade y el chip de sonido de la Neo Geo los reproduce en ADPCM.</li>
 <li><strong>La comprobación</strong>: un script compara imágenes del port con las del arcade, tomadas en los mismos momentos de la fase.</li>
 </ul>
 <!--/marche--><h3>Estado actual</h3>
 <ul>
 <li>Proyecto iniciado el 22 de diciembre de 2026.</li>
-<li><strong>La fase 1 se juega entera</strong>, desde el comienzo hasta el jefe, y luego vuelve a empezar: fondo en tres planos, oleadas de enemigos, gusanos que salen de los restos de naves, campo de minas y láseres, asteroides, jefe intermedio y jefe.</li>
-<li>La nave se mueve y se inclina como en el original, con su disparo básico; 3 vidas y luego GAME OVER.</li>
-<li>Controles: joystick para la nave, A para disparar, START para la pausa. Para las pruebas, C avanza rápido el escenario y D vuelve al principio.</li>
-<li>Límites actuales: todavía sin objetos ni otras armas, sin HUD (la puntuación y las vidas no se muestran) y sin sonido. Los boquetes que los gusanos abren en los restos de naves se ven antes de que salgan.</li>
+<li><strong>Las seis fases se suceden, desde la pantalla de título hasta MISSION COMPLETE</strong>: Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins y Core of the Planet, con sus fondos, sus enemigos y sus jefes.</li>
+<li>El armamento está listo: los Psy Bits, las tres armas (cristales rojo, verde y azul) con tres niveles, los misiles y los aumentos de velocidad.</li>
+<li>El HUD, el título, los créditos, el despegue, el anuncio de las fases, CONTINUE y GAME OVER están hechos, igual que la música y los efectos de sonido.</li>
+<li>Controles: joystick para la nave, A para disparar, B para lanzar o recuperar los Psy Bits, SELECT (o una moneda) para un crédito, START para jugar y después para la pausa. Para las pruebas, C avanza rápido la fase, D la reinicia y D + derecha pasa a la siguiente.</li>
+<li>Límites actuales: un solo jugador. Las fases 2 a 6 acaban de llegar y todavía se están ajustando: en las escenas más cargadas a veces faltan sprites (sobre todo en la fase 6) y el juego se ralentiza por momentos. No hay demostración ni tabla de puntuaciones.</li>
 </ul>
 <h3>Previsto</h3>
 <ul>
-<li>Los objetos, las demás armas y los Psy Bits</li>
-<li>El HUD</li>
-<li>La música y los efectos de sonido</li>
-<li>Las demás fases y el modo para dos jugadores</li>
+<li>Ajustar las escenas cargadas de las fases 2 a 6</li>
+<li>El modo para dos jugadores</li>
 <li>Pruebas en hardware real y en MiSTer</li>
 </ul>
 <h3>Notas</h3>

@@ -7,18 +7,20 @@ genre: "Shoot 'em up"
 statut: In Entwicklung
 commentaires: true
 ordre: 1
-resume: "Fan-Portierung von R-Type Leo (Irem, 1992) für das Neo Geo. Stage 1 ist bereits komplett spielbar, einschließlich Boss."
-cover: /images/jeux/r-type-leo-neo-geo/cover-1222b.png
+resume: "Fan-Portierung von R-Type Leo (Irem, 1992) für das Neo Geo. Alle sechs Stages sind da, mit Waffen, Psy Bits, Musik und Ende."
+cover: /images/jeux/r-type-leo-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M92", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-1.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-2.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-3.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-4.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-5.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-6.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-7.png
-  - /images/jeux/r-type-leo-neo-geo/portage-1222b-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-2.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-3.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-6.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-9.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1222c-10.png
 ---
 <p><strong>R-Type Leo Neo: Irems R-Type von 1992 auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
 <p>Eine neue Portierung: <em>R-Type Leo</em> (Irem, 1992), ein horizontales Shoot 'em up für bis zu zwei Spieler gleichzeitig, in dem das Schiff statt der Force der anderen R-Type-Spiele von zwei Satelliten begleitet wird, den Psy Bits.</p>
@@ -28,22 +30,22 @@ captures:
 <li><strong>Hintergrund</strong>: Die M92 zeigt drei Ebenen aus Kacheln, die das Neo Geo nicht hat. Die Stage wird aus dem laufenden Spiel rekonstruiert und dann als Spalten von Neo-Geo-Sprites neu gezeichnet.</li>
 <li><strong>Scrolling</strong>: Jede Ebene behält ihre Originalgeschwindigkeit, gemessen an der Arcade-Fassung (0,5, 0,375 und 0,25 Pixel pro Bild); so entsteht die Tiefenwirkung.</li>
 <li><strong>Gegner</strong>: Ihre Flugbahnen, Bilder und Trefferpunkte werden der Arcade-Fassung entnommen und vom Neo Geo wiedergegeben. Gezielte Schüsse und die Verfolger werden dagegen live anhand der Position des Schiffs berechnet.</li>
+<li><strong>Ton</strong>: Musik und Soundeffekte werden von der Arcade-Fassung aufgenommen und vom Soundchip des Neo Geo als ADPCM abgespielt.</li>
 <li><strong>Kontrolle</strong>: Ein Skript vergleicht Bilder der Portierung mit Arcade-Bildern von denselben Stellen der Stage.</li>
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Projektstart am 22. Dezember 2026.</li>
-<li><strong>Stage 1 ist komplett spielbar</strong>, vom Anfang bis zum Boss, und beginnt dann von vorn: Hintergrund auf drei Ebenen, Gegnerwellen, Würmer, die aus den Wracks hervorbrechen, ein Feld aus Minen und Lasern, Asteroiden, Zwischenboss und Boss.</li>
-<li>Das Schiff bewegt und neigt sich wie im Original und hat seinen Basisschuss; 3 Leben, dann GAME OVER.</li>
-<li>Steuerung: Joystick für das Schiff, A zum Schießen, START für Pause. Zum Testen spult C die Landschaft vor, D springt an den Anfang.</li>
-<li>Aktuelle Einschränkungen: noch keine Bonus-Items und keine weiteren Waffen, kein HUD (Punkte und Leben werden nicht angezeigt), kein Ton. Die Löcher, die die Würmer in die Wracks reißen, sind schon vor ihrem Erscheinen zu sehen.</li>
+<li><strong>Alle sechs Stages laufen nacheinander, vom Titelbild bis MISSION COMPLETE</strong>: Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins und Core of the Planet, mit ihren Hintergründen, Gegnern und Bossen.</li>
+<li>Die Bewaffnung ist vorhanden: die Psy Bits, die drei Waffen (rote, grüne und blaue Kristalle) mit je drei Stufen, Raketen und Tempo-Extras.</li>
+<li>HUD, Titelbild, Credits, Startsequenz, Stage-Ankündigungen, CONTINUE und GAME OVER sind fertig, ebenso Musik und Soundeffekte.</li>
+<li>Steuerung: Joystick für das Schiff, A zum Schießen, B zum Aussenden oder Zurückrufen der Psy Bits, SELECT (oder eine Münze) für einen Credit, START zum Spielen und danach für Pause. Zum Testen spult C die Stage vor, D startet sie neu und D + rechts springt zur nächsten.</li>
+<li>Aktuelle Einschränkungen: nur ein Spieler. Die Stages 2 bis 6 sind gerade erst dazugekommen und werden noch abgestimmt: In den vollsten Szenen fehlen manchmal Sprites (vor allem in Stage 6), und das Spiel wird stellenweise langsamer. Es gibt weder eine Demo noch eine Bestenliste.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Bonus-Items, die weiteren Waffen und die Psy Bits</li>
-<li>Das HUD</li>
-<li>Musik und Soundeffekte</li>
-<li>Die anderen Stages und der Zwei-Spieler-Modus</li>
+<li>Die vollen Szenen der Stages 2 bis 6 abstimmen</li>
+<li>Der Zwei-Spieler-Modus</li>
 <li>Tests auf echter Hardware und auf dem MiSTer</li>
 </ul>
 <h3>Hinweise</h3>

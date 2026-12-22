@@ -7,42 +7,53 @@ genre: "Shoot'em up"
 statut: En développement
 commentaires: true
 ordre: 2
-resume: "Portage de fan de Dragon Breed (Irem, 1989) sur Neo Geo. Le programme d'origine est traduit pour le 68000 ; rien ne s'affiche encore sur la console."
-cover: /images/jeux/dragon-breed-neo-geo/cover-1222.png
+resume: "Portage de fan de Dragon Breed (Irem, 1989) sur Neo Geo. Le jeu complet tourne : les six stages, les boss, les musiques et la fin."
+cover: /images/jeux/dragon-breed-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-1.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-2.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-3.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-4.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-5.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-6.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-1.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-2.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-3.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-4.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-5.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-6.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-7.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-8.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-9.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-10.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-11.png
 ---
-<p><strong>Dragon Breed Neo : le dragon d'Irem sur Neo Geo (projet de fan, tout début du développement)</strong></p>
+<p><strong>Dragon Breed Neo : le dragon d'Irem sur Neo Geo (projet de fan, en développement)</strong></p>
 <p>Un nouveau portage : <em>Dragon Breed</em> (Irem, 1989), un shoot'em up horizontal où l'on chevauche un dragon. Son long corps suit chacun de vos mouvements : il sert à la fois d'arme et de bouclier, et le héros peut en descendre pour combattre à pied.</p>
 <!--marche--><h3>Comment ça marche</h3>
 <p>Le jeu tourne sur la carte M81 d'Irem, avec un processeur NEC V30 (de la famille du 8086). Comme pour <a href="{{ '/jeux/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>, le programme d'origine n'est pas réécrit : il est traduit automatiquement, instruction par instruction, vers le 68000 de la Neo Geo.</p>
 <ul>
 <li><strong>Retrouver le code</strong> : un robot joue au jeu dans MAME pendant qu'on note les adresses exécutées, ce qui permet de séparer le programme des données.</li>
-<li><strong>L'image</strong> : les deux plans de décor en tuiles de l'arcade deviendront des colonnes de sprites Neo Geo.</li>
-<li><strong>L'écran</strong> : l'arcade affiche 384 × 256 pixels à 55 images par seconde, la Neo Geo 320 × 224 à 59 ; il faudra adapter le cadrage et la cadence.</li>
+<li><strong>L'image</strong> : les deux plans de décor en tuiles de l'arcade deviennent des colonnes de sprites Neo Geo. Seules les colonnes qui changent sont renvoyées à chaque image.</li>
+<li><strong>L'écran</strong> : l'arcade affiche 384 × 256 pixels à 55 images par seconde, la Neo Geo 320 × 224 à 59. Le portage montre une fenêtre de l'image d'origine, sans la réduire, et garde la cadence de l'arcade.</li>
+<li><strong>Le son</strong> : les musiques et les bruitages sont enregistrés depuis l'arcade, puis joués en ADPCM par la puce sonore de la Neo Geo.</li>
+<li><strong>La vérification</strong> : un robot joue la même partie sur l'arcade et sur le portage, et un script compare la mémoire du jeu image par image. C'est ainsi que les erreurs de traduction sont repérées.</li>
 </ul>
-<p><strong>⚠ Les images ci-dessous viennent du jeu d'arcade original dans MAME, pas du portage, qui n'affiche encore rien.</strong></p>
 <!--/marche--><h3>État actuel</h3>
 <ul>
 <li>Projet démarré le 22 décembre 2026.</li>
-<li>Le programme de l'arcade est traduit en code 68000, et le résultat s'assemble.</li>
-<li>Rien ne tourne encore sur Neo Geo : il manque l'affichage, les commandes, le son et l'assemblage final de la ROM.</li>
+<li><strong>Le jeu complet tourne sur Neo Geo</strong> : les six stages et leurs boss, le second tour, le récit de fin, la saisie du nom et le classement.</li>
+<li>Les décors, les sprites, les couleurs, le HUD, les musiques et les bruitages sont en place.</li>
+<li>Le comportement suit celui de l'arcade : dans les parties de comparaison, la mémoire du jeu est la même sur les deux machines, à quelques valeurs sans effet près.</li>
+<li>Le jeu à deux fonctionne, chacun son tour, comme sur la borne.</li>
+<li>Commandes : joystick, A et B pour les deux boutons de la borne, SELECT (ou une pièce) pour un crédit, START pour jouer.</li>
+<li>Limites actuelles : les bords de l'image d'origine sont coupés, et certains textes, comme STAGE CLEARED, passent devant le dragon au lieu de passer derrière. Le portage n'a tourné que dans MAME.</li>
 </ul>
 <h3>Prévu</h3>
 <ul>
-<li>Terminer les adaptations du programme propres à Dragon Breed</li>
-<li>Les décors, les sprites, les couleurs et les commandes, pour voir une première image sur Neo Geo</li>
-<li>La musique et les bruitages</li>
+<li>Régler les limites de déplacement du joueur dans l'écran plus étroit de la Neo Geo</li>
+<li>Les réglages du jeu (options, soft DIP) et la sauvegarde des records</li>
+<li>Quelques finitions sur l'écran titre et le récit de fin</li>
+<li>Des tests sur le vrai matériel et sur MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Toutes les images de cette page, jaquette comprise, montrent la version arcade. Elles seront remplacées dès que le portage affichera quelque chose.</li>
+<li>Les captures sont prises dans MAME sur le portage (version de développement du 22 décembre au soir). Certaines viennent de la démonstration du jeu, les autres de parties automatiques de test où le joueur est invincible et le chronomètre bloqué.</li>
 <li>Pas de téléchargement pour l'instant.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>Dragon Breed</em> © Irem.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>

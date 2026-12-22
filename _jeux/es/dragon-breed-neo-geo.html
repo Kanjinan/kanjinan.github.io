@@ -7,42 +7,53 @@ genre: "Shoot 'em up"
 statut: En desarrollo
 commentaires: true
 ordre: 2
-resume: "Port de fan de Dragon Breed (Irem, 1989) a Neo Geo. El programa original está traducido para el 68000; todavía no se ve nada en la consola."
-cover: /images/jeux/dragon-breed-neo-geo/cover-1222.png
+resume: "Port de fan de Dragon Breed (Irem, 1989) a Neo Geo. El juego completo funciona: las seis fases, los jefes, la música y el final."
+cover: /images/jeux/dragon-breed-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-1.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-2.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-3.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-4.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-5.png
-  - /images/jeux/dragon-breed-neo-geo/arcade-1222-6.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-1.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-2.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-3.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-4.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-5.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-6.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-7.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-8.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-9.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-10.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1222c-11.png
 ---
-<p><strong>Dragon Breed Neo: el dragón de Irem en Neo Geo (proyecto de fan, en sus comienzos)</strong></p>
+<p><strong>Dragon Breed Neo: el dragón de Irem en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
 <p>Un nuevo port: <em>Dragon Breed</em> (Irem, 1989), un shoot 'em up horizontal en el que montas un dragón. Su largo cuerpo sigue cada uno de tus movimientos y sirve a la vez de arma y de escudo, y el héroe puede bajarse para luchar a pie.</p>
 <!--marche--><h3>Cómo funciona</h3>
 <p>El juego funciona en la placa M81 de Irem, con un procesador NEC V30 (de la familia del 8086). Como en <a href="{{ '/es/juegos/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>, el programa original no se reescribe: se traduce automáticamente, instrucción por instrucción, al 68000 de la Neo Geo.</p>
 <ul>
 <li><strong>Encontrar el código</strong>: un bot juega en MAME mientras se anotan las direcciones ejecutadas, lo que permite separar el programa de los datos.</li>
-<li><strong>Imagen</strong>: los dos planos de fondo de tiles del arcade se convertirán en columnas de sprites de Neo Geo.</li>
-<li><strong>Pantalla</strong>: el arcade muestra 384 × 256 píxeles a 55 imágenes por segundo y la Neo Geo 320 × 224 a 59; habrá que adaptar el encuadre y el ritmo.</li>
+<li><strong>Imagen</strong>: los dos planos de fondo de tiles del arcade se convierten en columnas de sprites de Neo Geo. En cada imagen solo se reenvían las columnas que cambian.</li>
+<li><strong>Pantalla</strong>: el arcade muestra 384 × 256 píxeles a 55 imágenes por segundo y la Neo Geo 320 × 224 a 59. El port muestra una ventana de la imagen original, sin reducirla, y mantiene el ritmo del arcade.</li>
+<li><strong>El sonido</strong>: la música y los efectos se graban del arcade y el chip de sonido de la Neo Geo los reproduce en ADPCM.</li>
+<li><strong>La comprobación</strong>: un bot juega la misma partida en el arcade y en el port, y un script compara la memoria del juego imagen por imagen. Así se detectan los errores de traducción.</li>
 </ul>
-<p><strong>⚠ Las imágenes de abajo son del juego arcade original en MAME, no del port, que todavía no muestra nada.</strong></p>
 <!--/marche--><h3>Estado actual</h3>
 <ul>
 <li>Proyecto iniciado el 22 de diciembre de 2026.</li>
-<li>El programa del arcade está traducido a código 68000 y el resultado se ensambla.</li>
-<li>Todavía no funciona nada en Neo Geo: faltan la imagen, los controles, el sonido y el enlazado final de la ROM.</li>
+<li><strong>El juego completo funciona en Neo Geo</strong>: las seis fases y sus jefes, la segunda vuelta, el relato final, la entrada del nombre y la clasificación.</li>
+<li>Los fondos, los sprites, los colores, el HUD, la música y los efectos de sonido están listos.</li>
+<li>Se comporta como el arcade: en las partidas de comparación, la memoria del juego es la misma en las dos máquinas, salvo unos pocos valores sin efecto.</li>
+<li>El modo para dos jugadores funciona, por turnos, como en la recreativa.</li>
+<li>Controles: joystick, A y B para los dos botones de la recreativa, SELECT (o una moneda) para un crédito, START para jugar.</li>
+<li>Límites actuales: los bordes de la imagen original quedan recortados y algunos textos, como STAGE CLEARED, pasan por delante del dragón en vez de por detrás. El port solo se ha ejecutado en MAME.</li>
 </ul>
 <h3>Previsto</h3>
 <ul>
-<li>Terminar las adaptaciones del programa propias de Dragon Breed</li>
-<li>Fondos, sprites, colores y controles, para ver una primera imagen en Neo Geo</li>
-<li>La música y los efectos de sonido</li>
+<li>Ajustar los límites de movimiento del jugador a la pantalla más estrecha de la Neo Geo</li>
+<li>Los ajustes del juego (opciones, soft DIP) y el guardado de los récords</li>
+<li>Algunos retoques en la pantalla de título y el relato final</li>
+<li>Pruebas en hardware real y en MiSTer</li>
 </ul>
 <h3>Notas</h3>
 <ul>
-<li>Todas las imágenes de esta página, incluida la portada, muestran la versión arcade. Se sustituirán en cuanto el port muestre algo.</li>
+<li>Las capturas están tomadas en MAME del port (versión de desarrollo de la noche del 22 de diciembre). Algunas son de la demostración del juego y las demás de partidas automáticas de prueba en las que el jugador es invencible y el cronómetro está parado.</li>
 <li>Sin descarga por ahora.</li>
 <li>Proyecto de fan, sin relación con Irem ni aprobado por Irem. <em>Dragon Breed</em> © Irem.</li>
 <li>¿Una pregunta o un comentario? Dímelo en los comentarios.</li>
