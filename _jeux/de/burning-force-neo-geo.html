@@ -1,0 +1,57 @@
+---
+layout: jeu
+titre: "Burning Force Neo"
+title: "Burning Force Neo"
+plateforme: "Neo Geo"
+genre: "Shoot 'em up"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von Burning Force (Namco, 1989) für das Neo Geo. Eine erste Technik-Demo zeigt den perspektivischen Boden, das Cockpit und die zoomenden Gegner."
+cover: /images/jeux/burning-force-neo-geo/cover-1223.png
+tags: ["Namco", "System 2", "neogeo", "Pseudo-3D", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/burning-force-neo-geo/portage-1223-1.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-2.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-3.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-4.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-5.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-6.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-7.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-8.png
+---
+<p><strong>Burning Force Neo: Namcos 3D-Shoot-'em-up auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
+<p>Eine neue Portierung: <em>Burning Force</em> (Namco, 1989), ein Shoot 'em up mit Blick von hinten, in dem Hiromi auf ihrem fliegenden Motorrad dicht über das Wasser rast. Das Projekt steht ganz am Anfang: Bisher ist es eine Technik-Demo, noch nicht das Spiel.</p>
+<!--marche--><h3>So funktioniert es</h3>
+<p>Das Spiel läuft auf Namcos System-2-Platine mit zwei 68000-Prozessoren. Das Neo Geo hat nur einen, aber aus derselben Familie: Das Originalprogramm soll erhalten bleiben, Grafik- und Tonausgabe werden neu geschrieben.</p>
+<ul>
+<li><strong>Zuerst messen</strong>: Ein Bot hat in MAME alle 21 Zonen des Spiels gespielt; über 130.000 Bilder wurden ausgewertet, um zu klären, ob das Neo Geo mithalten kann.</li>
+<li><strong>Der Boden</strong>: Er wird wie am Automaten Zeile für Zeile verschoben, und der Eindruck der Vorwärtsbewegung entsteht durch rotierende Farben.</li>
+<li><strong>Der Zoom</strong>: Das Neo Geo kann Sprites verkleinern, aber nicht vergrößern. Sie werden deshalb groß gespeichert, in drei Größen, und von der Konsole verkleinert.</li>
+<li><strong>Das Cockpit</strong>: Es liegt auf der Textebene des Neo Geo und kostet kein einziges Sprite.</li>
+<li><strong>Bildschirm</strong>: Das ganze Arcade-Bild (288 × 224) passt auf das Neo Geo, mit einem schmalen schwarzen Rand auf jeder Seite.</li>
+</ul>
+<!--/marche--><h3>Aktueller Stand</h3>
+<ul>
+<li>Projektstart am 23. Dezember 2026.</li>
+<li><strong>Eine Technik-Demo läuft auf dem Neo Geo</strong>, in der Kulisse der ersten Zone: Man kann fliegen und schießen, und in den Tests ging kein Bild verloren.</li>
+<li>Die Demo kann auch 300 Bilder aus einer echten Arcade-Partie wiedergeben, um das Ergebnis mit dem Original zu vergleichen.</li>
+<li>Es ist noch nicht das Spiel: Gegner und Schüsse im spielbaren Teil sind ein für die Demo geschriebenes Beispiel, Punktestand und Cockpit-Anzeigen sind unbeweglich, und es gibt keinen Ton.</li>
+<li>Der schwierige Punkt ist der Prozessor: Die zwei 68000 des Automaten sind bereits gut ausgelastet, und die Grafikausgabe kommt noch dazu. Das Spielprogramm muss optimiert werden, vor allem für die vollsten Zonen.</li>
+<li>Die Demo lief bisher nur in MAME.</li>
+</ul>
+<h3>Geplant</h3>
+<ul>
+<li>Das Originalprogramm auf dem Neo Geo zum Laufen bringen, mit den nötigen Optimierungen</li>
+<li>Die übrigen Zonen und ihre Hintergründe</li>
+<li>Die großen Bosse, für die der Automat eine zoom- und drehbare Ebene nutzt, die dem Neo Geo fehlt</li>
+<li>Musik und Soundeffekte</li>
+<li>Tests auf echter Hardware und auf dem MiSTer</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Screenshots stammen aus MAME von der Neo-Geo-Demo vom 23. Dezember. Einige zeigen den spielbaren Teil, die anderen die von der Demo wiedergegebenen Arcade-Bilder.</li>
+<li>Vorerst kein Download.</li>
+<li>Fan-Projekt, ohne Verbindung zu Bandai Namco und nicht von Bandai Namco genehmigt. <em>Burning Force</em> © Bandai Namco.</li>
+<li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
+</ul>

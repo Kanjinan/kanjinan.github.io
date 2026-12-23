@@ -1,0 +1,57 @@
+---
+layout: jeu
+titre: "Burning Force Neo"
+title: "Burning Force Neo"
+plateforme: "ネオジオ"
+genre: "シューティング"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "バーニングフォース（ナムコ、1989年）のネオジオ向けファン移植。最初の技術デモで、遠近感のある地面、コックピット、拡大縮小する敵を表示しています。"
+cover: /images/jeux/burning-force-neo-geo/cover-1223.png
+tags: ["Namco", "System 2", "neogeo", "Pseudo-3D", "Pixel Art", "Shmup"]
+captures:
+  - /images/jeux/burning-force-neo-geo/portage-1223-1.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-2.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-3.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-4.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-5.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-6.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-7.png
+  - /images/jeux/burning-force-neo-geo/portage-1223-8.png
+---
+<p><strong>Burning Force Neo：ナムコの3Dシューティングをネオジオへ（ファンプロジェクト、開発中）</strong></p>
+<p>新しい移植作品は『<em>バーニングフォース</em>』（ナムコ、1989年）です。ひろみがエアバイクで水面すれすれを飛ぶ、後方視点のシューティングです。プロジェクトは始まったばかりで、今はまだゲーム本編ではなく技術デモの段階です。</p>
+<!--marche--><h3>仕組み</h3>
+<p>このゲームは、68000を2つ搭載したナムコのSYSTEM II基板で動作します。ネオジオのCPUは1つだけですが、同じ系列です。そこで、元のプログラムを残し、画面表示とサウンドの部分を書き直す方針です。</p>
+<ul>
+<li><strong>まず測定</strong>：MAMEでボットに全21ゾーンをプレイさせ、13万フレーム以上を分析して、ネオジオで処理が間に合うかを調べました。</li>
+<li><strong>地面</strong>：アーケード版と同じように1ラインずつずらして描き、前に進む感覚は色の切り替えで表現しています。</li>
+<li><strong>拡大縮小</strong>：ネオジオはスプライトを縮小できますが、拡大はできません。そのため大きな絵を3サイズ用意し、本体の機能で縮小しています。</li>
+<li><strong>コックピット</strong>：ネオジオの文字用の面に表示しているので、スプライトを1つも使いません。</li>
+<li><strong>画面サイズ</strong>：アーケード版の画面（288×224）は、左右に細い黒帯を付けて、全体がネオジオに収まります。</li>
+</ul>
+<!--/marche--><h3>現在の状況</h3>
+<ul>
+<li>2026年12月23日に開始。</li>
+<li><strong>技術デモがネオジオで動いています</strong>。最初のゾーンの背景で操縦とショットができ、テスト中のコマ落ちはありませんでした。</li>
+<li>アーケード版の実際のプレイ300フレームを再生し、元の画面と見比べることもできます。</li>
+<li>まだゲーム本編ではありません。操作できる部分の敵とショットはデモ用に書いた見本で、スコアやコックピットの計器は動かず、音もありません。</li>
+<li>難しいのはCPUの処理能力です。アーケード版の2つの68000はすでに負荷が高く、そこに表示の処理が加わります。特に混み合うゾーンのために、ゲームのプログラムの最適化が必要です。</li>
+<li>動作確認はMAMEのみです。</li>
+</ul>
+<h3>今後の予定</h3>
+<ul>
+<li>必要な最適化をしながら、元のプログラムをネオジオで動かす</li>
+<li>残りのゾーンとその背景</li>
+<li>大型ボス（アーケード版は拡大縮小と回転ができる面で表示しますが、ネオジオにはその機能がありません）</li>
+<li>音楽と効果音</li>
+<li>実機とMiSTerでのテスト</li>
+</ul>
+<h3>備考</h3>
+<ul>
+<li>スクリーンショットは、12月23日のネオジオ版デモをMAMEで撮影したものです。一部は操作できる部分、残りはデモが再生しているアーケード版のフレームです。</li>
+<li>現時点でダウンロードはありません。</li>
+<li>バンダイナムコとは無関係の、非公認のファンプロジェクトです。『<em>バーニングフォース</em>』© バンダイナムコ。</li>
+<li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
+</ul>
