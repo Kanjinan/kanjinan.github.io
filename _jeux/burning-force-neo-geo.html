@@ -7,25 +7,26 @@ genre: "Shoot'em up"
 statut: En développement
 commentaires: true
 ordre: 1
-resume: "Portage de fan de Burning Force (Namco, 1989) sur Neo Geo. Une première démo technique affiche le sol en perspective, le cockpit et les ennemis zoomés."
-cover: /images/jeux/burning-force-neo-geo/cover-1223.png
+resume: "Portage de fan de Burning Force (Namco, 1989) sur Neo Geo. Le programme d'origine tourne déjà dans deux zones du jeu, sans le son pour l'instant."
+cover: /images/jeux/burning-force-neo-geo/cover-1223b.png
 tags: ["Namco", "System 2", "neogeo", "Pseudo-3D", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/burning-force-neo-geo/portage-1223-1.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-2.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-3.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-4.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-5.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-6.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-7.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-8.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-1.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-2.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-3.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-4.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-5.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-6.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-7.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-8.png
 ---
 <p><strong>Burning Force Neo : le shoot'em up en 3D de Namco sur Neo Geo (projet de fan, en développement)</strong></p>
-<p>Un nouveau portage : <em>Burning Force</em> (Namco, 1989), un shoot'em up vu de derrière où Hiromi fonce au ras de l'eau sur sa moto volante. Le projet commence tout juste : pour l'instant, c'est une démo technique, pas encore le jeu.</p>
+<p>Un nouveau portage : <em>Burning Force</em> (Namco, 1989), un shoot'em up vu de derrière où Hiromi fonce au ras de l'eau sur sa moto volante. Le programme d'origine du jeu tourne maintenant sur Neo Geo, dans deux zones sur 21.</p>
 <!--marche--><h3>Comment ça marche</h3>
 <p>Le jeu tourne sur la carte System 2 de Namco, avec deux processeurs 68000. La Neo Geo n'en a qu'un, mais de la même famille : l'idée est de garder le programme d'origine et de réécrire l'affichage et le son.</p>
 <ul>
 <li><strong>Mesurer d'abord</strong> : un robot a joué dans les 21 zones du jeu dans MAME, soit plus de 130 000 images analysées, pour savoir si la Neo Geo peut suivre.</li>
+<li><strong>Un processeur au lieu de deux</strong> : sur l'arcade, le second 68000 ne s'occupe que de l'affichage. Cette partie est réécrite et optimisée pour que tout tienne sur le seul 68000 de la Neo Geo.</li>
 <li><strong>Le sol</strong> : il est décalé ligne par ligne comme sur l'arcade, et l'impression d'avancer vient d'une rotation des couleurs.</li>
 <li><strong>Le zoom</strong> : la Neo Geo sait réduire les sprites, pas les agrandir. Ils sont donc stockés en grand, en trois tailles, puis réduits par la console.</li>
 <li><strong>Le cockpit</strong> : il est affiché dans le plan de texte de la Neo Geo et ne coûte aucun sprite.</li>
@@ -34,23 +35,26 @@ captures:
 <!--/marche--><h3>État actuel</h3>
 <ul>
 <li>Projet démarré le 23 décembre 2026.</li>
-<li><strong>Une démo technique tourne sur Neo Geo</strong>, dans le décor de la première zone : on pilote, on tire, et aucune image n'est perdue pendant les essais.</li>
-<li>La démo peut aussi rejouer 300 images d'une vraie partie arcade, pour comparer le rendu avec l'original.</li>
-<li>Ce n'est pas encore le jeu : les ennemis et les tirs de la partie jouable sont un exemple écrit pour la démo, le score et les cadrans du cockpit sont fixes, et il n'y a pas de son.</li>
-<li>Le point difficile est le processeur : les deux 68000 de l'arcade sont déjà bien occupés, et il faut y ajouter l'affichage. Le programme du jeu devra être optimisé, surtout pour les zones les plus chargées.</li>
-<li>La démo n'a tourné que dans MAME.</li>
+<li><strong>Le programme d'origine tourne sur Neo Geo</strong>, dans la première zone et dans la dix-septième, la plus chargée de mes mesures. Les ennemis, les tirs, les collisions et le score sont ceux du vrai jeu.</li>
+<li>Avec les mêmes commandes, le jeu se comporte exactement comme sur l'arcade : l'état du jeu est resté identique pendant 3 000 images dans la première zone et 9 000 dans la dix-septième.</li>
+<li>Première zone : aucun ralentissement sur 30 000 images de parties simulées.</li>
+<li>Dix-septième zone : le jeu garde sa vitesse, mais environ 4 % des images ne sont pas affichées, et jusqu'à une sur trois dans les passages les plus chargés.</li>
+<li>Chaque zone est encore une version d'essai séparée, qui démarre directement en jeu, sans écran titre.</li>
+<li>Il n'y a pas de son. La jauge de missiles et certaines animations du cockpit manquent aussi.</li>
+<li>Le portage n'a tourné que dans MAME.</li>
 </ul>
 <h3>Prévu</h3>
 <ul>
-<li>Faire tourner le programme d'origine sur la Neo Geo, avec les optimisations nécessaires</li>
+<li>Réunir plusieurs zones dans une seule version, avec leur enchaînement d'origine</li>
 <li>Les autres zones et leurs décors</li>
+<li>Le démarrage du jeu et l'écran titre</li>
 <li>Les grands boss, que l'arcade affiche avec un plan capable de zoomer et de tourner, absent de la Neo Geo</li>
 <li>Les musiques et les bruitages</li>
 <li>Des tests sur le vrai matériel et sur MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les captures sont prises dans MAME sur la démo Neo Geo du 23 décembre. Certaines viennent de la partie jouable, les autres des images de l'arcade rejouées par la démo.</li>
+<li>Les captures sont prises dans MAME sur la version Neo Geo du 23 décembre, dans les deux zones jouables.</li>
 <li>Pas de téléchargement pour l'instant.</li>
 <li>Projet de fan, sans lien avec Bandai Namco ni approuvé par Bandai Namco. <em>Burning Force</em> © Bandai Namco.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>

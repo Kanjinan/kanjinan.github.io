@@ -7,25 +7,26 @@ genre: "Shoot 'em up"
 statut: En desarrollo
 commentaires: true
 ordre: 1
-resume: "Port de fan de Burning Force (Namco, 1989) a Neo Geo. Una primera demo técnica muestra el suelo en perspectiva, la cabina y los enemigos con zoom."
-cover: /images/jeux/burning-force-neo-geo/cover-1223.png
+resume: "Port de fan de Burning Force (Namco, 1989) a Neo Geo. El programa original ya funciona en dos zonas del juego, por ahora sin sonido."
+cover: /images/jeux/burning-force-neo-geo/cover-1223b.png
 tags: ["Namco", "System 2", "neogeo", "Pseudo-3D", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/burning-force-neo-geo/portage-1223-1.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-2.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-3.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-4.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-5.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-6.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-7.png
-  - /images/jeux/burning-force-neo-geo/portage-1223-8.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-1.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-2.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-3.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-4.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-5.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-6.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-7.png
+  - /images/jeux/burning-force-neo-geo/portage-1223b-8.png
 ---
 <p><strong>Burning Force Neo: el shoot 'em up en 3D de Namco en Neo Geo (proyecto de fan, en desarrollo)</strong></p>
-<p>Un nuevo port: <em>Burning Force</em> (Namco, 1989), un shoot 'em up visto desde atrás en el que Hiromi vuela a ras del agua en su moto voladora. El proyecto acaba de empezar: por ahora es una demo técnica, todavía no el juego.</p>
+<p>Un nuevo port: <em>Burning Force</em> (Namco, 1989), un shoot 'em up visto desde atrás en el que Hiromi vuela a ras del agua en su moto voladora. El programa original del juego ya funciona en Neo Geo, en dos de las 21 zonas.</p>
 <!--marche--><h3>Cómo funciona</h3>
 <p>El juego funciona en la placa System 2 de Namco, con dos procesadores 68000. La Neo Geo solo tiene uno, pero de la misma familia: la idea es conservar el programa original y reescribir la parte de imagen y sonido.</p>
 <ul>
 <li><strong>Primero, medir</strong>: un bot jugó en MAME las 21 zonas del juego, con más de 130 000 imágenes analizadas, para saber si la Neo Geo puede seguir el ritmo.</li>
+<li><strong>Un procesador en lugar de dos</strong>: en el arcade, el segundo 68000 solo se ocupa de la imagen. Esa parte se reescribe y se optimiza para que todo quepa en el único 68000 de la Neo Geo.</li>
 <li><strong>El suelo</strong>: se desplaza línea por línea como en el arcade, y la sensación de avance viene de una rotación de colores.</li>
 <li><strong>El zoom</strong>: la Neo Geo puede reducir los sprites, pero no ampliarlos. Por eso se guardan en grande, en tres tamaños, y la consola los reduce.</li>
 <li><strong>La cabina</strong>: se muestra en el plano de texto de la Neo Geo y no gasta ningún sprite.</li>
@@ -34,23 +35,26 @@ captures:
 <!--/marche--><h3>Estado actual</h3>
 <ul>
 <li>Proyecto iniciado el 23 de diciembre de 2026.</li>
-<li><strong>Una demo técnica funciona en Neo Geo</strong>, en el escenario de la primera zona: se puede pilotar y disparar, y no se perdió ninguna imagen durante las pruebas.</li>
-<li>La demo también puede reproducir 300 imágenes de una partida real del arcade, para comparar el resultado con el original.</li>
-<li>Todavía no es el juego: los enemigos y los disparos de la parte jugable son un ejemplo escrito para la demo, la puntuación y los indicadores de la cabina no cambian, y no hay sonido.</li>
-<li>Lo difícil es el procesador: los dos 68000 del arcade ya están bastante ocupados y hay que añadir la parte gráfica. Habrá que optimizar el programa del juego, sobre todo en las zonas más cargadas.</li>
-<li>La demo solo se ha ejecutado en MAME.</li>
+<li><strong>El programa original funciona en Neo Geo</strong>, en la primera zona y en la decimoséptima, la más cargada de mis mediciones. Los enemigos, los disparos, las colisiones y la puntuación son los del juego real.</li>
+<li>Con los mismos controles, el juego se comporta exactamente como en el arcade: el estado del juego se mantuvo idéntico durante 3000 imágenes en la primera zona y 9000 en la decimoséptima.</li>
+<li>Primera zona: ninguna ralentización en 30 000 imágenes de partidas simuladas.</li>
+<li>Decimoséptima zona: el juego mantiene su velocidad, pero cerca del 4 % de las imágenes no se muestran, y hasta una de cada tres en los momentos más cargados.</li>
+<li>Cada zona es todavía una versión de prueba separada, que empieza directamente en el juego, sin pantalla de título.</li>
+<li>No hay sonido. También faltan el indicador de misiles y algunas animaciones de la cabina.</li>
+<li>El port solo se ha ejecutado en MAME.</li>
 </ul>
 <h3>Previsto</h3>
 <ul>
-<li>Hacer funcionar el programa original en la Neo Geo, con las optimizaciones necesarias</li>
+<li>Reunir varias zonas en una sola versión, enlazadas como en el original</li>
 <li>Las demás zonas y sus fondos</li>
+<li>El arranque del juego y la pantalla de título</li>
 <li>Los grandes jefes, que el arcade muestra en un plano con zoom y rotación que la Neo Geo no tiene</li>
 <li>La música y los efectos de sonido</li>
 <li>Pruebas en hardware real y en MiSTer</li>
 </ul>
 <h3>Notas</h3>
 <ul>
-<li>Las capturas están tomadas en MAME de la demo de Neo Geo del 23 de diciembre. Algunas son de la parte jugable y las demás de las imágenes del arcade reproducidas por la demo.</li>
+<li>Las capturas están tomadas en MAME de la versión de Neo Geo del 23 de diciembre, en las dos zonas jugables.</li>
 <li>Sin descarga por ahora.</li>
 <li>Proyecto de fan, sin relación con Bandai Namco ni aprobado por Bandai Namco. <em>Burning Force</em> © Bandai Namco.</li>
 <li>¿Una pregunta o un comentario? Dímelo en los comentarios.</li>
