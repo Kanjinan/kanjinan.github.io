@@ -1,0 +1,61 @@
+---
+layout: jeu
+titre: "Devil Crash Neo"
+title: "Devil Crash Neo"
+plateforme: "Neo Geo"
+genre: "Flipper"
+statut: In Entwicklung
+commentaires: true
+ordre: 1
+resume: "Fan-Portierung von Devil Crash MD (Technosoft, 1991) vom Mega Drive auf das Neo Geo. Der Haupttisch ist schon spielbar, vorerst ohne Ton."
+cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
+tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
+captures:
+  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+---
+<p><strong>Devil Crash Neo: das Flipperspiel des Mega Drive auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
+<p>Eine neue Portierung: <em>Devil Crash MD</em> (Technosoft, 1991), die Mega-Drive-Fassung des höllischen Flippers, der 1990 bei Naxat erschien. Ein großer Tisch über mehrere Ebenen, Schädel, Skelette und eine Kugel, die im Spiel bleiben muss.</p>
+<!--marche--><h3>So funktioniert es</h3>
+<p>Mega Drive und Neo Geo haben denselben Hauptprozessor, einen 68000. Das Originalprogramm bleibt deshalb erhalten: Nur Grafikausgabe, Controller-Abfrage und Ton müssen neu geschrieben werden.</p>
+<ul>
+<li><strong>Das Programm</strong>: Es wurde zuerst vollständig disassembliert und dann zu einem Mega-Drive-ROM zusammengesetzt, das Byte für Byte dem Original entspricht. Diese Grundlage wird an das Neo Geo angepasst.</li>
+<li><strong>Die Kacheln</strong>: Beim Mega Drive sind sie 8 × 8 Pixel groß, die Sprites des Neo Geo bestehen aus Blöcken von 16 × 16. Die Kacheln werden in doppelter Größe gespeichert und von der Konsole auf die Hälfte verkleinert.</li>
+<li><strong>Der Hintergrund</strong>: Das Neo Geo hat keine Hintergrundebenen. Die des Mega Drive werden als Spalten von Sprites neu gezeichnet.</li>
+<li><strong>Die Punkteanzeige</strong>: Sie liegt auf der Textebene des Neo Geo und kostet kein einziges Sprite.</li>
+<li><strong>Bildschirm</strong>: Beide Konsolen zeigen 320 × 224 Pixel, das Bild passt also vollständig.</li>
+<li><strong>Kontrolle</strong>: Ein Skript setzt jedes Bild nach den Regeln des Mega Drive zusammen und vergleicht es mit dem der Portierung.</li>
+</ul>
+<!--/marche--><h3>Aktueller Stand</h3>
+<ul>
+<li>Projektstart am 23. Dezember 2026.</li>
+<li><strong>Der Haupttisch ist in ganzer Höhe spielbar</strong>: Hintergrund, Kugel, Flipper, Abschuss, Kreaturen, Punktestand und Scrolling.</li>
+<li>Das Titelbild und die Auswahl der Spielerzahl werden angezeigt.</li>
+<li>Solange der Tisch nicht scrollt, läuft das Spiel so schnell wie auf dem Mega Drive. Bei schnellem Scrolling, vor allem beim Abschuss der Kugel, sinkt das Tempo auf 70 bis 95 %, manchmal mit einem leichten Riss im Bild.</li>
+<li>Steuerung: links und B für die Flipper, B zum Abschießen der Kugel.</li>
+<li>Ton gibt es noch nicht: Daran arbeite ich gerade.</li>
+<li>Die Bonustische, das Spiel zu zweit und das Ende sind noch nicht getestet. Einige Logos am Anfang fehlen, und das Laden dauert länger als auf dem Mega Drive.</li>
+<li>Die Portierung lief bisher nur in MAME.</li>
+</ul>
+<h3>Geplant</h3>
+<ul>
+<li>Musik, Soundeffekte und Stimmen</li>
+<li>Die Bonustische</li>
+<li>Schnelles Scrolling in vollem Tempo</li>
+<li>Das vollständige Intro und Credits für MVS-Automaten</li>
+<li>Tests auf echter Hardware und auf dem MiSTer</li>
+</ul>
+<h3>Hinweise</h3>
+<ul>
+<li>Die Screenshots stammen aus MAME von der Neo-Geo-Version vom 23. Dezember, zum Teil aus automatischen Partien.</li>
+<li>Vorerst kein Download.</li>
+<li>Fan-Projekt, ohne Verbindung zu den Rechteinhabern und nicht von ihnen genehmigt. <em>Devil Crash MD</em> © Technosoft / Naxat.</li>
+<li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
+</ul>

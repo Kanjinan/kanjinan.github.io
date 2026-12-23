@@ -1,0 +1,61 @@
+---
+layout: jeu
+titre: "Devil Crash Neo"
+title: "Devil Crash Neo"
+plateforme: "ネオジオ"
+genre: "ピンボール"
+statut: 開発中
+commentaires: true
+ordre: 1
+resume: "デビルクラッシュMD（テクノソフト、1991年）をメガドライブからネオジオへ移植するファンプロジェクト。メインの台はもう遊べます。音はまだありません。"
+cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
+tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
+captures:
+  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+---
+<p><strong>Devil Crash Neo：メガドライブのピンボールをネオジオへ（ファンプロジェクト、開発中）</strong></p>
+<p>新しい移植作品は『<em>デビルクラッシュMD</em>』（テクノソフト、1991年）です。1990年にナグザットから発売された、悪魔的な世界観のピンボールのメガドライブ版です。何段にも分かれた大きな台、ドクロやガイコツ、そして落としてはいけないボールが待っています。</p>
+<!--marche--><h3>仕組み</h3>
+<p>メガドライブとネオジオのメインCPUは、どちらも68000です。そこで元のプログラムを残し、画面表示、コントローラー、サウンドの部分だけを書き直します。</p>
+<ul>
+<li><strong>プログラム</strong>：まず全体を逆アセンブルし、元と1バイトも違わないメガドライブのROMを組み立て直せることを確認しました。これを土台にネオジオへ対応させています。</li>
+<li><strong>タイル</strong>：メガドライブのタイルは8×8ピクセル、ネオジオのスプライトは16×16のブロックでできています。タイルを2倍の大きさで保存し、本体の機能で半分に縮小しています。</li>
+<li><strong>背景</strong>：ネオジオには背景面がありません。メガドライブの背景面を、スプライトの列として描き直しています。</li>
+<li><strong>スコア表示</strong>：ネオジオの文字用の面に表示しているので、スプライトを1つも使いません。</li>
+<li><strong>画面サイズ</strong>：どちらの本体も320×224ピクセルなので、画面全体がそのまま収まります。</li>
+<li><strong>検証</strong>：メガドライブの表示の決まりに従って組み立てた画像と、移植版の画像をスクリプトで比較しています。</li>
+</ul>
+<!--/marche--><h3>現在の状況</h3>
+<ul>
+<li>2026年12月23日に開始。</li>
+<li><strong>メインの台を上から下まで遊べます</strong>。背景、ボール、フリッパー、発射装置、敵キャラクター、スコア、スクロールが動いています。</li>
+<li>タイトル画面と、プレイ人数の選択画面も表示されます。</li>
+<li>台がスクロールしていないときは、メガドライブと同じ速度で動きます。特にボールの発射時など、速いスクロール中は70～95％に落ち、画面が少しずれて見えることがあります。</li>
+<li>操作：左とBでフリッパー、Bでボールを発射。</li>
+<li>音はまだありません。現在作業中です。</li>
+<li>ボーナス台、2人プレイ、エンディングはまだ確認していません。最初のロゴの一部が表示されず、読み込みはメガドライブより長くかかります。</li>
+<li>動作確認はMAMEのみです。</li>
+</ul>
+<h3>今後の予定</h3>
+<ul>
+<li>音楽、効果音、音声</li>
+<li>ボーナス台</li>
+<li>速いスクロールでも元の速度を保つこと</li>
+<li>オープニングの完成と、MVS筐体向けのクレジット対応</li>
+<li>実機とMiSTerでのテスト</li>
+</ul>
+<h3>備考</h3>
+<ul>
+<li>スクリーンショットは、12月23日のネオジオ版をMAMEで撮影したもので、一部は自動プレイ中の画面です。</li>
+<li>現時点でダウンロードはありません。</li>
+<li>権利者とは無関係の、非公認のファンプロジェクトです。『<em>デビルクラッシュMD</em>』© テクノソフト／ナグザット。</li>
+<li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
+</ul>

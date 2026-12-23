@@ -7,21 +7,24 @@ genre: "シューティング"
 statut: 開発中
 commentaires: true
 ordre: 1
-resume: "バーニングフォース（ナムコ、1989年）のネオジオ向けファン移植。元のプログラムがすでに2つのゾーンで動いています。音はまだありません。"
-cover: /images/jeux/burning-force-neo-geo/cover-1223b.png
+resume: "バーニングフォース（ナムコ、1989年）のネオジオ向けファン移植。全21ゾーン、ボス、エンディング、音楽、タイトル画面が入りました。"
+cover: /images/jeux/burning-force-neo-geo/cover-1223c.png
 tags: ["Namco", "System 2", "neogeo", "Pseudo-3D", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/burning-force-neo-geo/portage-1223b-1.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-2.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-3.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-4.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-5.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-6.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-7.png
-  - /images/jeux/burning-force-neo-geo/portage-1223b-8.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-1.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-2.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-3.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-4.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-5.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-6.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-7.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-8.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-9.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-10.png
+  - /images/jeux/burning-force-neo-geo/portage-1223c-11.png
 ---
 <p><strong>Burning Force Neo：ナムコの3Dシューティングをネオジオへ（ファンプロジェクト、開発中）</strong></p>
-<p>新しい移植作品は『<em>バーニングフォース</em>』（ナムコ、1989年）です。ひろみがエアバイクで水面すれすれを飛ぶ、後方視点のシューティングです。ゲームの元のプログラムが、全21ゾーンのうち2つでネオジオ上で動くようになりました。</p>
+<p>新しい移植作品は『<em>バーニングフォース</em>』（ナムコ、1989年）です。ひろみがエアバイクで水面すれすれを飛ぶ、後方視点のシューティングです。ゲームの元のプログラムが、タイトル画面からエンディングまでネオジオ上で動きます。</p>
 <!--marche--><h3>仕組み</h3>
 <p>このゲームは、68000を2つ搭載したナムコのSYSTEM II基板で動作します。ネオジオのCPUは1つだけですが、同じ系列です。そこで、元のプログラムを残し、画面表示とサウンドの部分を書き直す方針です。</p>
 <ul>
@@ -31,30 +34,30 @@ captures:
 <li><strong>拡大縮小</strong>：ネオジオはスプライトを縮小できますが、拡大はできません。そのため大きな絵を3サイズ用意し、本体の機能で縮小しています。</li>
 <li><strong>コックピット</strong>：ネオジオの文字用の面に表示しているので、スプライトを1つも使いません。</li>
 <li><strong>画面サイズ</strong>：アーケード版の画面（288×224）は、左右に細い黒帯を付けて、全体がネオジオに収まります。</li>
+<li><strong>大型ボス</strong>：アーケード版は拡大縮小と回転ができる面で表示しますが、ネオジオにはその機能がありません。そこでスプライトに分割し、回転するボスは64方向の絵をあらかじめ用意しています。</li>
+<li><strong>サウンド</strong>：音楽と効果音はアーケード版のもので、ネオジオの音源チップでADPCMとして再生しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
 <li>2026年12月23日に開始。</li>
-<li><strong>元のプログラムがネオジオで動いています</strong>。対応しているのは、最初のゾーンと、測定で最も負荷が高かった17番目のゾーンです。敵、ショット、当たり判定、スコアは本物のゲームのものです。</li>
-<li>同じ操作を入力すると、アーケード版とまったく同じ動きをします。ゲームの内部状態は、最初のゾーンで3,000フレーム、17番目のゾーンで9,000フレームにわたって一致しました。</li>
-<li>最初のゾーン：自動プレイ30,000フレームで処理落ちはありませんでした。</li>
-<li>17番目のゾーン：ゲームの速度は保たれますが、約4％のフレームが表示されず、最も混み合う場面では最大で3フレームに1フレームが抜けます。</li>
-<li>ゾーンごとに別々のテスト版で、タイトル画面はなく、すぐにゲームが始まります。</li>
-<li>音はありません。ミサイルのゲージと、コックピットの一部のアニメーションも未対応です。</li>
-<li>動作確認はMAMEのみです。</li>
+<li><strong>全21ゾーンが、宇宙での最終決戦とエンディングまで続けて進みます</strong>。背景とボスも入っています。</li>
+<li>タイトル画面、デモ、ランキング、ネームエントリー、コンティニュー時のゾーン選択が入っています。</li>
+<li>音楽と効果音も入っています。</li>
+<li>2人プレイはアーケード版と同じ交代制で、それぞれのコントローラーを使います。</li>
+<li>動いているのは今も元のプログラムです。アーケード版で記録したプレイを再生すると、ゲームの内部状態が一致します。</li>
+<li>操作：AまたはCでショット、Bでバイクのジャンプとミサイル。STARTでクレジットが入り、ゲームが始まります。</li>
+<li>ブラウン管テレビ向けに、スコアとコックピットの枠を画面の端から離しました。</li>
+<li>現在の制限：音楽はモノラルで、効果音は8音ではなく6音までです。最も混み合う場面ではフレームが抜けます。コックピットの一部のランプと色のアニメーションは未対応です。ハイスコアは電源を切ると消えます。</li>
+<li>動作確認はMAMEで行っています。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>複数のゾーンを1つのバージョンにまとめ、元の順番どおりにつなげる</li>
-<li>残りのゾーンとその背景</li>
-<li>ゲームの起動処理とタイトル画面</li>
-<li>大型ボス（アーケード版は拡大縮小と回転ができる面で表示しますが、ネオジオにはその機能がありません）</li>
-<li>音楽と効果音</li>
+<li>コックピットの残りのランプと色のアニメーション</li>
 <li>実機とMiSTerでのテスト</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットは、12月23日のネオジオ版をMAMEで撮影したもので、プレイできる2つのゾーンの画面です。</li>
+<li>スクリーンショットは、12月23日夜のネオジオ版をMAMEで撮影したもので、自動プレイ中の画面です。</li>
 <li>現時点でダウンロードはありません。</li>
 <li>バンダイナムコとは無関係の、非公認のファンプロジェクトです。『<em>バーニングフォース</em>』© バンダイナムコ。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>

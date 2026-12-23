@@ -1,0 +1,61 @@
+---
+layout: jeu
+titre: "Devil Crash Neo"
+title: "Devil Crash Neo"
+plateforme: "Neo Geo"
+genre: "Flipper"
+statut: En développement
+commentaires: true
+ordre: 1
+resume: "Portage de fan de Devil Crash MD (Technosoft, 1991), de la Mega Drive à la Neo Geo. La table principale se joue déjà, sans le son pour l'instant."
+cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
+tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
+captures:
+  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+---
+<p><strong>Devil Crash Neo : le flipper de la Mega Drive sur Neo Geo (projet de fan, en développement)</strong></p>
+<p>Un nouveau portage : <em>Devil Crash MD</em> (Technosoft, 1991), la version Mega Drive du flipper infernal sorti en 1990 chez Naxat. Une grande table sur plusieurs étages, des crânes, des squelettes, et une bille à garder en jeu.</p>
+<!--marche--><h3>Comment ça marche</h3>
+<p>La Mega Drive et la Neo Geo ont le même processeur principal, un 68000. Le programme d'origine est donc gardé : seuls l'affichage, les manettes et le son sont à réécrire.</p>
+<ul>
+<li><strong>Le programme</strong> : il a d'abord été entièrement désassemblé, puis réassemblé en une ROM Mega Drive identique à l'octet près. C'est cette base qui est adaptée à la Neo Geo.</li>
+<li><strong>Les tuiles</strong> : celles de la Mega Drive font 8 × 8 pixels, les sprites de la Neo Geo sont faits de blocs de 16 × 16. Les tuiles sont stockées en double taille, puis réduites de moitié par la console.</li>
+<li><strong>Le décor</strong> : la Neo Geo n'a pas de plans de décor. Ceux de la Mega Drive sont redessinés en colonnes de sprites.</li>
+<li><strong>Le panneau des scores</strong> : il est affiché dans le plan de texte de la Neo Geo et ne coûte aucun sprite.</li>
+<li><strong>L'écran</strong> : les deux consoles affichent 320 × 224 pixels, l'image tient donc en entier.</li>
+<li><strong>La vérification</strong> : un script recompose chaque image selon les règles de la Mega Drive et la compare à celle du portage.</li>
+</ul>
+<!--/marche--><h3>État actuel</h3>
+<ul>
+<li>Projet démarré le 23 décembre 2026.</li>
+<li><strong>La table principale se joue sur toute sa hauteur</strong> : décor, bille, flippers, lanceur, créatures, score et défilement.</li>
+<li>L'écran titre et le choix du nombre de joueurs s'affichent.</li>
+<li>Le jeu tourne à la vitesse de la Mega Drive quand la table ne défile pas. Pendant les défilements rapides, surtout au lancement de la bille, il descend entre 70 et 95 %, avec parfois une petite déchirure de l'image.</li>
+<li>Commandes : gauche et B pour les flippers, B pour lancer la bille.</li>
+<li>Il n'y a pas encore de son : j'y travaille en ce moment.</li>
+<li>Les tables bonus, la partie à deux et la fin ne sont pas encore testées. Des logos du début manquent, et les chargements sont plus longs que sur Mega Drive.</li>
+<li>Le portage n'a tourné que dans MAME.</li>
+</ul>
+<h3>Prévu</h3>
+<ul>
+<li>Les musiques, les bruitages et les voix</li>
+<li>Les tables bonus</li>
+<li>Des défilements rapides à pleine vitesse</li>
+<li>L'introduction complète et les crédits pour la borne MVS</li>
+<li>Des tests sur le vrai matériel et sur MiSTer</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Les captures sont prises dans MAME sur la version Neo Geo du 23 décembre, en partie pendant des parties automatiques.</li>
+<li>Pas de téléchargement pour l'instant.</li>
+<li>Projet de fan, sans lien avec les ayants droit ni approuvé par eux. <em>Devil Crash MD</em> © Technosoft / Naxat.</li>
+<li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
+</ul>

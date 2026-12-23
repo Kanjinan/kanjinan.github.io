@@ -1,0 +1,61 @@
+---
+layout: jeu
+titre: "Devil Crash Neo"
+title: "Devil Crash Neo"
+plateforme: "Neo Geo"
+genre: "Pinball"
+statut: In development
+commentaires: true
+ordre: 1
+resume: "Fan port of Devil Crash MD (Technosoft, 1991) from the Mega Drive to the Neo Geo. The main table is already playable, without sound for now."
+cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
+tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
+captures:
+  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+---
+<p><strong>Devil Crash Neo: the Mega Drive pinball game on the Neo Geo (fan project, in development)</strong></p>
+<p>A new port: <em>Devil Crash MD</em> (Technosoft, 1991), the Mega Drive version of the infernal pinball game released by Naxat in 1990 and also known as <em>Devil's Crush</em>. One big table spread over several levels, skulls, skeletons, and a ball to keep in play.</p>
+<!--marche--><h3>How it works</h3>
+<p>The Mega Drive and the Neo Geo share the same main processor, a 68000. The original program is therefore kept: only the graphics, controller and sound code has to be rewritten.</p>
+<ul>
+<li><strong>The program</strong>: it was first fully disassembled, then reassembled into a Mega Drive ROM identical to the original, byte for byte. That is the base being adapted to the Neo Geo.</li>
+<li><strong>Tiles</strong>: Mega Drive tiles are 8 × 8 pixels, while Neo Geo sprites are made of 16 × 16 blocks. The tiles are stored at double size, then shrunk by half by the console.</li>
+<li><strong>Background</strong>: the Neo Geo has no background layers. Those of the Mega Drive are redrawn as columns of sprites.</li>
+<li><strong>The score panel</strong>: it is drawn on the Neo Geo's text layer and does not use a single sprite.</li>
+<li><strong>Screen</strong>: both consoles display 320 × 224 pixels, so the whole picture fits.</li>
+<li><strong>Checking</strong>: a script rebuilds each picture following the Mega Drive's rules and compares it with the port's.</li>
+</ul>
+<!--/marche--><h3>Current status</h3>
+<ul>
+<li>Project started on 23 December 2026.</li>
+<li><strong>The main table is playable from top to bottom</strong>: background, ball, flippers, plunger, creatures, score and scrolling.</li>
+<li>The title screen and the player count menu are displayed.</li>
+<li>The game runs at Mega Drive speed when the table is not scrolling. During fast scrolling, especially when the ball is launched, it drops to between 70 and 95%, sometimes with slight tearing.</li>
+<li>Controls: left and B for the flippers, B to launch the ball.</li>
+<li>There is no sound yet: I am working on it right now.</li>
+<li>The bonus tables, two-player games and the ending have not been tested yet. Some of the opening logos are missing, and loading takes longer than on the Mega Drive.</li>
+<li>The port has only been run in MAME.</li>
+</ul>
+<h3>Planned</h3>
+<ul>
+<li>Music, sound effects and voices</li>
+<li>The bonus tables</li>
+<li>Fast scrolling at full speed</li>
+<li>The complete intro, and credits for MVS arcade cabinets</li>
+<li>Tests on real hardware and on MiSTer</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Screenshots are taken in MAME from the Neo Geo version of 23 December, some of them during automatic games.</li>
+<li>No download for now.</li>
+<li>Fan project, not affiliated with or endorsed by the rights holders. <em>Devil Crash MD</em> © Technosoft / Naxat.</li>
+<li>A question or a remark? Tell me in the comments.</li>
+</ul>
