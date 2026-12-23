@@ -1,5 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
+burning-force-neo-geo:
+  - v: "1.0"
+    date: "2026-12-23"
+    fr: "Première version : les 21 zones, les boss, la fin, les musiques et les bruitages, le jeu à deux chacun son tour."
+    en: "First release: all 21 zones, the bosses, the ending, music and sound effects, and two-player games taking turns."
+    de: "Erste Version: alle 21 Zonen, die Bosse, das Ende, Musik und Soundeffekte sowie das Spiel zu zweit, abwechselnd."
+    es: "Primera versión: las 21 zonas, los jefes, el final, la música y los efectos de sonido, y el juego a dos por turnos."
+    ja: "最初の公開版：全21ゾーン、ボス、エンディング、音楽と効果音、交代制の2人プレイ。"
 daimakaimura-neo-geo:
   - v: "1.6"
     date: "2026-12-22"
