@@ -7,19 +7,24 @@ genre: "Flipper"
 statut: In Entwicklung
 commentaires: true
 ordre: 1
-resume: "Fan-Portierung von Devil Crash MD (Technosoft, 1991) vom Mega Drive auf das Neo Geo. Der Haupttisch ist schon spielbar, vorerst ohne Ton."
+resume: "Fan-Portierung von Devil Crash MD (Technosoft, 1991) vom Mega Drive auf das Neo Geo. Alle Tische sind enthalten, mit Ton und Abspann."
 cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
 tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
 captures:
-  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-1.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-9.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-10.png
 ---
 <p><strong>Devil Crash Neo: das Flipperspiel des Mega Drive auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
 <p>Eine neue Portierung: <em>Devil Crash MD</em> (Technosoft, 1991), die Mega-Drive-Fassung des höllischen Flippers, der 1990 bei Naxat erschien. Ein großer Tisch über mehrere Ebenen, Schädel, Skelette und eine Kugel, die im Spiel bleiben muss.</p>
@@ -31,30 +36,29 @@ captures:
 <li><strong>Der Hintergrund</strong>: Das Neo Geo hat keine Hintergrundebenen. Die des Mega Drive werden als Spalten von Sprites neu gezeichnet.</li>
 <li><strong>Die Punkteanzeige</strong>: Sie liegt auf der Textebene des Neo Geo und kostet kein einziges Sprite.</li>
 <li><strong>Bildschirm</strong>: Beide Konsolen zeigen 320 × 224 Pixel, das Bild passt also vollständig.</li>
+<li><strong>Der Ton</strong>: Die Soundchips der beiden Konsolen sind zu verschieden, um die Musik Note für Note nachzuspielen. Jeder Klang wird mit dem originalen Soundtreiber aufgenommen und vom Neo Geo als ADPCM abgespielt.</li>
 <li><strong>Kontrolle</strong>: Ein Skript setzt jedes Bild nach den Regeln des Mega Drive zusammen und vergleicht es mit dem der Portierung.</li>
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
 <li>Projektstart am 23. Dezember 2026.</li>
-<li><strong>Der Haupttisch ist in ganzer Höhe spielbar</strong>: Hintergrund, Kugel, Flipper, Abschuss, Kreaturen, Punktestand und Scrolling.</li>
-<li>Das Titelbild und die Auswahl der Spielerzahl werden angezeigt.</li>
-<li>Solange der Tisch nicht scrollt, läuft das Spiel so schnell wie auf dem Mega Drive. Bei schnellem Scrolling, vor allem beim Abschuss der Kugel, sinkt das Tempo auf 70 bis 95 %, manchmal mit einem leichten Riss im Bild.</li>
+<li><strong>Alle Tische sind enthalten</strong>: der Haupttisch in ganzer Höhe, die sechs Bonustische und der letzte Tisch.</li>
+<li>Musik, Soundeffekte, Stimmen, Überblendungen und Pause funktionieren. Die Musik ist mono und läuft, anders als im Original, während der Stimmen weiter.</li>
+<li>Das Logo am Anfang, das Titelbild, die Demo und die vollständige Schlusssequenz sind vorhanden.</li>
+<li>Bei schnellem Scrolling, vor allem beim Abschuss der Kugel, wird das Spiel langsamer: 70 bis 95 % des Mega-Drive-Tempos. Risse im Bild treten dabei fast nicht mehr auf.</li>
 <li>Steuerung: links und B für die Flipper, B zum Abschießen der Kugel.</li>
-<li>Ton gibt es noch nicht: Daran arbeite ich gerade.</li>
-<li>Die Bonustische, das Spiel zu zweit und das Ende sind noch nicht getestet. Einige Logos am Anfang fehlen, und das Laden dauert länger als auf dem Mega Drive.</li>
-<li>Die Portierung lief bisher nur in MAME.</li>
+<li>Das Spiel zu zweit ist noch nicht getestet, und das Laden dauert länger als auf dem Mega Drive.</li>
+<li>Getestet wird vor allem in MAME. Ich spiele auch auf dem MiSTer, wo ich noch Darstellungsfehlern nachgehe.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Musik, Soundeffekte und Stimmen</li>
-<li>Die Bonustische</li>
 <li>Schnelles Scrolling in vollem Tempo</li>
-<li>Das vollständige Intro und Credits für MVS-Automaten</li>
-<li>Tests auf echter Hardware und auf dem MiSTer</li>
+<li>Credits für MVS-Automaten</li>
+<li>Tests auf einer echten Konsole</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots stammen aus MAME von der Neo-Geo-Version vom 23. Dezember, zum Teil aus automatischen Partien.</li>
+<li>Die Screenshots stammen aus MAME von den Neo-Geo-Versionen vom 23. Dezember, großenteils aus automatischen Tests.</li>
 <li>Vorerst kein Download.</li>
 <li>Fan-Projekt, ohne Verbindung zu den Rechteinhabern und nicht von ihnen genehmigt. <em>Devil Crash MD</em> © Technosoft / Naxat.</li>
 <li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>

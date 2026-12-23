@@ -7,19 +7,24 @@ genre: "ピンボール"
 statut: 開発中
 commentaires: true
 ordre: 1
-resume: "デビルクラッシュMD（テクノソフト、1991年）をメガドライブからネオジオへ移植するファンプロジェクト。メインの台はもう遊べます。音はまだありません。"
+resume: "デビルクラッシュMD（テクノソフト、1991年）をメガドライブからネオジオへ移植するファンプロジェクト。すべての台、サウンド、エンディングが入りました。"
 cover: /images/jeux/devil-crash-neo-geo/cover-1223.png
 tags: ["Technosoft", "Mega Drive", "neogeo", "Pinball", "Pixel Art"]
 captures:
-  - /images/jeux/devil-crash-neo-geo/portage-1223-1.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-2.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-1.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-4.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-5.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-6.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-7.png
   - /images/jeux/devil-crash-neo-geo/portage-1223-8.png
-  - /images/jeux/devil-crash-neo-geo/portage-1223-9.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-2.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-3.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-4.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-5.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-6.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-7.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-8.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-9.png
+  - /images/jeux/devil-crash-neo-geo/portage-1223b-10.png
 ---
 <p><strong>Devil Crash Neo：メガドライブのピンボールをネオジオへ（ファンプロジェクト、開発中）</strong></p>
 <p>新しい移植作品は『<em>デビルクラッシュMD</em>』（テクノソフト、1991年）です。1990年にナグザットから発売された、悪魔的な世界観のピンボールのメガドライブ版です。何段にも分かれた大きな台、ドクロやガイコツ、そして落としてはいけないボールが待っています。</p>
@@ -31,30 +36,29 @@ captures:
 <li><strong>背景</strong>：ネオジオには背景面がありません。メガドライブの背景面を、スプライトの列として描き直しています。</li>
 <li><strong>スコア表示</strong>：ネオジオの文字用の面に表示しているので、スプライトを1つも使いません。</li>
 <li><strong>画面サイズ</strong>：どちらの本体も320×224ピクセルなので、画面全体がそのまま収まります。</li>
+<li><strong>サウンド</strong>：2つの本体は音源が大きく違うため、曲を1音ずつ再現することはできません。元のサウンドドライバーで鳴らした音をすべて録音し、ネオジオのADPCMで再生しています。</li>
 <li><strong>検証</strong>：メガドライブの表示の決まりに従って組み立てた画像と、移植版の画像をスクリプトで比較しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
 <li>2026年12月23日に開始。</li>
-<li><strong>メインの台を上から下まで遊べます</strong>。背景、ボール、フリッパー、発射装置、敵キャラクター、スコア、スクロールが動いています。</li>
-<li>タイトル画面と、プレイ人数の選択画面も表示されます。</li>
-<li>台がスクロールしていないときは、メガドライブと同じ速度で動きます。特にボールの発射時など、速いスクロール中は70～95％に落ち、画面が少しずれて見えることがあります。</li>
+<li><strong>すべての台が入りました</strong>。メインの台の上から下まで、6つのボーナス台、そして最終台です。</li>
+<li>音楽、効果音、音声、フェード、ポーズが動作します。音楽はモノラルで、元のゲームと違い、音声の再生中も鳴り続けます。</li>
+<li>最初のロゴ、タイトル画面、デモ、エンディング全体が入っています。</li>
+<li>特にボールの発射時など、速いスクロール中は速度がメガドライブの70～95％に落ちます。画面がずれて見えることはほぼなくなりました。</li>
 <li>操作：左とBでフリッパー、Bでボールを発射。</li>
-<li>音はまだありません。現在作業中です。</li>
-<li>ボーナス台、2人プレイ、エンディングはまだ確認していません。最初のロゴの一部が表示されず、読み込みはメガドライブより長くかかります。</li>
-<li>動作確認はMAMEのみです。</li>
+<li>2人プレイはまだ確認していません。読み込みはメガドライブより長くかかります。</li>
+<li>テストは主にMAMEで行っています。MiSTerでも遊んでいて、表示の不具合を引き続き調べています。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>音楽、効果音、音声</li>
-<li>ボーナス台</li>
 <li>速いスクロールでも元の速度を保つこと</li>
-<li>オープニングの完成と、MVS筐体向けのクレジット対応</li>
-<li>実機とMiSTerでのテスト</li>
+<li>MVS筐体向けのクレジット対応</li>
+<li>実機でのテスト</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットは、12月23日のネオジオ版をMAMEで撮影したもので、一部は自動プレイ中の画面です。</li>
+<li>スクリーンショットは、12月23日のネオジオ版をMAMEで撮影したもので、多くは自動テスト中の画面です。</li>
 <li>現時点でダウンロードはありません。</li>
 <li>権利者とは無関係の、非公認のファンプロジェクトです。『<em>デビルクラッシュMD</em>』© テクノソフト／ナグザット。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
