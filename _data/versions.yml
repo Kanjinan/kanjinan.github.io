@@ -1,5 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
+devil-crash-neo-geo:
+  - v: "1.0"
+    date: "2026-12-24"
+    fr: "Première version : la table principale, les six tables bonus, la table finale et la fin, avec les musiques, les bruitages, les voix et les crédits MVS."
+    en: "First release: the main table, the six bonus tables, the final table and the ending, with music, sound effects, voices and MVS credits."
+    de: "Erste Version: der Haupttisch, die sechs Bonustische, der letzte Tisch und das Ende, mit Musik, Soundeffekten, Stimmen und MVS-Credits."
+    es: "Primera versión: la mesa principal, las seis mesas de bonus, la mesa final y el final, con música, efectos de sonido, voces y créditos MVS."
+    ja: "最初の公開版：メインの台、6つのボーナス台、最終台、エンディング。音楽、効果音、音声、MVSのクレジットに対応。"
 burning-force-neo-geo:
   - v: "1.0"
     date: "2026-12-23"
