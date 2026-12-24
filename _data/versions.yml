@@ -1,5 +1,13 @@
 # Historique des versions de chaque portage (fiche : _includes/versions.html), la plus récente en premier.
 # date au format AAAA-MM-JJ (vide si inconnue) ; un texte court par langue.
+dragon-breed-neo-geo:
+  - v: "1.0"
+    date: "2026-12-24"
+    fr: "Première version : les six stages sur deux tours, les boss, la fin, les musiques et les bruitages, le jeu à deux chacun son tour, la pause, les options et les records sauvegardés sur MVS."
+    en: "First release: all six stages over two loops, the bosses, the ending, music and sound effects, two-player games taking turns, pause, options and high scores saved on MVS."
+    de: "Erste Version: alle sechs Stages in zwei Durchgängen, die Bosse, das Ende, Musik und Soundeffekte, das Spiel zu zweit abwechselnd, Pause, Optionen und auf dem MVS gespeicherte Rekorde."
+    es: "Primera versión: las seis fases en dos vueltas, los jefes, el final, la música y los efectos de sonido, el juego a dos por turnos, la pausa, las opciones y los récords guardados en MVS."
+    ja: "最初の公開版：全6ステージの2周、ボス、エンディング、音楽と効果音、交代制の2人プレイ、ポーズ、オプション、MVSでのハイスコア保存。"
 devil-crash-neo-geo:
   - v: "1.0"
     date: "2026-12-24"

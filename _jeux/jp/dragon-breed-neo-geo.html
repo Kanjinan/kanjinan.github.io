@@ -4,14 +4,16 @@ titre: "Dragon Breed Neo"
 title: "Dragon Breed Neo"
 plateforme: "ネオジオ"
 genre: "シューティング"
-statut: 開発中
+statut: 公開中（バージョン1.0）
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/dragon-breed-neo-geo
 commentaires: true
 ordre: 2
 resume: "ドラゴンブリード（アイレム、1989年）のネオジオ向けファン移植。全6ステージ、ボス、音楽、エンディングまで、ゲーム全体が動いています。"
 cover: /images/jeux/dragon-breed-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/dragon-breed-neo-geo/portage-1222c-1.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-1.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-2.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-3.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-4.png
@@ -22,9 +24,13 @@ captures:
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-9.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-10.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-11.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-4.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-5.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-3.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-2.png
 ---
-<p><strong>Dragon Breed Neo：アイレムのドラゴンをネオジオへ（ファンプロジェクト、開発中）</strong></p>
-<p>新しい移植作品は『<em>ドラゴンブリード</em>』（アイレム、1989年）です。ドラゴンに乗って戦う横スクロールシューティングで、自機の動きに合わせてしなる長い胴体が武器にも盾にもなり、主人公はドラゴンから降りて戦うこともできます。</p>
+<p><strong>Dragon Breed Neo：アイレムのドラゴンをネオジオへ（ファンプロジェクト）</strong></p>
+<p>『<em>ドラゴンブリード</em>』（アイレム、1989年）のファン移植です。ドラゴンに乗って戦う横スクロールシューティングで、自機の動きに合わせてしなる長い胴体が武器にも盾にもなり、主人公はドラゴンから降りて戦うこともできます。</p>
 <!--marche--><h3>仕組み</h3>
 <p>このゲームはアイレムのM81基板で動作し、CPUはNEC V30（8086系）です。<a href="{{ '/jp/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>と同じく、元のプログラムを書き直すのではなく、ネオジオの68000向けに1命令ずつ自動変換しています。</p>
 <ul>
@@ -36,25 +42,25 @@ captures:
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
-<li>2026年12月22日に開始。</li>
+<li>2026年12月24日にバージョン1.0を公開しました。NeoSD、Darksoft、BackBit、MAMEに対応しています。</li>
 <li><strong>ゲーム全体がネオジオで動いています</strong>。全6ステージとボス、2周目、エンディングの物語、ネーム入力、ランキングまで入っています。</li>
 <li>背景、スプライト、色、HUD、音楽、効果音がそろっています。</li>
 <li>動作はアーケード版に沿っています。比較用のプレイでは、影響のないわずかな値を除いて、両機のゲームメモリが一致しています。</li>
 <li>2人プレイも、アーケード版と同じ交代制で動きます。</li>
-<li>操作：ジョイスティック、AとBがアーケード版の2つのボタン、SELECT（またはコイン）でクレジット、STARTでゲーム開始。</li>
-<li>現在の制限：元の画面の端が切れています。また、STAGE CLEAREDなど一部の文字が、ドラゴンの後ろではなく手前に表示されます。動作確認はMAMEのみです。</li>
+<li>操作：ジョイスティック、AとBがアーケード版の2つのボタン、SELECT（またはコイン）でクレジット、STARTでゲーム開始、プレイ中はポーズ。</li>
+<li><strong>オプション</strong>：クレジットがない状態のタイトル画面でDボタンを押すと、設定画面（残機、難易度、開始ステージ、コンティニュー、デモの音、フリープレイ）が開きます。MVSでは、同じ設定が筐体のメニューにもあります。</li>
+<li><strong>ハイスコア</strong>：MVSでは保存されます。AESでは電源を切ると消えます。</li>
+<li>ブラウン管テレビ向けにHUDを画面の端から離しました。また、アーケード版より狭い画面から自機がはみ出さなくなりました。</li>
+<li>現在の制限：元の画面の端が切れています。動作確認はMAMEのみで、AESモードもMAME上で模擬的に確認しただけです。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>ネオジオの狭い画面に合わせた移動範囲の調整</li>
-<li>ゲーム設定（オプション、ソフトDIP）と記録の保存</li>
-<li>タイトル画面とエンディングの仕上げ</li>
 <li>実機とMiSTerでのテスト</li>
+<li>AESでのハイスコアの保存</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットは移植版（12月22日夜の開発版）をMAMEで撮影したものです。一部はゲーム内のデモ、残りは無敵状態でタイマーを止めた自動テストプレイ中の画面です。</li>
-<li>現時点でダウンロードはありません。</li>
+<li>スクリーンショットは移植版（12月22日と24日の版）をMAMEで撮影したものです。一部はゲーム内のデモ、残りは無敵状態でタイマーを止めた自動テストプレイ中の画面です。</li>
 <li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>ドラゴンブリード</em>』© アイレム。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
 </ul>

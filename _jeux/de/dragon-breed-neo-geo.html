@@ -4,14 +4,16 @@ titre: "Dragon Breed Neo"
 title: "Dragon Breed Neo"
 plateforme: "Neo Geo"
 genre: "Shoot 'em up"
-statut: In Entwicklung
+statut: Verfügbar (Version 1.0)
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/dragon-breed-neo-geo
 commentaires: true
 ordre: 2
 resume: "Fan-Portierung von Dragon Breed (Irem, 1989) für das Neo Geo. Das komplette Spiel läuft: alle sechs Stages, die Bosse, die Musik und das Ende."
 cover: /images/jeux/dragon-breed-neo-geo/cover-1222c.png
 tags: ["2D", "irem", "M81", "neogeo", "Pixel Art", "Shmup"]
 captures:
-  - /images/jeux/dragon-breed-neo-geo/portage-1222c-1.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-1.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-2.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-3.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-4.png
@@ -22,9 +24,13 @@ captures:
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-9.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-10.png
   - /images/jeux/dragon-breed-neo-geo/portage-1222c-11.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-4.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-5.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-3.png
+  - /images/jeux/dragon-breed-neo-geo/portage-1224-2.png
 ---
-<p><strong>Dragon Breed Neo: Irems Drache auf dem Neo Geo (Fan-Projekt, in Entwicklung)</strong></p>
-<p>Eine neue Portierung: <em>Dragon Breed</em> (Irem, 1989), ein horizontales Shoot 'em up, in dem man auf einem Drachen reitet. Sein langer Körper folgt jeder Bewegung und dient zugleich als Waffe und Schild; der Held kann auch absteigen und zu Fuß kämpfen.</p>
+<p><strong>Dragon Breed Neo: Irems Drache auf dem Neo Geo (Fan-Projekt)</strong></p>
+<p>Eine Fan-Portierung: <em>Dragon Breed</em> (Irem, 1989), ein horizontales Shoot 'em up, in dem man auf einem Drachen reitet. Sein langer Körper folgt jeder Bewegung und dient zugleich als Waffe und Schild; der Held kann auch absteigen und zu Fuß kämpfen.</p>
 <!--marche--><h3>So funktioniert es</h3>
 <p>Das Spiel läuft auf Irems M81-Platine mit einem NEC-V30-Prozessor (aus der 8086-Familie). Wie bei <a href="{{ '/de/spiele/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> wird das Originalprogramm nicht neu geschrieben, sondern automatisch, Befehl für Befehl, für den 68000 des Neo Geo übersetzt.</p>
 <ul>
@@ -36,25 +42,25 @@ captures:
 </ul>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
-<li>Projektstart am 22. Dezember 2026.</li>
+<li>Version 1.0 ist seit dem 24. Dezember 2026 für NeoSD, Darksoft, BackBit und MAME verfügbar.</li>
 <li><strong>Das komplette Spiel läuft auf dem Neo Geo</strong>: alle sechs Stages mit ihren Bossen, der zweite Durchgang, die Schlusserzählung, die Namenseingabe und die Rangliste.</li>
 <li>Hintergründe, Sprites, Farben, HUD, Musik und Soundeffekte sind vorhanden.</li>
 <li>Das Verhalten entspricht der Arcade-Fassung: In den Vergleichspartien ist der Speicher des Spiels auf beiden Maschinen gleich, bis auf einige Werte ohne Auswirkung.</li>
 <li>Der Zwei-Spieler-Modus funktioniert, abwechselnd wie am Automaten.</li>
-<li>Steuerung: Joystick, A und B für die beiden Tasten des Automaten, SELECT (oder eine Münze) für einen Credit, START zum Spielen.</li>
-<li>Aktuelle Einschränkungen: Die Ränder des Originalbilds sind abgeschnitten, und manche Texte wie STAGE CLEARED erscheinen vor dem Drachen statt dahinter. Die Portierung lief bisher nur in MAME.</li>
+<li>Steuerung: Joystick, A und B für die beiden Tasten des Automaten, SELECT (oder eine Münze) für einen Credit, START zum Spielen und danach für die Pause.</li>
+<li><strong>Optionen</strong>: Taste D auf dem Titelbild, ohne Credit, öffnet die Einstellungen (Leben, Schwierigkeit, Start-Stage, Continue, Demo-Ton, Free Play). Auf dem MVS stehen dieselben Einstellungen im Automatenmenü.</li>
+<li><strong>Rekorde</strong>: Auf dem MVS werden sie gespeichert. Auf dem AES gehen sie beim Ausschalten verloren.</li>
+<li>Das HUD hält für Röhrenfernseher Abstand zum Bildrand, und der Spieler kann das Bild, das schmaler ist als am Automaten, nicht mehr verlassen.</li>
+<li>Aktuelle Einschränkungen: Die Ränder des Originalbilds sind abgeschnitten. Die Portierung lief bisher nur in MAME; der AES-Modus ist dort nur simuliert.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Den Bewegungsbereich des Spielers an den schmaleren Bildschirm des Neo Geo anpassen</li>
-<li>Spieleinstellungen (Optionen, Soft-DIPs) und das Speichern der Rekorde</li>
-<li>Feinschliff an Titelbild und Schlusserzählung</li>
 <li>Tests auf echter Hardware und auf dem MiSTer</li>
+<li>Speichern der Rekorde auf dem AES</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots stammen aus MAME von der Portierung (Entwicklungsversion vom Abend des 22. Dezember). Einige zeigen die Demo des Spiels, die anderen automatische Testspiele, in denen der Spieler unverwundbar ist und die Uhr stillsteht.</li>
-<li>Vorerst kein Download.</li>
+<li>Die Screenshots stammen aus MAME von der Portierung (Versionen vom 22. und 24. Dezember). Einige zeigen die Demo des Spiels, die anderen automatische Testspiele, in denen der Spieler unverwundbar ist und die Uhr stillsteht.</li>
 <li>Fan-Projekt, ohne Verbindung zu Irem und nicht von Irem genehmigt. <em>Dragon Breed</em> © Irem.</li>
 <li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
 </ul>
