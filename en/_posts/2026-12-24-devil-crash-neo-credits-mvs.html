@@ -1,0 +1,30 @@
+---
+title: "Devil Crash Neo: MVS credits and loading times cut in half"
+layout: post
+date: 2026-12-24 16:45:00 +0000
+jeu: devil-crash-neo-geo
+ref: "devilcrashneo-2026-12-24-credits-mvs"
+---
+<p>My fan port of <em>Devil Crash MD</em> (Technosoft, 1991), from the Mega Drive to the Neo Geo, is moving fast. All the tables, the sound and the ending were already in; here is what changes on 24 December. Progress is tracked on the <a href="{{ '/en/games/devil-crash-neo-geo/' | relative_url }}">game page</a>.</p>
+<h3>New</h3>
+<ul>
+<li><strong>MVS credits</strong>: one coin gives one credit, which buys one game. The total is shown on the title screen. The service button and free play are supported, and nothing changes in AES mode.</li>
+<li><strong>Speed</strong>: launching the ball hardly slows the game down any more. In six test games, the port runs at 98% of Mega Drive speed on average, and at 95% at the top of the main table.</li>
+<li><strong>Title screen</strong>: the “MD” of the Mega Drive version has been removed from the logo.</li>
+</ul>
+<h3>Shorter loading times</h3>
+<p>Length in frames (60 frames = 1 second):</p>
+<ul>
+<li>Main table: 43, down from 94 (40 on the Mega Drive)</li>
+<li>Entering a bonus table: 53, down from 99 (43 on the Mega Drive)</li>
+<li>Leaving a bonus table: 47, down from 93 (25 on the Mega Drive)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Sprites disappeared when coming back from the PASSWORD screen.</li>
+<li>Some sprites and parts of the background were not redrawn.</li>
+<li>In my test, the background now appears cut on only 2 to 4 frames out of 1,600, down from 6 last night.</li>
+<li>The stray lines are indeed gone on MiSTer, with last night's version.</li>
+</ul>
+<h3>What's next</h3>
+<p>These measurements come from MAME. Still to do: try this new version on MiSTer, test two-player games and run the game on a real console. There is no download for now.</p>
