@@ -4,7 +4,9 @@ titre: "R-Type Leo Neo"
 title: "R-Type Leo Neo"
 plateforme: "Neo Geo"
 genre: "Shoot'em up"
-statut: En développement
+statut: Disponible (version 1.0)
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/r-type-leo-neo-geo
 commentaires: true
 ordre: 1
 resume: "Portage de fan de R-Type Leo (Irem, 1992) sur Neo Geo. Le jeu est là de l'écran titre à la fin, seul ou à deux en même temps."
@@ -15,46 +17,51 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-9.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
-<p><strong>R-Type Leo Neo : le R-Type d'Irem de 1992 sur Neo Geo (projet de fan, en développement)</strong></p>
-<p>Un nouveau portage : <em>R-Type Leo</em> (Irem, 1992), un shoot'em up horizontal jouable à deux en même temps, où le vaisseau est accompagné de deux satellites, les Psy Bits, à la place de la Force des autres R-Type.</p>
+<p><strong>R-Type Leo Neo : le R-Type d'Irem de 1992 sur Neo Geo (projet de fan)</strong></p>
+<p>Un portage de fan : <em>R-Type Leo</em> (Irem, 1992), un shoot'em up horizontal jouable à deux en même temps, où le vaisseau est accompagné de deux satellites, les Psy Bits, à la place de la Force des autres R-Type.</p>
 <!--marche--><h3>Comment ça marche</h3>
 <p>Le jeu tourne sur la carte M92 d'Irem, la même que celle d'<a href="{{ '/jeux/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>. Il est réécrit en C pour le 68000 de la Neo Geo, en relevant son comportement dans le jeu en marche dans MAME.</p>
 <ul>
 <li><strong>Le décor</strong> : la M92 affiche trois plans en tuiles, que la Neo Geo n'a pas. Le stage est reconstitué depuis le jeu en marche, puis redessiné en colonnes de sprites Neo Geo.</li>
 <li><strong>Le défilement</strong> : chaque plan garde sa vitesse d'origine, mesurée dans l'arcade (0,5, 0,375 et 0,25 pixel par image), ce qui donne l'effet de profondeur.</li>
-<li><strong>Les ennemis</strong> : leurs trajectoires, leurs images et leurs points de vie sont relevés dans l'arcade, puis rejoués par la Neo Geo. Les tirs visés et les appareils qui poursuivent le joueur sont, eux, calculés en direct selon la position du vaisseau.</li>
+<li><strong>Les ennemis</strong> : leurs images et une partie de leurs trajectoires sont relevées dans l'arcade, puis rejouées. Ceux qui réagissent au joueur (poursuivants, marcheurs, essaims, mines, plusieurs boss) sont calculés en direct, d'après le programme d'origine.</li>
 <li><strong>Le son</strong> : les musiques et les bruitages sont enregistrés depuis l'arcade, puis joués en ADPCM par la puce sonore de la Neo Geo.</li>
 <li><strong>La vérification</strong> : un script compare des images du portage à celles de l'arcade, prises aux mêmes moments du stage.</li>
 </ul>
 <!--/marche--><h3>État actuel</h3>
 <ul>
-<li>Projet démarré le 22 décembre 2026.</li>
+<li>La version 1.0 est disponible depuis le 25 décembre 2026, pour NeoSD, Darksoft, BackBit et MAME.</li>
 <li><strong>Le jeu va de l'écran titre à la fin</strong> : les six stages (Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins et Core of the Planet), leurs boss, le récit final et le générique.</li>
-<li><strong>Nouveau : le jeu à deux en même temps.</strong> Chaque joueur entre avec son START, au départ ou en cours de partie, avec ses propres armes, ses vies et son score.</li>
-<li>Nouveau : les cinq démonstrations de l'original, la saisie du nom et le tableau BEST PILOTS.</li>
-<li>Nouveau dans les stages : le décor destructible du stage 3, les billes du stage 5, les portes et les faisceaux du stage 6.</li>
+<li><strong>Le jeu à deux en même temps.</strong> Chaque joueur entre avec son START, au départ ou en cours de partie, avec ses propres armes, ses vies et son score.</li>
+<li>Les cinq démonstrations de l'original, la saisie du nom et le tableau BEST PILOTS. Comme sur la borne, les scores ne sont pas sauvegardés : le tableau revient à son contenu d'origine à chaque mise sous tension.</li>
+<li><strong>La difficulté suit votre armement</strong>, comme dans l'original : mieux vous êtes armé, plus les ennemis tirent vite et plus les boss sont résistants.</li>
+<li>Dans les stages : le décor destructible du stage 3, les billes du stage 5, les portes et les faisceaux du stage 6.</li>
 <li>L'armement est complet : les Psy Bits, les trois armes (cristaux rouge, vert et bleu) sur trois niveaux, les missiles et les bonus de vitesse. Les musiques et les bruitages sont en place.</li>
 <li>Commandes : joystick pour le vaisseau, A pour tirer, B pour lancer ou rappeler les Psy Bits, SELECT (ou une pièce) pour un crédit, START pour jouer, puis pour la pause.</li>
-<li>Limites actuelles : dans les passages les plus chargés du stage 5, l'affichage descend à 30 images par seconde, mais le jeu garde sa vitesse. À deux avec toutes les armes au maximum, des objets disparaissent parfois quelques images, surtout au stage 6.</li>
-<li>Mes tests sont faits dans MAME.</li>
+<li>Limites actuelles : dans les passages les plus chargés du stage 5, l'affichage descend à 30 images par seconde, mais le jeu garde sa vitesse. À deux avec toutes les armes au maximum, des étincelles ou des morceaux de laser clignotent parfois. Il reste de petits écarts avec l'arcade, par exemple dans les rebonds des essaims d'insectes et quelques bruitages.</li>
+<li>Le portage n'a tourné que dans MAME.</li>
 </ul>
 <h3>Prévu</h3>
 <ul>
-<li>Les derniers écarts avec l'arcade</li>
 <li>Des tests sur le vrai matériel et sur MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Les captures sont prises dans MAME sur le portage (version de développement du 23 décembre au soir), en grande partie pendant des parties automatiques à deux où les vaisseaux sont invincibles.</li>
-<li>Pas de téléchargement pour l'instant.</li>
+<li>Les captures sont prises dans MAME sur le portage (versions des 23 et 25 décembre), en grande partie pendant des parties automatiques de test où les vaisseaux sont invincibles.</li>
 <li>Projet de fan, sans lien avec Irem ni approuvé par Irem. <em>R-Type Leo</em> © Irem.</li>
 <li>Une question, une remarque ? Dites-le-moi dans les commentaires.</li>
 </ul>

@@ -1,6 +1,13 @@
 # Compatibilité des portages par système (tableau affiché sur la fiche, _includes/compat.html).
 # ok = fonctionne (testé) ; test = fichier fourni, pas encore de retour ; no = non disponible.
 # aes = mode console AES (le mode MVS est toujours géré).
+r-type-leo-neo-geo:
+  neosd: test
+  mister: test
+  darksoft: test
+  backbit: test
+  mame: ok
+  aes: test
 dragon-breed-neo-geo:
   neosd: test
   mister: test

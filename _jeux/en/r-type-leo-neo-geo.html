@@ -4,7 +4,9 @@ titre: "R-Type Leo Neo"
 title: "R-Type Leo Neo"
 plateforme: "Neo Geo"
 genre: "Shoot 'em up"
-statut: In development
+statut: Available (version 1.0)
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/r-type-leo-neo-geo
 commentaires: true
 ordre: 1
 resume: "Fan port of R-Type Leo (Irem, 1992) to the Neo Geo. The game runs from the title screen to the ending, for one player or two at the same time."
@@ -15,46 +17,51 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-9.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
-<p><strong>R-Type Leo Neo: Irem's 1992 R-Type on the Neo Geo (fan project, in development)</strong></p>
-<p>A new port: <em>R-Type Leo</em> (Irem, 1992), a horizontal shoot 'em up for up to two simultaneous players, where your ship is escorted by two satellites, the Psy Bits, instead of the Force from the other R-Type games.</p>
+<p><strong>R-Type Leo Neo: Irem's 1992 R-Type on the Neo Geo (fan project)</strong></p>
+<p>A fan port: <em>R-Type Leo</em> (Irem, 1992), a horizontal shoot 'em up for up to two simultaneous players, where your ship is escorted by two satellites, the Psy Bits, instead of the Force from the other R-Type games.</p>
 <!--marche--><h3>How it works</h3>
 <p>The game runs on Irem's M92 board, the same one as <a href="{{ '/en/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>. It is being rewritten in C for the Neo Geo's 68000, with its behaviour measured from the game running in MAME.</p>
 <ul>
 <li><strong>Background</strong>: the M92 displays three tile layers, which the Neo Geo lacks. The stage is rebuilt from the running game, then redrawn as columns of Neo Geo sprites.</li>
 <li><strong>Scrolling</strong>: each layer keeps its original speed, measured on the arcade version (0.5, 0.375 and 0.25 pixels per frame), which creates the sense of depth.</li>
-<li><strong>Enemies</strong>: their paths, graphics and hit points are taken from the arcade version, then played back by the Neo Geo. Aimed shots and the craft that chase the player are computed live from the ship's position.</li>
+<li><strong>Enemies</strong>: their graphics and some of their paths are recorded from the arcade version, then played back. Those that react to the player (chasers, walkers, swarms, mines, several bosses) are computed live, following the original program.</li>
 <li><strong>Sound</strong>: music and sound effects are recorded from the arcade version, then played as ADPCM by the Neo Geo's sound chip.</li>
 <li><strong>Checking</strong>: a script compares pictures from the port with arcade ones taken at the same points of the stage.</li>
 </ul>
 <!--/marche--><h3>Current status</h3>
 <ul>
-<li>Project started on 22 December 2026.</li>
+<li>Version 1.0 has been available since 25 December 2026, for NeoSD, Darksoft, BackBit and MAME.</li>
 <li><strong>The game runs from the title screen to the ending</strong>: all six stages (Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins and Core of the Planet), their bosses, the closing story and the credits.</li>
-<li><strong>New: simultaneous two-player mode.</strong> Each player joins with their own START button, at the beginning or mid-game, with their own weapons, lives and score.</li>
-<li>New: the original's five attract demos, name entry and the BEST PILOTS table.</li>
-<li>New in the stages: the destructible scenery in stage 3, the beads in stage 5, and the gates and beams in stage 6.</li>
+<li><strong>Simultaneous two-player mode.</strong> Each player joins with their own START button, at the beginning or mid-game, with their own weapons, lives and score.</li>
+<li>The original's five attract demos, name entry and the BEST PILOTS table. As on the arcade cabinet, scores are not saved: the table goes back to its original contents each time the system is switched on.</li>
+<li><strong>The difficulty follows your weapons</strong>, as in the original: the better armed you are, the faster the enemies fire and the tougher the bosses get.</li>
+<li>In the stages: the destructible scenery in stage 3, the beads in stage 5, and the gates and beams in stage 6.</li>
 <li>The arsenal is complete: the Psy Bits, the three weapons (red, green and blue crystals) with three levels each, missiles and speed-ups. Music and sound effects are in place.</li>
 <li>Controls: joystick for the ship, A to shoot, B to launch or recall the Psy Bits, SELECT (or a coin) for a credit, START to play, then to pause.</li>
-<li>Current limitations: in the busiest parts of stage 5 the display drops to 30 frames per second, but the game keeps its speed. With two players and every weapon at full power, some objects occasionally vanish for a few frames, mostly in stage 6.</li>
-<li>I test the port in MAME.</li>
+<li>Current limitations: in the busiest parts of stage 5 the display drops to 30 frames per second, but the game keeps its speed. With two players and every weapon at full power, sparks or pieces of laser sometimes flicker. Small differences from the arcade version remain, for example in how the insect swarms bounce and in a few sound effects.</li>
+<li>The port has only been run in MAME.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li>The last differences from the arcade version</li>
 <li>Tests on real hardware and on MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>Screenshots are taken in MAME from the port (development build from the evening of 23 December), mostly during automatic two-player games in which the ships are invincible.</li>
-<li>No download for now.</li>
+<li>Screenshots are taken in MAME from the port (versions of 23 and 25 December), mostly during automatic test games in which the ships are invincible.</li>
 <li>Fan project, not affiliated with or endorsed by Irem. <em>R-Type Leo</em> © Irem.</li>
 <li>A question or a remark? Tell me in the comments.</li>
 </ul>

@@ -4,7 +4,9 @@ titre: "R-Type Leo Neo"
 title: "R-Type Leo Neo"
 plateforme: "ネオジオ"
 genre: "シューティング"
-statut: 開発中
+statut: 公開中（バージョン1.0）
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/r-type-leo-neo-geo
 commentaires: true
 ordre: 1
 resume: "R-TYPE LEO（アイレム、1992年）のネオジオ向けファン移植。タイトル画面からエンディングまで、1人でも2人同時でも遊べます。"
@@ -15,46 +17,51 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-2.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-9.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
-<p><strong>R-Type Leo Neo：1992年のアイレム製R-TYPEをネオジオへ（ファンプロジェクト、開発中）</strong></p>
-<p>新しい移植作品は『<em>R-TYPE LEO</em>』（アイレム、1992年）です。2人同時プレイができる横スクロールシューティングで、自機にはほかのR-TYPEのフォースの代わりに、2基のサイ・ビットが付き従います。</p>
+<p><strong>R-Type Leo Neo：1992年のアイレム製R-TYPEをネオジオへ（ファンプロジェクト）</strong></p>
+<p>『<em>R-TYPE LEO</em>』（アイレム、1992年）のファン移植です。2人同時プレイができる横スクロールシューティングで、自機にはほかのR-TYPEのフォースの代わりに、2基のサイ・ビットが付き従います。</p>
 <!--marche--><h3>仕組み</h3>
 <p>このゲームは<a href="{{ '/jp/games/in-the-hunt-neo-geo/' | relative_url }}">In The Hunt</a>と同じアイレムのM92基板で動作します。MAMEで動作中のゲームから挙動を測定し、ネオジオの68000向けにC言語で書き直しています。</p>
 <ul>
 <li><strong>背景</strong>：M92はネオジオにないタイルの背景面を3枚表示します。動作中のゲームからステージを再構成し、ネオジオのスプライトの列として描き直しています。</li>
 <li><strong>スクロール</strong>：各面はアーケード版で測定した元の速度（1フレームあたり0.5、0.375、0.25ピクセル）を保ち、奥行きを出しています。</li>
-<li><strong>敵</strong>：軌道、グラフィック、耐久力をアーケード版から取り出し、ネオジオで再生しています。自機を狙う弾と追尾してくる敵機は、自機の位置に応じてその場で計算しています。</li>
+<li><strong>敵</strong>：グラフィックと一部の軌道は、アーケード版から記録したものを再生しています。自機に反応する敵（追尾機、歩行メカ、群れ、機雷、一部のボス）は、元のプログラムに沿ってその場で計算しています。</li>
 <li><strong>サウンド</strong>：音楽と効果音はアーケード版から録音し、ネオジオの音源チップでADPCMとして再生しています。</li>
 <li><strong>検証</strong>：ステージの同じ場面で撮った移植版とアーケード版の画像を、スクリプトで比較しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
-<li>2026年12月22日に開始。</li>
+<li>2026年12月25日にバージョン1.0を公開しました。NeoSD、Darksoft、BackBit、MAMEに対応しています。</li>
 <li><strong>タイトル画面からエンディングまで通して動きます</strong>。全6ステージ（Paradise Planet、Red-Hot Desert、Tropical Forest、Floating Continent、Inside of Ruins、Core of the Planet）とボス、最後の物語、スタッフロールが入っています。</li>
-<li><strong>新要素：2人同時プレイ</strong>。それぞれのSTARTボタンで、最初からでも途中からでも参加できます。武器、残機、スコアは別々です。</li>
-<li>新要素：オリジナルの5種類のデモ、ネームエントリー、BEST PILOTSのランキング。</li>
-<li>ステージの新要素：ステージ3の壊せる背景、ステージ5の玉、ステージ6のゲートとビーム。</li>
+<li><strong>2人同時プレイ</strong>。それぞれのSTARTボタンで、最初からでも途中からでも参加できます。武器、残機、スコアは別々です。</li>
+<li>オリジナルの5種類のデモ、ネームエントリー、BEST PILOTSのランキング。アーケード版と同じくスコアは保存されず、電源を入れるたびにランキングは初期状態に戻ります。</li>
+<li><strong>難易度は武装に応じて変わります</strong>。オリジナルと同じく、武装が強いほど敵の攻撃が速くなり、ボスの耐久力も上がります。</li>
+<li>ステージの仕掛け：ステージ3の壊せる背景、ステージ5の玉、ステージ6のゲートとビーム。</li>
 <li>武装もそろっています。サイ・ビット、3段階に強化できる3種類の武器（赤・緑・青のクリスタル）、ミサイル、スピードアップが使えます。音楽と効果音も入っています。</li>
 <li>操作：ジョイスティックで移動、Aでショット、Bでサイ・ビットの射出と呼び戻し、SELECT（またはコイン）でクレジット、STARTでゲーム開始、プレイ中は一時停止。</li>
-<li>現在の制限：ステージ5の最も混み合う場面では表示が毎秒30フレームに落ちますが、ゲームの速度は保たれます。2人とも武器が最大の状態では、主にステージ6で、一部の物体が数フレーム消えることがあります。</li>
-<li>動作確認はMAMEで行っています。</li>
+<li>現在の制限：ステージ5の最も混み合う場面では表示が毎秒30フレームに落ちますが、ゲームの速度は保たれます。2人とも武器が最大の状態では、火花やレーザーの一部がちらつくことがあります。昆虫の群れの跳ね返り方や一部の効果音など、アーケード版との小さな違いも残っています。</li>
+<li>これまでの動作確認はMAMEのみです。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>アーケード版との残りの違いの修正</li>
 <li>実機とMiSTerでのテスト</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットは移植版（12月23日夜の開発版）をMAMEで撮影したもので、大半は自機を無敵にした2人同時の自動プレイ中の画面です。</li>
-<li>現時点でダウンロードはありません。</li>
+<li>スクリーンショットは移植版（12月23日版と25日版）をMAMEで撮影したもので、大半は自機を無敵にした自動テストプレイ中の画面です。</li>
 <li>アイレムとは無関係の、非公認のファンプロジェクトです。『<em>R-TYPE LEO</em>』© アイレム。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
 </ul>
