@@ -4,46 +4,59 @@ titre: "Double Dragon Neo"
 title: "Double Dragon Neo"
 plateforme: "Neo Geo"
 genre: "ベルトスクロールアクション"
-statut: 開発中
+statut: 公開中（バージョン1.0）
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/double-dragon-neo-geo
 commentaires: true
 ordre: 1
-resume: "ダブルドラゴン（テクノスジャパン、1987年）のネオジオ向けファン移植。始まったばかりで、調査は終わりましたが、本体ではまだ何も動いていません。"
+resume: "ダブルドラゴン（テクノスジャパン、1987年）のネオジオ向けファン移植。全4ミッション、最後の決闘、エンディング、音まで、ゲーム全体が動きます。1人でも2人でも遊べます。"
 cover: /images/jeux/double-dragon-neo-geo/cover.jpg
 tags: ["2D", "Technos", "neogeo", "Pixel Art", "Beat'em up"]
 captures:
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-1.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-2.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-3.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-1.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-2.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-3.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-5.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-6.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-7.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-8.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-9.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-10.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-11.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-12.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-13.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-14.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-15.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-16.png
 ---
-<p><strong>Double Dragon Neo：テクノスのベルトスクロールアクションをネオジオへ（ファンプロジェクト、開発の初期段階）</strong></p>
-<p>新しい移植プロジェクトです。『<em>ダブルドラゴン</em>』（テクノスジャパン、1987年）は、ビリーとジミーがマリアンを救うため、パンチとキックで街を突き進むアーケードゲームで、1人でも2人でも遊べます。1995年にネオジオで発売された『<em>ダブルドラゴン</em>』は1対1の対戦格闘ゲームで、別の作品です。</p>
+<p><strong>Double Dragon Neo：テクノスのベルトスクロールアクションをネオジオへ（ファンプロジェクト）</strong></p>
+<p>『<em>ダブルドラゴン</em>』（テクノスジャパン、1987年）のファン移植です。ビリーとジミーがマリアンを救うため、パンチとキックで街を突き進むアーケードゲームで、1人でも2人でも遊べます。1995年にネオジオで発売された『<em>ダブルドラゴン</em>』は1対1の対戦格闘ゲームで、別の作品です。</p>
 <!--marche--><h3>仕組み</h3>
-<p>アーケード版のCPUは日立のHD6309で、ネオジオの68000とは大きく異なります。<a href="{{ '/jp/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>や<a href="{{ '/jp/games/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>と同じく、元のプログラムを残したまま、命令を1つずつ自動で変換する方針です。この2作は別のCPUからの変換だったため、新しい変換ツールが必要です。</p>
+<p>アーケード版のCPUは日立のHD6309で、ネオジオの68000とは大きく異なります。<a href="{{ '/jp/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a>や<a href="{{ '/jp/games/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>と同じく、元のプログラムは書き直さず、新しい変換ツールで68000のコードに自動変換しています。</p>
 <ul>
-<li><strong>まず測定</strong>：MAMEでボットにオリジナルを（主にステージ1を）プレイさせ、CPUの負荷とスプライトの数を調べました。</li>
-<li><strong>画像</strong>：測定の結果、背景とキャラクターはネオジオの制限に余裕を持って収まりそうです。</li>
-<li><strong>画面サイズ</strong>：アーケード版は256×240ピクセル、ネオジオは320×224ピクセルです。左右に32ピクセルずつの帯が付き、縦は16ライン削ることになります。</li>
-<li><strong>速度</strong>：ここが難しい点です。アーケード版のCPUは戦闘中に負荷が100%になることが多く、変換したプログラムを68000で間に合わせる必要があります。特に重い処理は手作業で書き直します。</li>
+<li><strong>ゲームの中身</strong>：技、敵、ステージ、難易度は元のプログラムのものです。特に重い処理だけを手作業で書き直し、元の処理と比較して確認しました。</li>
+<li><strong>速度</strong>：ここが難しい点でした。アーケード版も、敵が多い場面では処理落ちするからです。測定した2人プレイでは、移植版の処理落ちはアーケード版より少なくなっています。</li>
+<li><strong>画面サイズ</strong>：アーケード版は256×240ピクセル、ネオジオは320×224ピクセルです。左右に32ピクセルずつの黒い帯が付き、縦は16ライン削られます。</li>
+<li><strong>音</strong>：音楽、効果音、音声はアーケード版から録音し、ネオジオの音源チップでADPCMとして再生しています。</li>
+<li><strong>確認</strong>：スクリプトで、移植版のメモリと画像をアーケード版と比較しています。また、ボットが1人プレイと2人プレイで最初から最後まで通して遊びました。</li>
 </ul>
-<p><strong>⚠ 下の画像はMAMEで動かしたアーケード版のもので、移植版ではありません。移植版はまだ何も表示できません。</strong></p>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
-<li>2026年12月25日に開始。</li>
-<li>実現できるかどうかの調査が終わり、良い感触を得ています。</li>
-<li>ROMの中から元のプログラムを見つけ出すツールを調整しています。次は68000への変換ツールです。</li>
-<li>ネオジオではまだ何も動いていません。</li>
+<li>バージョン1.0を2026年12月25日に公開しました。NeoSD、Darksoft、BackBit、MAMEに対応しています。</li>
+<li><strong>ゲーム全体がネオジオで動きます</strong>：全4ミッションとボス、エンディング、スタッフロールまで、音楽、効果音、音声付きです。</li>
+<li><strong>2人同時プレイ</strong>：2人目は途中から参加できます。オリジナルと同じく、最後は兄弟同士の対決になります。</li>
+<li>操作：ジョイスティックで移動、Aでキック、Bでジャンプ、Cでパンチ、SELECT（またはコイン）でクレジット追加、STARTで開始。AESでは最初からフリープレイが有効なので、STARTだけで遊べます。</li>
+<li><strong>オプション</strong>：クレジットがない状態のデモ中にDボタンを押すと、設定画面が開きます（残機、難易度、エクステンド、開始ミッション、デモの音、フリープレイ）。MVSでは、本体のメニューにも同じ設定があります。</li>
+<li>現在の制限：ハイスコアとOPTIONS画面の設定は、電源を切ると消えます。打撃音と音声は、アーケード版より少しこもって聞こえます。動作確認はMAMEのみで、MVSモードとAESモードで行いました。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
-<li>戦闘中の速度を測るための、音なしの最初の試作版</li>
-<li>後半のステージと2人プレイでの測定</li>
-<li>背景、キャラクター、文字の表示、その後に音楽と効果音</li>
+<li>実機とMiSTerでのテスト</li>
 </ul>
 <h3>備考</h3>
 <ul>
-<li>スクリーンショットはアーケード版のもので、カバー画像はオリジナル版のイラストです。スクリーンショットは、移植版が画面を表示できるようになり次第差し替えます。</li>
-<li>現時点でダウンロードはありません。</li>
+<li>スクリーンショットは、MAMEで動かした移植版の自動テストプレイ中に撮影したものです。カバー画像はオリジナル版のイラストです。</li>
 <li>シリーズの権利を持つアークシステムワークスとは無関係の、非公認のファンプロジェクトです。『<em>ダブルドラゴン</em>』© アークシステムワークス。</li>
 <li>ご質問やご意見は、コメント欄でお気軽にどうぞ。</li>
 </ul>

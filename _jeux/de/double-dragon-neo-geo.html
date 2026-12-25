@@ -4,46 +4,59 @@ titre: "Double Dragon Neo"
 title: "Double Dragon Neo"
 plateforme: "Neo Geo"
 genre: "Beat 'em up"
-statut: In Entwicklung
+statut: Verfügbar (Version 1.0)
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/double-dragon-neo-geo
 commentaires: true
 ordre: 1
-resume: "Fan-Portierung von Double Dragon (Technos Japan, 1987) für das Neo Geo. Das Projekt beginnt gerade: Die Studie ist fertig, auf der Konsole läuft noch nichts."
+resume: "Fan-Portierung von Double Dragon (Technos Japan, 1987) für das Neo Geo. Das komplette Spiel läuft: alle vier Missionen, das letzte Duell, das Ende und der Ton, allein oder zu zweit."
 cover: /images/jeux/double-dragon-neo-geo/cover.jpg
 tags: ["2D", "Technos", "neogeo", "Pixel Art", "Beat'em up"]
 captures:
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-1.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-2.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-3.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-1.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-2.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-3.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-5.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-6.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-7.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-8.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-9.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-10.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-11.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-12.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-13.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-14.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-15.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-16.png
 ---
-<p><strong>Double Dragon Neo: das Beat 'em up von Technos auf dem Neo Geo (Fan-Projekt, ganz am Anfang der Entwicklung)</strong></p>
-<p>Eine neue Portierung: <em>Double Dragon</em> (Technos Japan, 1987), das Arcade-Spiel, in dem sich Billy und Jimmy allein oder zu zweit durch die Stadt prügeln, um Marian zu befreien. Nicht zu verwechseln mit dem <em>Double Dragon</em>, das 1995 für das Neo Geo erschien und ein Kampfspiel eins gegen eins ist.</p>
+<p><strong>Double Dragon Neo: das Beat 'em up von Technos auf dem Neo Geo (Fan-Projekt)</strong></p>
+<p>Eine Fan-Portierung: <em>Double Dragon</em> (Technos Japan, 1987), das Arcade-Spiel, in dem sich Billy und Jimmy allein oder zu zweit durch die Stadt prügeln, um Marian zu befreien. Nicht zu verwechseln mit dem <em>Double Dragon</em>, das 1995 für das Neo Geo erschien und ein Kampfspiel eins gegen eins ist.</p>
 <!--marche--><h3>So funktioniert es</h3>
-<p>Der Automat verwendet einen Hitachi-Prozessor HD6309, der sich stark vom 68000 des Neo Geo unterscheidet. Die Idee: das Originalprogramm behalten und automatisch übersetzen, Befehl für Befehl, wie bei <a href="{{ '/de/spiele/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> und <a href="{{ '/de/spiele/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>. Diese beiden Spiele gingen von einem anderen Prozessor aus, daher ist ein neuer Übersetzer nötig.</p>
+<p>Der Automat verwendet einen Hitachi-Prozessor HD6309, der sich stark vom 68000 des Neo Geo unterscheidet. Wie bei <a href="{{ '/de/spiele/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> und <a href="{{ '/de/spiele/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a> wird das Originalprogramm nicht neu geschrieben, sondern automatisch in 68000-Code übersetzt, mit einem neuen Übersetzer.</p>
 <ul>
-<li><strong>Zuerst messen</strong>: Ein Bot hat das Original in MAME gespielt, vor allem die erste Stage, um die Prozessorlast und die Zahl der Sprites zu erfassen.</li>
-<li><strong>Das Bild</strong>: Nach diesen Messungen bleiben Hintergrund und Figuren weit unter den Grenzen des Neo Geo.</li>
-<li><strong>Bildschirm</strong>: Der Automat zeigt 256 × 240 Pixel, das Neo Geo 320 × 224. Es gibt also links und rechts einen Rand von 32 Pixeln, und in der Höhe müssen 16 Zeilen wegfallen.</li>
-<li><strong>Die Geschwindigkeit</strong>: Das ist der schwierige Punkt. Der Prozessor des Automaten ist in Kämpfen oft zu 100 % ausgelastet, und das übersetzte Programm muss auf dem 68000 mithalten. Die aufwendigsten Routinen werden von Hand neu geschrieben.</li>
+<li><strong>Das Spiel selbst</strong>: Schläge, Gegner, Level und Schwierigkeit stammen aus dem Originalprogramm. Nur die aufwendigsten Routinen sind von Hand neu geschrieben und danach mit dem Original verglichen.</li>
+<li><strong>Die Geschwindigkeit</strong>: Das war der schwierige Punkt, denn schon der Automat wird in großen Prügeleien langsamer. In den Spielen zu zweit, die ich gemessen habe, bremst die Portierung weniger als der Automat.</li>
+<li><strong>Bildschirm</strong>: Der Automat zeigt 256 × 240 Pixel, das Neo Geo 320 × 224. Links und rechts bleibt ein schwarzer Rand von 32 Pixeln, und in der Höhe fallen 16 Zeilen weg.</li>
+<li><strong>Der Ton</strong>: Musik, Soundeffekte und Stimmen sind vom Automaten aufgenommen und werden vom Soundchip des Neo Geo als ADPCM abgespielt.</li>
+<li><strong>Die Kontrolle</strong>: Skripte vergleichen Speicher und Bilder der Portierung mit denen des Automaten. Ein Bot hat außerdem das ganze Spiel von Anfang bis Ende gespielt, allein und zu zweit.</li>
 </ul>
-<p><strong>⚠ Die Bilder unten stammen vom originalen Arcade-Spiel in MAME, nicht von der Portierung, die noch nichts anzeigt.</strong></p>
 <!--/marche--><h3>Aktueller Stand</h3>
 <ul>
-<li>Projektstart am 25. Dezember 2026.</li>
-<li>Die Machbarkeitsstudie ist fertig und macht Mut.</li>
-<li>Das Werkzeug, das das Originalprogramm in den ROMs findet, wird gerade verfeinert. Danach folgt der Übersetzer für den 68000.</li>
-<li>Auf dem Neo Geo läuft noch nichts.</li>
+<li>Version 1.0 ist seit dem 25. Dezember 2026 verfügbar, für NeoSD, Darksoft, BackBit und MAME.</li>
+<li><strong>Das komplette Spiel läuft auf dem Neo Geo</strong>: alle vier Missionen, ihre Bosse, das Ende und der Abspann, mit Musik, Soundeffekten und Stimmen.</li>
+<li><strong>Zu zweit gleichzeitig</strong>: Der zweite Spieler kann mitten im Spiel einsteigen, und am Ende kämpfen die beiden Brüder gegeneinander, wie im Original.</li>
+<li>Steuerung: Joystick, A zum Treten, B zum Springen, C zum Schlagen, SELECT (oder eine Münze) für einen Credit, START zum Spielen. Auf dem AES ist Free Play von Anfang an aktiv: START genügt.</li>
+<li><strong>Optionen</strong>: Taste D, während der Demo und ohne Credit, öffnet einen Einstellungsbildschirm (Leben, Schwierigkeit, Extraleben, Startmission, Demo-Ton, Free Play). Auf dem MVS stehen dieselben Einstellungen im Menü des Automaten.</li>
+<li>Aktuelle Einschränkungen: Rekorde und Einstellungen aus OPTIONS gehen beim Ausschalten verloren. Schläge und Stimmen klingen etwas weniger hell als beim Automaten. Die Portierung lief bisher nur in MAME, im MVS- und im AES-Modus.</li>
 </ul>
 <h3>Geplant</h3>
 <ul>
-<li>Ein erster Prototyp ohne Ton, um die Geschwindigkeit mitten im Kampf zu messen</li>
-<li>Messungen in den späteren Stages und zu zweit</li>
-<li>Hintergründe, Figuren und Texte, danach Musik und Soundeffekte</li>
+<li>Tests auf echter Hardware und auf dem MiSTer</li>
 </ul>
 <h3>Hinweise</h3>
 <ul>
-<li>Die Screenshots zeigen die Arcade-Fassung, das Titelbild ist eine Illustration zum Originalspiel. Die Screenshots werden ersetzt, sobald die Portierung etwas anzeigt.</li>
-<li>Vorerst kein Download.</li>
+<li>Die Screenshots sind in MAME mit der Portierung aufgenommen, während automatischer Testspiele. Das Titelbild ist eine Illustration zum Originalspiel.</li>
 <li>Fan-Projekt, ohne Verbindung zu Arc System Works, dem Rechteinhaber der Reihe, und nicht von Arc System Works genehmigt. <em>Double Dragon</em> © Arc System Works.</li>
 <li>Eine Frage oder Anmerkung? Schreib sie mir in die Kommentare.</li>
 </ul>

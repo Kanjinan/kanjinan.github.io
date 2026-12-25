@@ -4,46 +4,59 @@ titre: "Double Dragon Neo"
 title: "Double Dragon Neo"
 plateforme: "Neo Geo"
 genre: "Beat 'em up"
-statut: In development
+statut: Available (version 1.0)
+outil_version: "1.0"
+itch: https://nicoklem.itch.io/double-dragon-neo-geo
 commentaires: true
 ordre: 1
-resume: "Fan port of Double Dragon (Technos Japan, 1987) to the Neo Geo. The project is just starting: the study is done, nothing runs on the console yet."
+resume: "Fan port of Double Dragon (Technos Japan, 1987) to the Neo Geo. The complete game runs: all four missions, the final duel, the ending and the sound, for one or two players."
 cover: /images/jeux/double-dragon-neo-geo/cover.jpg
 tags: ["2D", "Technos", "neogeo", "Pixel Art", "Beat'em up"]
 captures:
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-1.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-2.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-3.png
-  - /images/jeux/double-dragon-neo-geo/arcade-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-1.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-2.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-3.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-4.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-5.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-6.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-7.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-8.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-9.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-10.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-11.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-12.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-13.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-14.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-15.png
+  - /images/jeux/double-dragon-neo-geo/portage-1225-16.png
 ---
-<p><strong>Double Dragon Neo: Technos' beat 'em up on the Neo Geo (fan project, very early in development)</strong></p>
-<p>A new port: <em>Double Dragon</em> (Technos Japan, 1987), the arcade game in which Billy and Jimmy punch and kick their way across the city, alone or together, to rescue Marian. Not to be confused with the <em>Double Dragon</em> released on the Neo Geo in 1995, which is a one-on-one fighting game.</p>
+<p><strong>Double Dragon Neo: Technos' beat 'em up on the Neo Geo (fan project)</strong></p>
+<p>A fan port: <em>Double Dragon</em> (Technos Japan, 1987), the arcade game in which Billy and Jimmy punch and kick their way across the city, alone or together, to rescue Marian. Not to be confused with the <em>Double Dragon</em> released on the Neo Geo in 1995, which is a one-on-one fighting game.</p>
 <!--marche--><h3>How it works</h3>
-<p>The arcade board uses a Hitachi HD6309 processor, very different from the Neo Geo's 68000. The idea is to keep the original program and translate it automatically, instruction by instruction, as with <a href="{{ '/en/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> and <a href="{{ '/en/games/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>. Those two games started from a different processor, so a new translator is needed.</p>
+<p>The arcade board uses a Hitachi HD6309 processor, very different from the Neo Geo's 68000. As with <a href="{{ '/en/games/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> and <a href="{{ '/en/games/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>, the original program is not rewritten: it is translated automatically into 68000 code, using a new translator.</p>
 <ul>
-<li><strong>Measuring first</strong>: a bot played the original in MAME, mostly in the first stage, to record the processor load and the number of sprites.</li>
-<li><strong>Graphics</strong>: according to these measurements, the background and characters fit comfortably within the Neo Geo's limits.</li>
-<li><strong>Screen</strong>: the arcade version displays 256 × 240 pixels, the Neo Geo 320 × 224. There will be a 32-pixel band on each side, and 16 lines have to go vertically.</li>
-<li><strong>Speed</strong>: this is the hard part. The arcade processor is often 100% busy during fights, and the translated program will have to keep up on the 68000. The heaviest routines will be rewritten by hand.</li>
+<li><strong>The game itself</strong>: moves, enemies, levels and difficulty come from the original program. Only the heaviest routines are rewritten by hand, then checked against the original.</li>
+<li><strong>Speed</strong>: this was the hard part, because the arcade itself slows down during big fights. In the two-player games I measured, the port slows down less than the arcade.</li>
+<li><strong>Screen</strong>: the arcade version displays 256 × 240 pixels, the Neo Geo 320 × 224. There is a 32-pixel black band on each side, and 16 lines are lost vertically.</li>
+<li><strong>Sound</strong>: music, sound effects and voices are recorded from the arcade version, then played as ADPCM by the Neo Geo's sound chip.</li>
+<li><strong>Checking</strong>: scripts compare the memory and the pictures of the port with those of the arcade version. A bot has also played the whole game from start to finish, with one and two players.</li>
 </ul>
-<p><strong>⚠ The pictures below come from the original arcade game in MAME, not from the port, which does not display anything yet.</strong></p>
 <!--/marche--><h3>Current status</h3>
 <ul>
-<li>Project started on 25 December 2026.</li>
-<li>The feasibility study is done, and it is encouraging.</li>
-<li>The tool that finds the original program inside the ROMs is being fine-tuned. The translator to the 68000 comes next.</li>
-<li>Nothing runs on the Neo Geo yet.</li>
+<li>Version 1.0 has been available since 25 December 2026, for NeoSD, Darksoft, BackBit and MAME.</li>
+<li><strong>The complete game runs on the Neo Geo</strong>: all four missions, their bosses, the ending and the credits, with music, sound effects and voices.</li>
+<li><strong>Two players at the same time</strong>: the second player can join mid-game, and the two brothers fight each other at the end, as in the original.</li>
+<li>Controls: joystick, A to kick, B to jump, C to punch, SELECT (or a coin) for a credit, START to play. On AES, free play is on by default, so START is enough.</li>
+<li><strong>Options</strong>: button D, during the attract demo and with no credit in, opens a settings screen (lives, difficulty, bonus life, starting mission, demo sounds, free play). On MVS, the same settings are in the cabinet's menu.</li>
+<li>Current limitations: high scores and settings made in OPTIONS are lost when the system is switched off. Punches and voices sound slightly less bright than on the arcade version. The port has only been run in MAME, in MVS and AES modes.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
-<li>A first prototype, without sound, to measure the speed in the middle of a fight</li>
-<li>Measurements in the later stages and with two players</li>
-<li>Backgrounds, characters and text, then music and sound effects</li>
+<li>Tests on real hardware and on MiSTer</li>
 </ul>
 <h3>Notes</h3>
 <ul>
-<li>The screenshots show the arcade version, and the cover is artwork from the original game. The screenshots will be replaced as soon as the port displays something.</li>
-<li>No download for now.</li>
+<li>The screenshots are taken in MAME on the port, during automatic test games. The cover is artwork from the original game.</li>
 <li>Fan project, not affiliated with or endorsed by Arc System Works, which owns the rights to the series. <em>Double Dragon</em> © Arc System Works.</li>
 <li>A question or a remark? Tell me in the comments.</li>
 </ul>
