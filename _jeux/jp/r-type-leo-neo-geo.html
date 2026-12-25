@@ -18,6 +18,7 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-7.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
@@ -28,6 +29,8 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-9.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
@@ -38,13 +41,13 @@ captures:
 <ul>
 <li><strong>背景</strong>：M92はネオジオにないタイルの背景面を3枚表示します。動作中のゲームからステージを再構成し、ネオジオのスプライトの列として描き直しています。</li>
 <li><strong>スクロール</strong>：各面はアーケード版で測定した元の速度（1フレームあたり0.5、0.375、0.25ピクセル）を保ち、奥行きを出しています。</li>
-<li><strong>敵</strong>：グラフィックと一部の軌道は、アーケード版から記録したものを再生しています。自機に反応する敵（追尾機、歩行メカ、群れ、機雷、一部のボス）は、元のプログラムに沿ってその場で計算しています。</li>
+<li><strong>敵</strong>：グラフィックと一部の軌道は、アーケード版から記録したものを再生しています。自機に反応する敵（追尾機、歩行メカ、ジャンプするロボット、群れ、機雷、一部のボス）は、元のプログラムに沿ってその場で計算しています。</li>
 <li><strong>サウンド</strong>：音楽と効果音はアーケード版から録音し、ネオジオの音源チップでADPCMとして再生しています。</li>
 <li><strong>検証</strong>：ステージの同じ場面で撮った移植版とアーケード版の画像を、スクリプトで比較しています。</li>
 </ul>
 <!--/marche--><h3>現在の状況</h3>
 <ul>
-<li>2026年12月25日にバージョン1.0を公開しました。NeoSD、Darksoft、BackBit、MAMEに対応しています。</li>
+<li>2026年12月25日にバージョン1.0を公開しました。NeoSD、Darksoft、BackBit、MAMEに対応しています。<strong>同じ日に、バージョン番号はそのままで修正版に差し替えました</strong>。日本時間12月26日午前1時より前にダウンロードした方は、もう一度ダウンロードしてください。</li>
 <li><strong>タイトル画面からエンディングまで通して動きます</strong>。全6ステージ（Paradise Planet、Red-Hot Desert、Tropical Forest、Floating Continent、Inside of Ruins、Core of the Planet）とボス、最後の物語、スタッフロールが入っています。</li>
 <li><strong>2人同時プレイ</strong>。それぞれのSTARTボタンで、最初からでも途中からでも参加できます。武器、残機、スコアは別々です。</li>
 <li>オリジナルの5種類のデモ、ネームエントリー、BEST PILOTSのランキング。アーケード版と同じくスコアは保存されず、電源を入れるたびにランキングは初期状態に戻ります。</li>
@@ -52,11 +55,12 @@ captures:
 <li>ステージの仕掛け：ステージ3の壊せる背景、ステージ5の玉、ステージ6のゲートとビーム。</li>
 <li>武装もそろっています。サイ・ビット、3段階に強化できる3種類の武器（赤・緑・青のクリスタル）、ミサイル、スピードアップが使えます。音楽と効果音も入っています。</li>
 <li>操作：ジョイスティックで移動、Aでショット、Bでサイ・ビットの射出と呼び戻し、SELECT（またはコイン）でクレジット、STARTでゲーム開始、プレイ中は一時停止。</li>
-<li>現在の制限：ステージ5の最も混み合う場面では表示が毎秒30フレームに落ちますが、ゲームの速度は保たれます。2人とも武器が最大の状態では、火花やレーザーの一部がちらつくことがあります。昆虫の群れの跳ね返り方や一部の効果音など、アーケード版との小さな違いも残っています。</li>
+<li>現在の制限：ステージ5の最も混み合う場面では表示が毎秒30フレームに落ちますが、ゲームの速度は保たれます。ステージ3では、ジャンプするロボットを倒さずにいると短い処理落ちが起きますが、これはアーケード版も同じです。2人とも武器が最大の状態では、火花やレーザーの一部がちらつくことがあります。昆虫の群れの跳ね返り方や一部の効果音など、アーケード版との小さな違いも残っています。</li>
 <li>これまでの動作確認はMAMEのみです。</li>
 </ul>
 <h3>今後の予定</h3>
 <ul>
+<li>ステージ3の地面近くで舞い上がる砂ぼこり（バージョン1.0には未収録）</li>
 <li>実機とMiSTerでのテスト</li>
 </ul>
 <h3>備考</h3>

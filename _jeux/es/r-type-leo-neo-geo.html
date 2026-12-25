@@ -18,6 +18,7 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-7.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
@@ -28,6 +29,8 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-9.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
@@ -38,13 +41,13 @@ captures:
 <ul>
 <li><strong>El fondo</strong>: la M92 muestra tres planos de tiles, que la Neo Geo no tiene. La fase se reconstruye a partir del juego en marcha y se redibuja como columnas de sprites de Neo Geo.</li>
 <li><strong>El desplazamiento</strong>: cada plano conserva su velocidad original, medida en el arcade (0,5, 0,375 y 0,25 píxeles por imagen), lo que da la sensación de profundidad.</li>
-<li><strong>Los enemigos</strong>: sus imágenes y parte de sus trayectorias se toman del arcade y se reproducen. Los que reaccionan al jugador (perseguidores, caminantes, enjambres, minas, varios jefes) se calculan en directo, siguiendo el programa original.</li>
+<li><strong>Los enemigos</strong>: sus imágenes y parte de sus trayectorias se toman del arcade y se reproducen. Los que reaccionan al jugador (perseguidores, caminantes, robots saltadores, enjambres, minas, varios jefes) se calculan en directo, siguiendo el programa original.</li>
 <li><strong>El sonido</strong>: la música y los efectos se graban del arcade y el chip de sonido de la Neo Geo los reproduce en ADPCM.</li>
 <li><strong>La comprobación</strong>: un script compara imágenes del port con las del arcade, tomadas en los mismos momentos de la fase.</li>
 </ul>
 <!--/marche--><h3>Estado actual</h3>
 <ul>
-<li>La versión 1.0 está disponible desde el 25 de diciembre de 2026, para NeoSD, Darksoft, BackBit y MAME.</li>
+<li>La versión 1.0 está disponible desde el 25 de diciembre de 2026, para NeoSD, Darksoft, BackBit y MAME. <strong>Se corrigió el mismo día</strong>, sin cambiar de número: si la descargaste antes de las 17:00 (hora de París), vuelve a descargarla.</li>
 <li><strong>El juego va desde la pantalla de título hasta el final</strong>: las seis fases (Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins y Core of the Planet), sus jefes, el relato final y los créditos.</li>
 <li><strong>El modo para dos jugadores a la vez.</strong> Cada jugador entra con su START, al principio o en plena partida, con sus propias armas, vidas y puntuación.</li>
 <li>Las cinco demostraciones del original, la entrada del nombre y la tabla BEST PILOTS. Como en la recreativa, las puntuaciones no se guardan: la tabla vuelve a su contenido original cada vez que se enciende el sistema.</li>
@@ -52,11 +55,12 @@ captures:
 <li>En las fases: el decorado destructible de la fase 3, las bolas de la fase 5, las puertas y los rayos de la fase 6.</li>
 <li>El armamento está completo: los Psy Bits, las tres armas (cristales rojo, verde y azul) con tres niveles, los misiles y los aumentos de velocidad. La música y los efectos de sonido están listos.</li>
 <li>Controles: joystick para la nave, A para disparar, B para lanzar o recuperar los Psy Bits, SELECT (o una moneda) para un crédito, START para jugar y después para la pausa.</li>
-<li>Límites actuales: en los momentos más cargados de la fase 5, la imagen baja a 30 imágenes por segundo, pero el juego mantiene su velocidad. Con dos jugadores y todas las armas al máximo, a veces parpadean chispas o trozos de láser. Quedan pequeñas diferencias con el arcade, por ejemplo en los rebotes de los enjambres de insectos y en algunos efectos de sonido.</li>
+<li>Límites actuales: en los momentos más cargados de la fase 5, la imagen baja a 30 imágenes por segundo, pero el juego mantiene su velocidad. La fase 3 se ralentiza brevemente si dejas vivos a los robots saltadores; la recreativa también se ralentiza en ese caso. Con dos jugadores y todas las armas al máximo, a veces parpadean chispas o trozos de láser. Quedan pequeñas diferencias con el arcade, por ejemplo en los rebotes de los enjambres de insectos y en algunos efectos de sonido.</li>
 <li>El port solo se ha ejecutado en MAME.</li>
 </ul>
 <h3>Previsto</h3>
 <ul>
+<li>El polvo que se levanta a ras de suelo en la fase 3, ausente de la versión 1.0</li>
 <li>Pruebas en hardware real y en MiSTer</li>
 </ul>
 <h3>Notas</h3>

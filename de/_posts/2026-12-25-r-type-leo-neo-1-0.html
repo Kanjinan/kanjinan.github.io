@@ -5,6 +5,7 @@ date: 2026-12-25 10:27:00 +0000
 jeu: r-type-leo-neo-geo
 ref: "rtypeleoneo-2026-12-25-1-0"
 ---
+<p><strong>Aktualisierung vom 25. Dezember, 17 Uhr:</strong> Version 1.0 wurde korrigiert und unter derselben Nummer neu hochgeladen. Wer sie vor 17 Uhr (MEZ) heruntergeladen hat, sollte sie neu laden. Die Korrekturen stehen <a href="#maj">weiter unten</a>.</p>
 <p>Version 1.0 von <em>R-Type Leo Neo</em>, meiner Fan-Portierung von Irems Shoot 'em up von 1992 für das Neo Geo, ist da. Das Spiel ist vollständig, vom Titelbild bis zum Abspann: sechs Stages, allein oder zu zweit gleichzeitig.</p>
 <h3>Herunterladen</h3>
 <p>Die Dateien liegen auf <a href="https://nicoklem.itch.io/r-type-leo-neo-geo">itch.io</a>, mit einem Zip pro System: NeoSD, Darksoft, BackBit und MAME. Das NeoSD-Zip ist auch für den MiSTer gedacht. Einzelheiten stehen auf der <a href="{{ '/de/spiele/r-type-leo-neo-geo/' | relative_url }}">Spieleseite</a>.</p>
@@ -17,7 +18,18 @@ ref: "rtypeleoneo-2026-12-25-1-0"
 <li><strong>In den Stages</strong>: Die Minen und Läufer in Stage 4, die Schützen mit ihren Strahlen in Stage 6 und die Insektenschwärme reagieren auf die Position des Schiffs.</li>
 <li><strong>Nach dem letzten Boss</strong> bringt jedes übrige Leben 1.000.000 Punkte.</li>
 </ul>
+<h3 id="maj">Am Nachmittag korrigiert</h3>
+<p>Beim erneuten Vergleich mit dem Automaten habe ich mehrere Fehler in der ersten Fassung gefunden:</p>
+<ul>
+<li><strong>Beginn der Stages 2 bis 6</strong>: Die Gegner kamen etwa fünf Sekunden zu früh. Die Stage wartet jetzt das Ende der Ansage „READY“ ab.</li>
+<li><strong>Stage 2</strong>: Der Zwischenboss und die Werfer waren unzerstörbar. Jetzt lassen sie sich zerstören.</li>
+<li><strong>Fliegender Zwischenboss der Stages 1, 3 und 4</strong>: Er geht auf die Höhe deines Schiffs und greift dann an, statt immer dieselbe Flugbahn zu wiederholen.</li>
+<li><strong>Stage 3</strong>: Die springenden Roboter fliegen auf dich zu, und ihre Kugeln zielen auf dich, wenn du vor ihnen bist.</li>
+<li><strong>Letzter Boss</strong>: Sein Schild hält Schüsse auf und zerstört das Schiff. Er öffnet sich, sobald beide Wächter zerstört sind.</li>
+<li><strong>Psy Bits</strong>: Ausgesandt greifen sie den Gegner an, der dem Schiff am nächsten ist. Angedockt werden sie von der Kulisse zurückgedrückt.</li>
+<li><strong>Trefferpunkte der Bosse</strong>: Sie hängen von der Stufe deiner Waffe ab, nicht mehr davon, ob du die Psy Bits hast.</li>
+</ul>
 <h3>Was noch vom Automaten abweicht</h3>
-<p>In den vollsten Abschnitten von Stage 5 sinkt die Anzeige auf 30 Bilder pro Sekunde, ohne das Spiel zu verlangsamen. Zu zweit mit allen Waffen auf höchster Stufe flackern manchmal Funken oder Laserteile. Die Insektenschwärme prallen nach einer Weile anders ab als im Original, und einige Soundeffekte fehlen oder kommen leicht versetzt.</p>
+<p>In den vollsten Abschnitten von Stage 5 sinkt die Anzeige auf 30 Bilder pro Sekunde, ohne das Spiel zu verlangsamen. Stage 3 wird wie am Automaten kurz langsamer, wenn man die springenden Roboter am Leben lässt, und der Staub, den sie aufwirbeln, fehlt noch. Zu zweit mit allen Waffen auf höchster Stufe flackern manchmal Funken oder Laserteile. Die Insektenschwärme prallen nach einer Weile anders ab als im Original, und einige Soundeffekte fehlen oder kommen leicht versetzt.</p>
 <h3>Wie es weitergeht</h3>
 <p>Ich habe das Spiel nur in MAME getestet: Wenn du es auf einer echten Konsole oder auf dem MiSTer ausprobierst, schreib mir in den Kommentaren, wie es läuft.</p>

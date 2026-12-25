@@ -18,6 +18,7 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-7.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
@@ -28,6 +29,8 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-9.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
@@ -38,13 +41,13 @@ captures:
 <ul>
 <li><strong>Le décor</strong> : la M92 affiche trois plans en tuiles, que la Neo Geo n'a pas. Le stage est reconstitué depuis le jeu en marche, puis redessiné en colonnes de sprites Neo Geo.</li>
 <li><strong>Le défilement</strong> : chaque plan garde sa vitesse d'origine, mesurée dans l'arcade (0,5, 0,375 et 0,25 pixel par image), ce qui donne l'effet de profondeur.</li>
-<li><strong>Les ennemis</strong> : leurs images et une partie de leurs trajectoires sont relevées dans l'arcade, puis rejouées. Ceux qui réagissent au joueur (poursuivants, marcheurs, essaims, mines, plusieurs boss) sont calculés en direct, d'après le programme d'origine.</li>
+<li><strong>Les ennemis</strong> : leurs images et une partie de leurs trajectoires sont relevées dans l'arcade, puis rejouées. Ceux qui réagissent au joueur (poursuivants, marcheurs, robots sauteurs, essaims, mines, plusieurs boss) sont calculés en direct, d'après le programme d'origine.</li>
 <li><strong>Le son</strong> : les musiques et les bruitages sont enregistrés depuis l'arcade, puis joués en ADPCM par la puce sonore de la Neo Geo.</li>
 <li><strong>La vérification</strong> : un script compare des images du portage à celles de l'arcade, prises aux mêmes moments du stage.</li>
 </ul>
 <!--/marche--><h3>État actuel</h3>
 <ul>
-<li>La version 1.0 est disponible depuis le 25 décembre 2026, pour NeoSD, Darksoft, BackBit et MAME.</li>
+<li>La version 1.0 est disponible depuis le 25 décembre 2026, pour NeoSD, Darksoft, BackBit et MAME. <strong>Elle a été corrigée le jour même</strong>, sans changer de numéro : si vous l'avez téléchargée avant 17 h (heure de Paris), reprenez-la.</li>
 <li><strong>Le jeu va de l'écran titre à la fin</strong> : les six stages (Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins et Core of the Planet), leurs boss, le récit final et le générique.</li>
 <li><strong>Le jeu à deux en même temps.</strong> Chaque joueur entre avec son START, au départ ou en cours de partie, avec ses propres armes, ses vies et son score.</li>
 <li>Les cinq démonstrations de l'original, la saisie du nom et le tableau BEST PILOTS. Comme sur la borne, les scores ne sont pas sauvegardés : le tableau revient à son contenu d'origine à chaque mise sous tension.</li>
@@ -52,11 +55,12 @@ captures:
 <li>Dans les stages : le décor destructible du stage 3, les billes du stage 5, les portes et les faisceaux du stage 6.</li>
 <li>L'armement est complet : les Psy Bits, les trois armes (cristaux rouge, vert et bleu) sur trois niveaux, les missiles et les bonus de vitesse. Les musiques et les bruitages sont en place.</li>
 <li>Commandes : joystick pour le vaisseau, A pour tirer, B pour lancer ou rappeler les Psy Bits, SELECT (ou une pièce) pour un crédit, START pour jouer, puis pour la pause.</li>
-<li>Limites actuelles : dans les passages les plus chargés du stage 5, l'affichage descend à 30 images par seconde, mais le jeu garde sa vitesse. À deux avec toutes les armes au maximum, des étincelles ou des morceaux de laser clignotent parfois. Il reste de petits écarts avec l'arcade, par exemple dans les rebonds des essaims d'insectes et quelques bruitages.</li>
+<li>Limites actuelles : dans les passages les plus chargés du stage 5, l'affichage descend à 30 images par seconde, mais le jeu garde sa vitesse. Le stage 3 a de brefs ralentissements si on laisse vivre les robots sauteurs ; la borne ralentit aussi dans ce cas. À deux avec toutes les armes au maximum, des étincelles ou des morceaux de laser clignotent parfois. Il reste de petits écarts avec l'arcade, par exemple dans les rebonds des essaims d'insectes et quelques bruitages.</li>
 <li>Le portage n'a tourné que dans MAME.</li>
 </ul>
 <h3>Prévu</h3>
 <ul>
+<li>La poussière soulevée au ras du sol au stage 3, absente de la version 1.0</li>
 <li>Des tests sur le vrai matériel et sur MiSTer</li>
 </ul>
 <h3>Notes</h3>

@@ -18,6 +18,7 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1223-3.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-1.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-7.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-6.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-7.png
@@ -28,6 +29,8 @@ captures:
   - /images/jeux/r-type-leo-neo-geo/portage-1225-4.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-10.png
   - /images/jeux/r-type-leo-neo-geo/portage-1223-11.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-8.png
+  - /images/jeux/r-type-leo-neo-geo/portage-1225-9.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-5.png
   - /images/jeux/r-type-leo-neo-geo/portage-1225-6.png
 ---
@@ -38,13 +41,13 @@ captures:
 <ul>
 <li><strong>Background</strong>: the M92 displays three tile layers, which the Neo Geo lacks. The stage is rebuilt from the running game, then redrawn as columns of Neo Geo sprites.</li>
 <li><strong>Scrolling</strong>: each layer keeps its original speed, measured on the arcade version (0.5, 0.375 and 0.25 pixels per frame), which creates the sense of depth.</li>
-<li><strong>Enemies</strong>: their graphics and some of their paths are recorded from the arcade version, then played back. Those that react to the player (chasers, walkers, swarms, mines, several bosses) are computed live, following the original program.</li>
+<li><strong>Enemies</strong>: their graphics and some of their paths are recorded from the arcade version, then played back. Those that react to the player (chasers, walkers, hopping robots, swarms, mines, several bosses) are computed live, following the original program.</li>
 <li><strong>Sound</strong>: music and sound effects are recorded from the arcade version, then played as ADPCM by the Neo Geo's sound chip.</li>
 <li><strong>Checking</strong>: a script compares pictures from the port with arcade ones taken at the same points of the stage.</li>
 </ul>
 <!--/marche--><h3>Current status</h3>
 <ul>
-<li>Version 1.0 has been available since 25 December 2026, for NeoSD, Darksoft, BackBit and MAME.</li>
+<li>Version 1.0 has been available since 25 December 2026, for NeoSD, Darksoft, BackBit and MAME. <strong>It was corrected the same day</strong> without a new version number: if you downloaded it before 16:00 UTC, please download it again.</li>
 <li><strong>The game runs from the title screen to the ending</strong>: all six stages (Paradise Planet, Red-Hot Desert, Tropical Forest, Floating Continent, Inside of Ruins and Core of the Planet), their bosses, the closing story and the credits.</li>
 <li><strong>Simultaneous two-player mode.</strong> Each player joins with their own START button, at the beginning or mid-game, with their own weapons, lives and score.</li>
 <li>The original's five attract demos, name entry and the BEST PILOTS table. As on the arcade cabinet, scores are not saved: the table goes back to its original contents each time the system is switched on.</li>
@@ -52,11 +55,12 @@ captures:
 <li>In the stages: the destructible scenery in stage 3, the beads in stage 5, and the gates and beams in stage 6.</li>
 <li>The arsenal is complete: the Psy Bits, the three weapons (red, green and blue crystals) with three levels each, missiles and speed-ups. Music and sound effects are in place.</li>
 <li>Controls: joystick for the ship, A to shoot, B to launch or recall the Psy Bits, SELECT (or a coin) for a credit, START to play, then to pause.</li>
-<li>Current limitations: in the busiest parts of stage 5 the display drops to 30 frames per second, but the game keeps its speed. With two players and every weapon at full power, sparks or pieces of laser sometimes flicker. Small differences from the arcade version remain, for example in how the insect swarms bounce and in a few sound effects.</li>
+<li>Current limitations: in the busiest parts of stage 5 the display drops to 30 frames per second, but the game keeps its speed. Stage 3 slows down briefly if you leave the hopping robots alive; the arcade version slows down there too. With two players and every weapon at full power, sparks or pieces of laser sometimes flicker. Small differences from the arcade version remain, for example in how the insect swarms bounce and in a few sound effects.</li>
 <li>The port has only been run in MAME.</li>
 </ul>
 <h3>Planned</h3>
 <ul>
+<li>The dust kicked up near the ground in stage 3, missing from version 1.0</li>
 <li>Tests on real hardware and on MiSTer</li>
 </ul>
 <h3>Notes</h3>

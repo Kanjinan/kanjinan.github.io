@@ -3,11 +3,11 @@
 r-type-leo-neo-geo:
   - v: "1.0"
     date: "2026-12-25"
-    fr: "Première version : les six stages, les boss, la fin, les musiques et les bruitages, un ou deux joueurs en même temps, les démonstrations, la pause et une difficulté qui suit l'armement, comme dans l'original."
-    en: "First release: all six stages, the bosses, the ending, music and sound effects, one or two simultaneous players, the attract demos, pause, and a difficulty that follows your weapons, as in the original."
-    de: "Erste Version: alle sechs Stages, die Bosse, das Ende, Musik und Soundeffekte, ein oder zwei Spieler gleichzeitig, die Demos, Pause und eine Schwierigkeit, die sich wie im Original nach der Bewaffnung richtet."
-    es: "Primera versión: las seis fases, los jefes, el final, la música y los efectos de sonido, uno o dos jugadores a la vez, las demostraciones, la pausa y una dificultad que depende del armamento, como en el original."
-    ja: "最初の公開版：全6ステージ、ボス、エンディング、音楽と効果音、1人または2人同時プレイ、デモ、ポーズ。難易度はオリジナルと同じく武装に応じて変化。"
+    fr: "Première version : les six stages, les boss, la fin, les musiques et les bruitages, un ou deux joueurs en même temps, les démonstrations, la pause et une difficulté qui suit l'armement, comme dans l'original. Corrigée le jour même : mi-boss, robots du stage 3, début des stages 2 à 6, Psy Bits."
+    en: "First release: all six stages, the bosses, the ending, music and sound effects, one or two simultaneous players, the attract demos, pause, and a difficulty that follows your weapons, as in the original. Corrected the same day: mid-bosses, stage 3 robots, start of stages 2 to 6, Psy Bits."
+    de: "Erste Version: alle sechs Stages, die Bosse, das Ende, Musik und Soundeffekte, ein oder zwei Spieler gleichzeitig, die Demos, Pause und eine Schwierigkeit, die sich wie im Original nach der Bewaffnung richtet. Am selben Tag korrigiert: Zwischenbosse, Roboter in Stage 3, Beginn der Stages 2 bis 6, Psy Bits."
+    es: "Primera versión: las seis fases, los jefes, el final, la música y los efectos de sonido, uno o dos jugadores a la vez, las demostraciones, la pausa y una dificultad que depende del armamento, como en el original. Corregida el mismo día: jefes intermedios, robots de la fase 3, comienzo de las fases 2 a 6, Psy Bits."
+    ja: "最初の公開版：全6ステージ、ボス、エンディング、音楽と効果音、1人または2人同時プレイ、デモ、ポーズ。難易度はオリジナルと同じく武装に応じて変化。同日に修正：中ボス、ステージ3のロボット、ステージ2～6の冒頭、サイ・ビット。"
 dragon-breed-neo-geo:
   - v: "1.0"
     date: "2026-12-24"

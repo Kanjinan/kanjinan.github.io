@@ -1,0 +1,49 @@
+---
+layout: jeu
+titre: "Double Dragon Neo"
+title: "Double Dragon Neo"
+plateforme: "Neo Geo"
+genre: "Beat 'em up"
+statut: En desarrollo
+commentaires: true
+ordre: 1
+resume: "Port de fan de Double Dragon (Technos Japan, 1987) a Neo Geo. El proyecto acaba de empezar: el estudio está hecho, pero todavía no funciona nada en la consola."
+cover: /images/jeux/double-dragon-neo-geo/cover.jpg
+tags: ["2D", "Technos", "neogeo", "Pixel Art", "Beat'em up"]
+captures:
+  - /images/jeux/double-dragon-neo-geo/arcade-1225-1.png
+  - /images/jeux/double-dragon-neo-geo/arcade-1225-2.png
+  - /images/jeux/double-dragon-neo-geo/arcade-1225-3.png
+  - /images/jeux/double-dragon-neo-geo/arcade-1225-4.png
+---
+<p><strong>Double Dragon Neo: el beat 'em up de Technos en Neo Geo (proyecto de fan, al principio del desarrollo)</strong></p>
+<p>Un nuevo port: <em>Double Dragon</em> (Technos Japan, 1987), el juego de arcade en el que Billy y Jimmy cruzan la ciudad a puñetazos y patadas, solos o juntos, para rescatar a Marian. No hay que confundirlo con el <em>Double Dragon</em> que salió en Neo Geo en 1995, que es un juego de lucha uno contra uno.</p>
+<!--marche--><h3>Cómo funciona</h3>
+<p>La recreativa usa un procesador Hitachi HD6309, muy distinto del 68000 de la Neo Geo. La idea es conservar el programa original y traducirlo automáticamente, instrucción por instrucción, como en <a href="{{ '/es/juegos/legend-of-hero-tonma-neo-geo/' | relative_url }}">Legend of Hero Tonma</a> y <a href="{{ '/es/juegos/dragon-breed-neo-geo/' | relative_url }}">Dragon Breed</a>. Esos dos juegos partían de otro procesador, así que hace falta un traductor nuevo.</p>
+<ul>
+<li><strong>Primero, medir</strong>: un bot jugó al original en MAME, sobre todo en la primera fase, para medir la carga del procesador y el número de sprites.</li>
+<li><strong>La imagen</strong>: según esas mediciones, el fondo y los personajes caben de sobra dentro de los límites de la Neo Geo.</li>
+<li><strong>Pantalla</strong>: el arcade muestra 256 × 240 píxeles y la Neo Geo 320 × 224. Habrá una franja de 32 píxeles a cada lado y habrá que quitar 16 líneas de altura.</li>
+<li><strong>La velocidad</strong>: es lo difícil. El procesador de la recreativa suele estar ocupado al 100 % durante los combates, y el programa traducido tendrá que seguir el ritmo en el 68000. Las rutinas más pesadas se reescribirán a mano.</li>
+</ul>
+<p><strong>⚠ Las imágenes de abajo son del juego de arcade original en MAME, no del port, que todavía no muestra nada.</strong></p>
+<!--/marche--><h3>Estado actual</h3>
+<ul>
+<li>Proyecto iniciado el 25 de diciembre de 2026.</li>
+<li>El estudio de viabilidad está hecho y es alentador.</li>
+<li>La herramienta que localiza el programa original dentro de las ROMs se está poniendo a punto. Después vendrá el traductor al 68000.</li>
+<li>Todavía no funciona nada en Neo Geo.</li>
+</ul>
+<h3>Previsto</h3>
+<ul>
+<li>Un primer prototipo, sin sonido, para medir la velocidad en pleno combate</li>
+<li>Mediciones en las fases siguientes y con dos jugadores</li>
+<li>Los fondos, los personajes y los textos, y después la música y los efectos de sonido</li>
+</ul>
+<h3>Notas</h3>
+<ul>
+<li>Las capturas muestran la versión arcade y la carátula es una ilustración del juego original. Las capturas se sustituirán en cuanto el port muestre algo.</li>
+<li>Sin descarga por ahora.</li>
+<li>Proyecto de fan, sin relación con Arc System Works, titular de los derechos de la serie, ni aprobado por Arc System Works. <em>Double Dragon</em> © Arc System Works.</li>
+<li>¿Una pregunta o un comentario? Dímelo en los comentarios.</li>
+</ul>
