@@ -41,6 +41,13 @@ burning-force-neo-geo:
     es: "Primera versión: las 21 zonas, los jefes, el final, la música y los efectos de sonido, y el juego a dos por turnos."
     ja: "最初の公開版：全21ゾーン、ボス、エンディング、音楽と効果音、交代制の2人プレイ。"
 daimakaimura-neo-geo:
+  - v: "1.7"
+    date: "2026-12-26"
+    fr: "Corrige un redémarrage du jeu sur console AES (signalé avec NeoSD et NeoSD Pro) dès que le décor défilait. Le mode ARCADE et une partie des accélérations récentes sont retirés : l'image est toujours recadrée à 320 px, et le jeu ralentit un peu plus que la 1.6 dans les scènes chargées."
+    en: "Fixes the game resetting on AES consoles (reported with NeoSD and NeoSD Pro) as soon as the background scrolled. ARCADE mode and some of the recent speed-ups are removed: the picture is always cropped to 320 px, and the game slows down a little more than 1.6 in busy scenes."
+    de: "Behebt einen Neustart des Spiels auf AES-Konsolen (gemeldet mit NeoSD und NeoSD Pro), sobald der Hintergrund scrollte. Der Modus ARCADE und ein Teil der jüngsten Beschleunigungen sind entfernt: Das Bild ist immer auf 320 px beschnitten, und das Spiel ruckelt in vollen Szenen etwas mehr als die 1.6."
+    es: "Corrige un reinicio del juego en consola AES (señalado con NeoSD y NeoSD Pro) en cuanto se desplazaba el fondo. Se retiran el modo ARCADE y parte de las aceleraciones recientes: la imagen siempre está recortada a 320 px y el juego se ralentiza un poco más que la 1.6 en las escenas cargadas."
+    ja: "AES本体（NeoSDとNeoSD Proで報告あり）で、背景がスクロールするとゲームがリセットされる問題を修正。ARCADEモードと最近の高速化の一部を廃止したため、画面は常に320pxに切り詰められ、混み合った場面では1.6より少し処理落ちが増えます。"
   - v: "1.6"
     date: "2026-12-22"
     fr: "Moins de ralentissements : environ deux fois moins d'images perdues dans les parties de test avec Arthur invincible (22 % → 10 % au stage 3, 22 % → 4 % contre Loki). La seconde moitié du stage 2, la fin du stage 4 et l'orage du stage 1 restent les passages les plus lourds."

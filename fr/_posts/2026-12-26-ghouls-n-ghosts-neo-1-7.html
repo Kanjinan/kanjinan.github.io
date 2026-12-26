@@ -1,0 +1,21 @@
+---
+title: "Ghouls'n Ghosts NEO 1.7 : fin des redémarrages sur AES"
+layout: post
+date: 2026-12-26 13:40:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-26-v17"
+---
+<p><em>Ghouls'n Ghosts NEO</em> est mon portage de fan du jeu arcade de Capcom (1988, CPS1) sur Neo Geo, jouable sur MVS comme sur console AES. Le code 68000 d'origine tourne presque tel quel, et les six stages sont jouables jusqu'à la fin du jeu. La version 1.7 corrige un problème grave signalé par deux joueurs : sur AES, le jeu redémarrait au bout de quelques secondes. <strong>Si vous jouez sur AES, remplacez la 1.6 par la 1.7.</strong></p>
+<h3>Le problème</h3>
+<p>Avec la 1.6, sur AES avec NeoSD ou NeoSD Pro, le jeu revenait au logo du début dès que le décor défilait. L'un des deux joueurs a essayé plusieurs versions de test sur sa console : le redémarrage arrivait aux stages 1 et 2, en écran ARCADE comme en écran NEO GEO. Un grand merci à lui !</p>
+<h3>Ce qui change</h3>
+<ul>
+<li><strong>Le mode ARCADE est retiré</strong>, avec la ligne SCREEN du menu : l'image est toujours recadrée à 320 px de large.</li>
+<li><strong>Une partie des accélérations ajoutées de la 1.4 à la 1.6 est désactivée</strong> : le jeu ralentit un peu plus que la 1.6 dans les scènes chargées, et de petites saccades peuvent revenir dans le défilement du stage 1.</li>
+<li><strong>Un réglage de l'arcade</strong> (le son pendant la démo) était lu au mauvais endroit : c'est corrigé.</li>
+</ul>
+<h3>La cause n'est pas encore trouvée</h3>
+<p>Je n'ai jamais réussi à reproduire ce redémarrage dans MAME, et je ne sais pas encore quelle fonction le provoque. J'ai donc désactivé toutes celles qui manquaient dans la version de test qui fonctionnait. Le mode ARCADE n'est pas forcément le coupable : il pourra revenir si je trouve la cause.</p>
+<p>La 1.7 reprend le code de cette version de test, au menu et au numéro de version près, mais elle n'a pas encore été essayée elle-même sur console. Si vous avez une AES, une MVS ou un MiSTer, dites-moi dans les commentaires si tout se passe bien !</p>
+<h3>Télécharger</h3>
+<p>Les fichiers sont sur <a href="https://nicoklem.itch.io/ghoulsn-ghosts-neo-geo">itch.io</a>. Tous les détails sont sur la <a href="{{ '/jeux/daimakaimura-neo-geo/' | relative_url }}">page du jeu</a>.</p>

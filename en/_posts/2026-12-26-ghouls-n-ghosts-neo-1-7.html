@@ -1,0 +1,21 @@
+---
+title: "Ghouls'n Ghosts NEO 1.7: no more resets on AES"
+layout: post
+date: 2026-12-26 13:40:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-26-v17"
+---
+<p><em>Ghouls'n Ghosts NEO</em> is my fan port of Capcom's arcade game (1988, CPS1) to the Neo Geo, playable on MVS as well as on the AES console. The original 68000 code runs almost unchanged, and all six stages are playable, right to the end of the game. Version 1.7 fixes a serious problem reported by two players: on AES, the game reset after a few seconds. <strong>If you play on AES, replace 1.6 with 1.7.</strong></p>
+<h3>The problem</h3>
+<p>With 1.6, on an AES with NeoSD or NeoSD Pro, the game went back to the opening logo as soon as the background scrolled. One of the two players tried several test versions on their console: the reset happened in stages 1 and 2, with both the ARCADE and NEO GEO screen settings. Many thanks to them!</p>
+<h3>What changes</h3>
+<ul>
+<li><strong>ARCADE mode is removed</strong>, along with the SCREEN line in the menu: the picture is always cropped to 320 px wide.</li>
+<li><strong>Some of the speed-ups added from 1.4 to 1.6 are turned off</strong>: the game slows down a little more than 1.6 in busy scenes, and small hitches may return when scrolling in stage 1.</li>
+<li><strong>An arcade setting</strong> (sound during the demo) was read from the wrong place: this is fixed.</li>
+</ul>
+<h3>The cause has not been found yet</h3>
+<p>I have never managed to reproduce this reset in MAME, and I don't know yet which feature triggers it. So I turned off everything that was missing from the test version that worked. ARCADE mode is not necessarily to blame: it may come back if I find the cause.</p>
+<p>Version 1.7 uses the code of that test version, apart from the menu and the version number, but it has not been tried on a console itself yet. If you have an AES, an MVS or a MiSTer, tell me in the comments whether everything runs well!</p>
+<h3>Download</h3>
+<p>The files are on <a href="https://nicoklem.itch.io/ghoulsn-ghosts-neo-geo">itch.io</a>. Full details are on the <a href="{{ '/en/games/daimakaimura-neo-geo/' | relative_url }}">game page</a>.</p>

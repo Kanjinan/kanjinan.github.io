@@ -1,0 +1,21 @@
+---
+title: "Ghouls'n Ghosts NEO 1.7: keine Neustarts mehr auf AES"
+layout: post
+date: 2026-12-26 13:40:00 +0000
+jeu: daimakaimura-neo-geo
+ref: "gngneo-2026-12-26-v17"
+---
+<p><em>Ghouls'n Ghosts NEO</em> ist meine Fan-Portierung des Arcade-Spiels von Capcom (1988, CPS1) auf das Neo Geo, spielbar auf dem MVS wie auf der AES-Konsole. Der originale 68000-Code läuft fast unverändert, und alle sechs Stages sind bis zum Ende des Spiels spielbar. Version 1.7 behebt ein schweres Problem, das zwei Spieler gemeldet haben: Auf der AES startete das Spiel nach wenigen Sekunden neu. <strong>Wer auf der AES spielt, sollte die 1.6 durch die 1.7 ersetzen.</strong></p>
+<h3>Das Problem</h3>
+<p>Mit der 1.6 sprang das Spiel auf einer AES mit NeoSD oder NeoSD Pro zum Logo am Anfang zurück, sobald der Hintergrund scrollte. Eine der beiden Personen hat mehrere Testversionen auf der eigenen Konsole ausprobiert: Der Neustart kam in Stage 1 und 2, mit der Bildschirmeinstellung ARCADE ebenso wie mit NEO GEO. Vielen Dank dafür!</p>
+<h3>Was sich ändert</h3>
+<ul>
+<li><strong>Der Modus ARCADE ist entfernt</strong>, samt der Zeile SCREEN im Menü: Das Bild ist immer auf 320 px Breite beschnitten.</li>
+<li><strong>Ein Teil der Beschleunigungen aus den Versionen 1.4 bis 1.6 ist abgeschaltet</strong>: Das Spiel ruckelt in vollen Szenen etwas mehr als die 1.6, und beim Scrollen in Stage 1 können wieder kleine Ruckler auftreten.</li>
+<li><strong>Eine Einstellung des Automaten</strong> (Ton während der Demo) wurde an der falschen Stelle gelesen: Das ist behoben.</li>
+</ul>
+<h3>Die Ursache ist noch nicht gefunden</h3>
+<p>Ich konnte diesen Neustart in MAME nie nachstellen und weiß noch nicht, welche Funktion ihn auslöst. Deshalb habe ich alles abgeschaltet, was in der funktionierenden Testversion fehlte. Der Modus ARCADE ist nicht unbedingt schuld: Er kann zurückkommen, falls ich die Ursache finde.</p>
+<p>Die 1.7 verwendet den Code dieser Testversion, bis auf das Menü und die Versionsnummer, wurde aber selbst noch nicht auf einer Konsole ausprobiert. Wer eine AES, ein MVS oder einen MiSTer hat: Schreibt mir in den Kommentaren, ob alles gut läuft!</p>
+<h3>Herunterladen</h3>
+<p>Die Dateien liegen auf <a href="https://nicoklem.itch.io/ghoulsn-ghosts-neo-geo">itch.io</a>. Alle Einzelheiten stehen auf der <a href="{{ '/de/spiele/daimakaimura-neo-geo/' | relative_url }}">Spieleseite</a>.</p>

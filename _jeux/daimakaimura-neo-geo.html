@@ -4,8 +4,8 @@ titre: "Daimakaimura"
 title: "Daimakaimura"
 plateforme: "Neo Geo (MVS/AES)"
 genre: "Action"
-statut: Disponible (version 1.6)
-outil_version: "1.6"
+statut: Disponible (version 1.7)
+outil_version: "1.7"
 itch: https://nicoklem.itch.io/ghoulsn-ghosts-neo-geo
 commentaires: true
 ordre: 0
@@ -30,16 +30,16 @@ captures:
 <ul>
 <li>Les six stages sont jouables, jusqu'à la fin du jeu (KNIGHT ARTHUR, THE END).</li>
 <li>Le son est complet : 20 musiques et 95 bruitages enregistrés depuis l'arcade.</li>
-<li>Le jeu vise 60 images/s. Dans les parties automatiques de test de la version 1.6 (MAME, Arthur invincible, 11 points de départ), environ 3 % des images sont perdues, contre 6 % avec la 1.5.</li>
-<li>Le HUD est réorganisé pour l'écran de 320 px de la Neo Geo en mode NEO GEO ; en mode ARCADE, il reprend les positions de l'arcade.</li>
-<li>Un écran OPTIONS au lancement : difficulté (1 à 8), stage de départ et écran (ARCADE : toute l'image de l'arcade à ses proportions d'origine sur écran cathodique, avec une fine bande noire de chaque côté, ou NEO GEO : image recadrée à 320 px). La partie démarre seule après 10 secondes sans toucher à la manette. Le menu de réglages du BIOS MVS gère la langue (français ou anglais), les vies, la difficulté, les continues et le stage de départ.</li>
+<li>Le jeu vise 60 images/s, avec des ralentissements dans les scènes chargées. La 1.7 ralentit un peu plus que la 1.6 : une partie des accélérations récentes est désactivée par précaution, après des redémarrages signalés sur console AES (cause exacte pas encore trouvée).</li>
+<li>Le HUD est réorganisé pour l'écran de 320 px de la Neo Geo.</li>
+<li>Un écran OPTIONS au lancement : difficulté (1 à 8) et stage de départ. La partie démarre seule après 10 secondes sans toucher à la manette. Le menu de réglages du BIOS MVS gère la langue (français ou anglais), les vies, la difficulté, les continues et le stage de départ.</li>
 <li>Le mode AES : 5 crédits par joueur ; START du joueur 1 ou du joueur 2 pour jouer seul, les deux pour une partie à deux en alternance ; SELECT met en pause.</li>
 <li>Priorité du premier plan comme sur l'arcade : barbelés, hautes herbes et poteaux à lames passent devant Arthur et les ennemis.</li>
-<li>Testé sur MiSTer, sur console AES avec NeoSD et NeoSD Pro, et dans MAME.</li>
+<li>Testé sur MiSTer, sur console AES avec NeoSD et NeoSD Pro, et dans MAME (versions précédentes). La 1.7 a été essayée dans MAME ; sur AES avec NeoSD, un joueur a validé une version d'essai au code presque identique.</li>
 </ul>
 <h3>Limites connues</h3>
 <ul>
-<li>En mode ARCADE, les textes et le HUD gardent leur taille Neo Geo (la couche de texte ne peut pas être réduite), et quelques lignes du texte de fin débordent légèrement dans la bande noire de droite ; en mode NEO GEO, l'image est recadrée de 384 à 320 px de large et paraît un peu plus large que l'original.</li>
+<li>L'image est recadrée de 384 à 320 px de large et paraît un peu plus large que l'original. Le mode ARCADE, qui montrait toute l'image, est retiré depuis la 1.7.</li>
 <li>Dans les scènes très chargées, la couche de premier plan rend ses sprites aux personnages pendant quelques secondes, et des éléments du premier plan peuvent alors passer derrière eux.</li>
 <li>Le jeu ralentit encore dans les passages les plus chargés : l'orage du stage 1 (c'est le jeu d'origine lui-même qui le rend si lourd), la seconde moitié du stage 2 et la fin du stage 4. Pendant l'orage, les hautes herbes ne passent plus devant Arthur.</li>
 <li>Les changements de scène sont environ deux fois plus lents que sur l'arcade.</li>
