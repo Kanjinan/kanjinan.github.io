@@ -5,7 +5,7 @@ date: 2026-12-20 18:45:00 +0000
 jeu: the-punisher-neo-geo
 ref: "punneo-2026-12-20-v06"
 ---
-<p><em>The Punisher Neo</em>は、マーベルコミックを題材にしたカプコンのベルトスクロールアクション（1993年、CPS1 QSound）をネオジオMVSへ移植したファンプロジェクトです。リメイクでも再現でもありません。オリジナルの68000プログラムをそのまま動かし、CPS1のハードウェア（映像、操作、サウンド）へのアクセスをすべてネオジオ向けに変換しています。フランク・キャッスルまたはニック・フューリーで、1人でも2人でもゲーム全体を遊べます。テスト版0.6は<a href="{{ '/jp/games/the-punisher-neo-geo/' | relative_url }}">ゲームページ</a>でブラウザー上で直接ビルドできます。必要なのはご自身のMAMEロムセット<code>punisher.zip</code>と<code>qsound.zip</code>で、オリジナルのデータは一切配布していません。</p>
+<p><em>The Punisher Neo</em>は、マーベルコミックを題材にしたカプコンのベルトスクロールアクション（1993年、CPS1 QSound）をネオジオMVSへ移植したファンプロジェクトです。リメイクでも再現でもありません。オリジナルの68000プログラムをそのまま動かし、CPS1のハードウェア（映像、操作、サウンド）へのアクセスをすべてネオジオ向けに変換しています。フランク・キャッスルまたはニック・フューリーで、1人でも2人でもゲーム全体を遊べます。最新版は<a href="https://nicoklem.itch.io/the-punisher-neo-geo">itch.io</a>でダウンロードできます。システムごとにzipファイルがあります（NeoSD / MiSTer、Darksoft、BackBit、MAME）。詳しくは<a href="{{ '/jp/games/the-punisher-neo-geo/' | relative_url }}">ゲームページ</a>をご覧ください。</p>
 <p><strong>⚠ MVS専用：</strong>この移植は作業データをMVSマザーボードのバックアップRAMに置いていますが、家庭用AESにはこのRAMがありません。AESでは（MVSモードのNeoSD Proでも）青い「NO MVS BACKUP RAM」画面で止まります。MVSマザーボード、またはSystem typeをMVSにしたMiSTerが必要です。</p>
 <h3>0.6の新要素</h3>
 <p><em>The Punisher</em>の68000はすでにネオジオと同じ12MHzで動いているため、変換処理で稼いだ1サイクルごとが効いてきます。MAMEで12,000フレームの自動プレイを8回行ったところ、遅れたフレームの割合は14.7%から6.6%に下がりました。戦闘中の処理落ちは約半分です。</p>
