@@ -1,0 +1,21 @@
+---
+title: "The Punisher Neo 0.7: Einfrieren in Level 4 behoben"
+layout: post
+date: 2026-12-26 10:20:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-26-v07"
+---
+<p>Version 0.7 von <em>The Punisher Neo</em>, meiner Fan-Portierung von Capcoms Beat 'em up (1993, CPS1) auf das Neo Geo MVS, ist online. Sie behebt ein Problem, das ein Spieler auf einem echten MVS gemeldet hat: Das Spiel fror am Anfang von Level 4 ein.</p>
+<h3>Was behoben ist</h3>
+<ul>
+<li><strong>Das Einfrieren in Level 4</strong>: Es konnte auftreten, während der Spieler einen Gegner festhielt.</li>
+<li><strong>Der unsichtbare Punisher</strong>: In derselben Situation konnte er auch für einige Bilder verschwinden.</li>
+</ul>
+<h3>Woher das Problem kam</h3>
+<p>Ein Teil des Arcade-Programms liegt an Adressen, die das Neo Geo für sein RAM reserviert. Ich musste ihn verschieben, und jeder Zeiger auf diesen Bereich muss korrigiert werden. Es fehlten 618 von insgesamt 4.416. Bei einem vergessenen Zeiger las das Spiel die Beschreibung der Figur an der falschen Stelle, im RAM: Je nachdem, was dort stand, verschwand die Figur oder das Spiel fror ein.</p>
+<p>Deshalb ist das Einfrieren in MAME nie von selbst aufgetreten. Ich habe es mit der 0.6 nachgestellt, indem ich absichtlich einen falschen Wert ins RAM geschrieben habe.</p>
+<h3>Auf echter Hardware zu bestätigen</h3>
+<p>Die 0.7 wurde auf einem echten MVS noch nicht bestätigt. Derselbe Spieler fand auch, dass die Sprites stärker flackerten als früher: Der verschwindende Punisher kann das zum Teil erklären, vielleicht aber nicht ganz. Wenn Sie auf MVS oder MiSTer spielen, schreiben Sie mir in den Kommentaren, ob Level 4 gut läuft und ob Sie noch Flackern sehen.</p>
+<h3>Herunterladen</h3>
+<p>Die Dateien liegen auf <a href="https://nicoklem.itch.io/the-punisher-neo-geo">itch.io</a>, mit einem Zip pro System: NeoSD, Darksoft, BackBit und MAME. Das NeoSD-Zip ist auch für den MiSTer gedacht. Einzelheiten stehen auf der <a href="{{ '/de/spiele/the-punisher-neo-geo/' | relative_url }}">Spieleseite</a>.</p>
+<p><strong>⚠ Nur MVS:</strong> Auf einer AES-Konsole läuft das Spiel weiterhin nicht, auch nicht mit einem NeoSD Pro im MVS-Modus. Auf dem MiSTer muss System type auf MVS stehen.</p>

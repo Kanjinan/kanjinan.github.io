@@ -1,0 +1,21 @@
+---
+title: "The Punisher Neo 0.7: corregido un bloqueo en el nivel 4"
+layout: post
+date: 2026-12-26 10:20:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-26-v07"
+---
+<p>La versión 0.7 de <em>The Punisher Neo</em>, mi port de fan del beat 'em up de Capcom (1993, CPS1) a Neo Geo MVS, ya está en línea. Corrige un problema señalado por un jugador en una MVS real: el juego se bloqueaba al principio del nivel 4.</p>
+<h3>Qué se ha corregido</h3>
+<ul>
+<li><strong>El bloqueo del nivel 4</strong>: podía producirse mientras el jugador sujetaba a un enemigo.</li>
+<li><strong>El Punisher invisible</strong>: en la misma situación, también podía desaparecer durante algunas imágenes.</li>
+</ul>
+<h3>De dónde venía el problema</h3>
+<p>Una parte del programa de la recreativa ocupa direcciones que la Neo Geo reserva para su RAM. Tuve que moverla, y hay que corregir cada puntero hacia esa zona. Faltaban 618, de un total de 4416. Con un puntero olvidado, el juego leía la descripción del personaje en el lugar equivocado, en la RAM: según lo que hubiera allí, el personaje desaparecía o el juego se bloqueaba.</p>
+<p>Por eso el bloqueo nunca apareció por sí solo en MAME. Lo reproduje en la 0.6 poniendo a propósito un valor incorrecto en la RAM.</p>
+<h3>Por confirmar en hardware real</h3>
+<p>La 0.7 todavía no se ha confirmado en una MVS real. El mismo jugador también notaba que los sprites parpadeaban más que antes: la desaparición del Punisher puede explicar una parte, pero quizá no todo. Si juegas en MVS o en MiSTer, dime en los comentarios si el nivel 4 funciona bien y si sigues viendo parpadeos.</p>
+<h3>Descargar</h3>
+<p>Los archivos están en <a href="https://nicoklem.itch.io/the-punisher-neo-geo">itch.io</a>, con un zip por sistema: NeoSD, Darksoft, BackBit y MAME. El zip de NeoSD sirve también para MiSTer. Los detalles están en la <a href="{{ '/es/juegos/the-punisher-neo-geo/' | relative_url }}">página del juego</a>.</p>
+<p><strong>⚠ Solo MVS:</strong> el juego sigue sin funcionar en una consola AES, ni siquiera con un NeoSD Pro en modo MVS. En MiSTer, pon System type en MVS.</p>

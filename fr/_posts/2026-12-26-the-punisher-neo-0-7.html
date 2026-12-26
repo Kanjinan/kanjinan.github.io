@@ -1,0 +1,21 @@
+---
+title: "The Punisher Neo 0.7 : correction d'un gel au niveau 4"
+layout: post
+date: 2026-12-26 10:20:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-26-v07"
+---
+<p>La version 0.7 de <em>The Punisher Neo</em>, mon portage de fan du beat'em up de Capcom (1993, CPS1) sur Neo Geo MVS, est en ligne. Elle corrige un problème signalé par un joueur sur une vraie MVS : le jeu se figeait au début du niveau 4.</p>
+<h3>Ce qui est corrigé</h3>
+<ul>
+<li><strong>Le gel du niveau 4</strong> : il pouvait se produire quand le joueur tenait un ennemi.</li>
+<li><strong>Le Punisher invisible</strong> : dans la même situation, il pouvait aussi disparaître pendant quelques images.</li>
+</ul>
+<h3>D'où venait le problème</h3>
+<p>Une partie du programme de l'arcade occupe des adresses que la Neo Geo réserve à sa RAM. Je l'ai donc déplacée, et chaque pointeur vers cette zone doit être corrigé. Il en manquait 618, sur 4 416 au total. Avec un pointeur oublié, le jeu lisait la description du personnage dans la RAM, au mauvais endroit : selon ce qui s'y trouvait, le personnage disparaissait ou le jeu se figeait.</p>
+<p>C'est pour cela que le gel n'est jamais apparu tout seul dans MAME. Je l'ai reproduit sur la 0.6 en plaçant exprès une mauvaise valeur dans la RAM.</p>
+<h3>À confirmer sur console</h3>
+<p>La 0.7 n'a pas encore été confirmée sur une vraie MVS. Le même joueur trouvait aussi que les sprites clignotaient plus qu'avant : la disparition du Punisher peut en expliquer une partie, mais peut-être pas tout. Si vous jouez sur MVS ou sur MiSTer, dites-moi dans les commentaires si le niveau 4 passe bien et si vous voyez encore des clignotements.</p>
+<h3>Télécharger</h3>
+<p>Les fichiers sont sur <a href="https://nicoklem.itch.io/the-punisher-neo-geo">itch.io</a>, avec un zip par système : NeoSD, Darksoft, BackBit et MAME. Le zip NeoSD sert aussi pour MiSTer. Les détails sont sur la <a href="{{ '/jeux/the-punisher-neo-geo/' | relative_url }}">page du jeu</a>.</p>
+<p><strong>⚠ MVS seulement :</strong> le jeu ne fonctionne toujours pas sur une console AES, même avec un NeoSD Pro en mode MVS. Sur MiSTer, réglez System type sur MVS.</p>

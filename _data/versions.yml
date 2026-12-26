@@ -157,6 +157,13 @@ metal-slug-enhanced:
     es: "Primera versión: pantalla START / OPTION (arma inicial, munición, granadas, vidas, tiempo, misión inicial, tutorial en español). Opción BLOOD (sangre activada o no); menús BOMBS y TIME simplificados."
     ja: "最初のバージョン：START／OPTION画面（初期武器、弾数、グレネード、残機、タイマー、開始ミッション、スペイン語チュートリアル）。BLOODオプション（流血表現のオン／オフ）、BOMBSとTIMEのメニューを簡略化。"
 the-punisher-neo-geo:
+  - v: "0.7"
+    date: "2026-12-26"
+    fr: "Correction d'un gel signalé sur une vraie MVS au début du niveau 4, et du Punisher qui pouvait disparaître un instant en tenant un ennemi (à confirmer sur console)."
+    en: "Fixes a freeze reported on a real MVS at the start of level 4, and the Punisher sometimes vanishing for a moment while holding an enemy (to be confirmed on real hardware)."
+    de: "Behebt ein auf einem echten MVS gemeldetes Einfrieren am Anfang von Level 4 und den Punisher, der beim Festhalten eines Gegners kurz verschwinden konnte (auf echter Hardware noch zu bestätigen)."
+    es: "Corrige un bloqueo señalado en una MVS real al principio del nivel 4, y al Punisher, que podía desaparecer un instante al sujetar a un enemigo (por confirmar en hardware real)."
+    ja: "MVS実機で報告された、レベル4の開始直後にフリーズする不具合と、敵をつかんでいるときにパニッシャーが一瞬消えることがある不具合を修正（実機での確認待ち）。"
   - v: "0.6"
     date: "2026-12-20"
     fr: "Environ deux fois moins de ralentissements en combat (images en retard : 14,7 % -> 6,6 %) : flash du décor allégé, cache des sprites corrigé, limite de 96 sprites par ligne vérifiée plus vite."

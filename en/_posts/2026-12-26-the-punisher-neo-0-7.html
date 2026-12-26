@@ -1,0 +1,21 @@
+---
+title: "The Punisher Neo 0.7: level 4 freeze fixed"
+layout: post
+date: 2026-12-26 10:20:00 +0000
+jeu: the-punisher-neo-geo
+ref: "punneo-2026-12-26-v07"
+---
+<p>Version 0.7 of <em>The Punisher Neo</em>, my fan port of Capcom's beat 'em up (1993, CPS1) to the Neo Geo MVS, is online. It fixes a problem reported by a player on a real MVS: the game froze at the start of level 4.</p>
+<h3>What is fixed</h3>
+<ul>
+<li><strong>The level 4 freeze</strong>: it could happen while the player was holding an enemy.</li>
+<li><strong>The invisible Punisher</strong>: in the same situation, he could also vanish for a few frames.</li>
+</ul>
+<h3>Where the problem came from</h3>
+<p>Part of the arcade program sits at addresses the Neo Geo reserves for its RAM. I had to move it, and every pointer to that area has to be corrected. 618 were missing, out of 4,416 in total. With a missed pointer, the game read the character's description from the wrong place, in RAM: depending on what was there, the character vanished or the game froze.</p>
+<p>That is why the freeze never showed up by itself in MAME. I reproduced it on version 0.6 by deliberately putting a bad value in RAM.</p>
+<h3>To be confirmed on real hardware</h3>
+<p>Version 0.7 has not been confirmed on a real MVS yet. The same player also found that sprites flickered more than before: the vanishing Punisher may explain part of it, but perhaps not all. If you play on MVS or MiSTer, tell me in the comments whether level 4 runs fine and whether you still see flicker.</p>
+<h3>Download</h3>
+<p>The files are on <a href="https://nicoklem.itch.io/the-punisher-neo-geo">itch.io</a>, with one zip per system: NeoSD, Darksoft, BackBit and MAME. The NeoSD zip also works for MiSTer. Details are on the <a href="{{ '/en/games/the-punisher-neo-geo/' | relative_url }}">game page</a>.</p>
+<p><strong>⚠ MVS only:</strong> the game still does not run on an AES console, even with a NeoSD Pro in MVS mode. On MiSTer, set System type to MVS.</p>
