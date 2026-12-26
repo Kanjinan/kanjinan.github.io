@@ -3,11 +3,11 @@
 double-dragon-neo-geo:
   - v: "1.0"
     date: "2026-12-25"
-    fr: "Première version : les quatre missions, le duel final et la fin, les musiques, les bruitages et les voix, un ou deux joueurs en même temps, et un écran d'options."
-    en: "First release: all four missions, the final duel and the ending, music, sound effects and voices, one or two simultaneous players, and an options screen."
-    de: "Erste Version: alle vier Missionen, das letzte Duell und das Ende, Musik, Soundeffekte und Stimmen, ein oder zwei Spieler gleichzeitig und ein Optionsbildschirm."
-    es: "Primera versión: las cuatro misiones, el duelo final y el final, la música, los efectos de sonido y las voces, uno o dos jugadores a la vez y una pantalla de opciones."
-    ja: "最初の公開版：全4ミッション、最後の決闘、エンディング。音楽、効果音、音声、1人または2人同時プレイ、オプション画面。"
+    fr: "Première version : les quatre missions, le duel final et la fin, les musiques, les bruitages et les voix, un ou deux joueurs en même temps, et un écran d'options. Fichiers remplacés le 26 décembre : couleurs corrigées dans 26 tuiles du décor."
+    en: "First release: all four missions, the final duel and the ending, music, sound effects and voices, one or two simultaneous players, and an options screen. Files replaced on 26 December: colours corrected in 26 background tiles."
+    de: "Erste Version: alle vier Missionen, das letzte Duell und das Ende, Musik, Soundeffekte und Stimmen, ein oder zwei Spieler gleichzeitig und ein Optionsbildschirm. Dateien am 26. Dezember ersetzt: Farben in 26 Hintergrundkacheln korrigiert."
+    es: "Primera versión: las cuatro misiones, el duelo final y el final, la música, los efectos de sonido y las voces, uno o dos jugadores a la vez y una pantalla de opciones. Archivos reemplazados el 26 de diciembre: colores corregidos en 26 tiles del fondo."
+    ja: "最初の公開版：全4ミッション、最後の決闘、エンディング。音楽、効果音、音声、1人または2人同時プレイ、オプション画面。12月26日にファイルを差し替え：背景タイル26枚の色を修正。"
 r-type-leo-neo-geo:
   - v: "1.0"
     date: "2026-12-25"
